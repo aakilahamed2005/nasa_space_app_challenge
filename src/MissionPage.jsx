@@ -3,6 +3,7 @@ import Icon from './Icon';
 import {missionDetails} from './missionDetails';
 import {modelCatalog} from './modelCatalog';
 import {stories} from './stories';
+import {setupScrollReveal} from './scrollReveal';
 
 const HardwareViewer = lazy(() => import('./HardwareViewer'));
 class ModelBoundary extends Component {
@@ -40,15 +41,17 @@ function MissionCheck({story,completed,onComplete}) {
 export default function MissionPage({story,completed,onComplete}) {
   const details = missionDetails[story.id];
   const title = useRef(null);
+  const page = useRef(null);
   useEffect(()=>{
     const section = new URLSearchParams(window.location.hash.split('?')[1]).get('section');
     if (section) document.getElementById(section)?.scrollIntoView({behavior:'instant'});
     else title.current?.focus({preventScroll:true});
   },[]);
+  useEffect(() => setupScrollReveal(page.current), [story.id]);
   const jump = (event,id) => { event.preventDefault(); const section=document.getElementById(id); section?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); section?.focus({preventScroll:true}); };
   const sources = [...(details.sources||[]),...story.links,...(story.record?[['NASA mission record',story.record]]:[])].filter((item,index,array)=>array.findIndex(other=>other[1]===item[1])===index);
   const next = stories[(stories.findIndex(s=>s.id===story.id)+1)%stories.length];
-  return <main id="main-content" className={'mission-page page-shell ' + story.world.toLowerCase()}>
+  return <main ref={page} id="main-content" className={'mission-page page-shell ' + story.world.toLowerCase()}>
     <div className="breadcrumbs"><a href="#/">Home</a><span>/</span><a href="#/archive">The archive</a><span>/</span><span>{story.name}</span></div>
     <header className="mission-intro">
       <div className="mission-heading"><p className="kicker ink">{story.world} / {story.mission}</p><h1 ref={title} tabIndex="-1">{story.name}</h1><p className="mission-deck">{story.title}.</p><p className="mission-summary">{story.blurb}</p><span className="mission-status"><span/>{story.status}</span></div>
