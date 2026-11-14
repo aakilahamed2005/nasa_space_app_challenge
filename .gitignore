@@ -1,3 +1,28 @@
-node_modules/
-dist/
+# Installed dependencies and generated builds
+/node_modules/
+/dist/
+
+# Local hosting configuration and source-review downloads/helpers
+/.openai/
+/.source-cache/
+/scripts/fetch-challenge-sources.ps1
+
+# Local export archives
+/*.zip
+/*.tar.gz
+
+# Unused font files (keep Inter WOFF2 and its license)
+/public/roboto.ttf
+/public/roboto-license.txt
+/public/inter.ttf
+
+# Assets for stories withheld from the current archive
+/public/mgs.webp
+/public/magellan.webp
+/public/galileo.webp
+/public/spitzer.webp
+/public/models/mgs.glb
+/public/models/magellan.glb
+/public/models/galileo.glb
+/public/models/spitzer.glb
 

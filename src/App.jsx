@@ -4,7 +4,7 @@ import Icon from './Icon';
 import {setupSmoothScrolling, scrollPageTo} from './smoothScroll';
 
 const MissionPage = lazy(() => import('./MissionPage'));
-const featuredIds = ['eagle', 'opportunity', 'dawn', 'spitzer'];
+const featuredIds = ['eagle', 'opportunity', 'dawn', 'kepler'];
 const initialProgress = () => {
   try { const value = JSON.parse(localStorage.getItem('offworld-completed') || '[]'); return Array.isArray(value) ? value.filter(id => stories.some(s => s.id === id)) : []; }
   catch { return []; }
@@ -104,7 +104,7 @@ function Archive({completed, filter, setFilter, search, setSearch}) {
   const visible = stories.filter(s => (filter === 'All' || s.world === filter || (filter === 'Beyond' && !['Moon','Mars'].includes(s.world))) && [s.name,s.mission,s.site,s.world].join(' ').toLowerCase().includes(searchTerm));
   return <main id="main-content" className="archive-page page-shell">
     <a className="breadcrumb" href="#/">Home /</a>
-    <div className="page-intro"><p className="kicker ink">MOON, MARS &amp; BEYOND</p><h1 tabIndex="-1">The archive.</h1><p>Seventeen machines. Decades of discovery. Choose a mission and explore the science behind it.</p></div>
+    <div className="page-intro"><p className="kicker ink">MOON, MARS &amp; BEYOND</p><h1 tabIndex="-1">The archive.</h1><p>{stories.length} stories based on the challenge’s supplied NASA resources and NSSDCA records. Choose a mission to explore its history and sources.</p></div>
     <section aria-label="Mission archive">
       <div className="archive-tools"><div className="filters" aria-label="Filter by world">{[['All','All worlds'],['Moon','Moon'],['Mars','Mars'],['Beyond','Beyond']].map(([value,label]) => <button key={value} aria-pressed={filter===value} onClick={() => setFilter(value)}>{label}</button>)}</div>
         <div className="catalog-search"><label htmlFor="search">Find a mission</label><input id="search" type="search" value={search} placeholder="Apollo, Mars, Kepler…" onChange={e=>setSearch(e.target.value)}/></div></div>
