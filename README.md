@@ -10,7 +10,8 @@ Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. 
 
 ## Pages
 
-- `#/`: four featured stories, introduction, and a link to the full collection.
+- `#/`: exploration choices, four featured stories, a compact activities invitation, and an introduction.
+- `#/activities`: a dedicated hub for spacecraft scale comparison, mission building, and classroom activities.
 - `#/archive`: all 17 entries with destination filters and search.
 - `#/map`: seven selectable Moon and Mars sites and a list covering all 17 stories. The list opens by default on narrow screens.
 - `#/timeline`: milestones from all 17 stories, grouped by decade and filterable by destination and event type.

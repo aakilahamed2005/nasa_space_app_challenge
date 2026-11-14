@@ -12,10 +12,10 @@ import './whatRemains.css';
 const storiesById = new Map(stories.map(story => [story.id, story]));
 const mapped = new Set(surfaceSites.flatMap(site => site.missions));
 const outcomeTerms = [
-  ['clock', 'Mission ended', 'The mission team closed operations. The last transmission may have come earlier.'],
-  ['globe', 'Contact lost', 'Earth stopped receiving a signal. The last contact can establish a location or trajectory at that time.'],
-  ['cube', 'Hardware remains', 'Physical equipment was left behind at a known or approximate site.'],
-  ['down', 'Spacecraft entered an atmosphere', 'The spacecraft descended into an atmosphere. Magellan and Galileo were destroyed during entry.'],
+  ['missionEnded', 'Mission ended', 'The mission team closed operations. The last transmission may have come earlier.'],
+  ['contactLost', 'Contact lost', 'Earth stopped receiving a signal. The last contact can establish a location or trajectory at that time.'],
+  ['lander', 'Hardware remains', 'Physical equipment was left behind at a known or approximate site.'],
+  ['atmosphericEntry', 'Spacecraft entered an atmosphere', 'The spacecraft descended into an atmosphere. Magellan and Galileo were destroyed during entry.'],
 ];
 
 function OutcomeCard({story}) {
@@ -73,17 +73,19 @@ export default function WhatRemains({initialOutcome, initialDestination}) {
       <h1 ref={heading} tabIndex="-1">What remains?</h1>
       <p>See what happened to the hardware in all {stories.length} stories, from lunar landing stages to spacecraft that went silent.</p>
     </header>
-    <section className="outcome-guide" aria-labelledby="outcome-guide-title">
-      <h2 id="outcome-guide-title">How to read the outcomes</h2>
-      <p>One spacecraft can have more than one outcome. Opportunity’s mission ended after contact was lost, and the rover remains on Mars.</p>
-      <dl className="outcome-diagram">
+    <div className="outcome-guide">
+      <p>A spacecraft can have multiple outcomes—for example, its mission ended while its hardware remains on another world.</p>
+      <details className="outcome-definitions">
+        <summary>What do these labels mean?</summary>
+        <dl className="outcome-diagram">
         {outcomeTerms.map(([icon, term, description]) => <div key={term}>
           <Icon name={icon} size={24}/>
           <dt>{term}</dt>
           <dd>{description}</dd>
         </div>)}
-      </dl>
-    </section>
+        </dl>
+      </details>
+    </div>
     <div className="remains-tools">
       <DestinationFilters value={destination} onChange={world => updateFilters(outcome, world)}/>
       <label>Where did the hardware end up?

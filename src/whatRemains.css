@@ -1,18 +1,20 @@
-.remains-page {
-  background: radial-gradient(ellipse at top right, #f7e2cb, transparent 620px);
-}
-
 .outcome-guide {
-  padding: clamp(16px, 3vw, 28px);
   margin-bottom: 22px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fffaf2;
 }
 
-.outcome-guide h2 {
-  margin: 0;
-  letter-spacing: -.035em;
+.outcome-guide > p {
+  margin: 0 0 8px;
+}
+
+.outcome-definitions summary {
+  width: fit-content;
+  padding: 10px 0;
+  color: var(--rust);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .outcome-guide p,
