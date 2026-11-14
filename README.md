@@ -14,7 +14,11 @@ Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. 
 - `#/archive`: all 17 entries with destination filters and search.
 - `#/map`: seven selectable Moon and Mars sites and a list covering all 17 stories. The list opens by default on narrow screens.
 - `#/timeline`: milestones from all 17 stories, grouped by decade and filterable by destination and event type.
-- `#/mission/dawn` (and each other story ID): a dedicated mission page with facts, interactive hardware, expanded explanations, timeline, legacy, quiz, and primary NASA sources.
+- `#/remains`: a visual guide to all 17 stories, filterable by destination and outcome, with links to their timelines, legacy sections, and mapped sites.
+- `#/scale`: six source-linked spacecraft measurements on one ruler, with selectable rows and metric or imperial units.
+- `#/builder`: three mission-design challenges with science-driven hints and links to archival examples.
+- `#/classroom`: three printable activities for ages 11–14, with mission references and teacher notes.
+- `#/mission/dawn` (and each other story ID): a dedicated mission page with facts, interactive hardware, synthesized audio and a matching transcript, an evidence trail, expanded explanations, timeline, planned-versus-actual comparison, legacy, quiz, and primary NASA sources.
 
 Hash routes work with static hosting, direct links, browser Back/Forward, and refreshes without a server-side routing configuration. The legacy `#archive` and `#about` links are retained. Quiz progress is stored only in the visitor's browser.
 
@@ -37,7 +41,7 @@ The November 14, 2026 content review checked mission dates, status, location, an
 - The landing page does not load Three.js, the 3D viewer, or GLBs. The viewer downloads only after selecting **Explore in 3D**.
 - Mission content is a separate route chunk. Initial JS/CSS is checked against a 110 KB gzip budget (currently about 79 KB). The variable Inter Latin font is 48 KB; hero image is 269 KB.
 - GLBs are individually below 4 MB. The renderer draws on interaction/resize or during a short requested demonstration, rather than maintaining a continuous animation loop.
-- The background grid and spacecraft line art are lightweight SVG/CSS. Cards use lazy-loaded local images; no third-party embed is loaded automatically.
+- The background grid and spacecraft line art are lightweight SVG/CSS. Cards use lazy-loaded local images. Audio plays from local MP3s on demand, with no automatic playback or third-party embed.
 - Reduced motion disables parallax, navigation animation, and the cursor tracker. The native pointer remains available. The tracker is hidden on touch devices.
 - The viewer has keyboard and button camera controls, loading/error feedback, and an archive-image alternative. Mission navigation, filters, instrument disclosures, and quizzes use native accessible controls.
 

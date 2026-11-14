@@ -1,0 +1,18 @@
+.mission-audio audio {
+  display: block;
+  width: min(100%, 480px);
+}
+
+.audio-transcript {
+  max-width: 640px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.audio-transcript summary {
+  min-height: 44px;
+  padding-top: 12px;
+  color: var(--rust);
+  font-weight: 700;
+  cursor: pointer;
+}

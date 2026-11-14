@@ -1,0 +1,354 @@
+.exploration-activity {
+  max-width: 1120px;
+}
+
+.exploration-activity .page-intro {
+  margin-bottom: 32px;
+}
+
+.exploration-activity h1 {
+  overflow-wrap: anywhere;
+}
+
+.activity-controls,
+.builder-grid,
+.lesson-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.activity-controls {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.exploration-activity fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px 14px;
+  border: 1px solid #bc9f89;
+  border-radius: 12px;
+}
+
+.exploration-activity legend {
+  padding-inline: 6px;
+  font-weight: 700;
+}
+
+.activity-options,
+.activity-actions,
+.activity-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+}
+
+.activity-actions :is(button, a),
+.activity-units button {
+  min-height: 44px;
+}
+
+.activity-options label,
+.builder-choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.exploration-activity input {
+  flex: none;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--rust);
+}
+
+.exploration-activity select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid #9d8271;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fffaf2;
+  font: inherit;
+}
+
+.spacecraft-chart,
+.builder-question,
+.builder-feedback-copy,
+.classroom-lesson {
+  margin: 0;
+  padding: clamp(15px, 3vw, 25px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fffaf2;
+}
+
+.spacecraft-chart {
+  margin-top: 24px;
+}
+
+.spacecraft-chart figcaption,
+.lesson-goal {
+  color: #624e46;
+  line-height: 1.65;
+}
+
+.spacecraft-chart ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.spacecraft-chart li {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.activity-count,
+.measure-source,
+.scale-ruler {
+  font-size: .83rem;
+  color: #624e46;
+}
+
+.scale-row-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.scale-row-label a {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.scale-row-label span {
+  color: #624e46;
+  font-size: .9rem;
+}
+
+.scale-row-label strong {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.measure-source,
+.scale-row-label a,
+.classroom-lesson nav a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.scale-track {
+  height: 15px;
+  margin: 9px 0;
+  background: repeating-linear-gradient(to right, #bd9a80 0 1px, #f2e3d3 1px 25%);
+  border-right: 1px solid #bd9a80;
+}
+
+.scale-track span {
+  display: block;
+  height: 100%;
+  background: #a3432e;
+}
+
+[data-world="moon"] .scale-track span {
+  background: #59536d;
+}
+
+[data-world="beyond"] .scale-track span {
+  background: #2a655a;
+}
+
+.scale-ruler {
+  display: grid;
+  grid-template-columns: .5fr repeat(3, 1fr) .5fr;
+  justify-items: center;
+  border-top: 1px solid #bd9a80;
+  padding-top: 7px;
+}
+
+.scale-ruler span:first-child {
+  justify-self: start;
+}
+
+.scale-ruler span:last-child {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.builder-question label {
+  font-weight: 700;
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.builder-question h2,
+.builder-feedback h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.25;
+  margin-bottom: 0;
+}
+
+.builder-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 22px 0;
+}
+
+.builder-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.builder-choices label {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffaf2;
+}
+
+.builder-choices label:has(input:checked) {
+  border-color: var(--rust);
+  background: #f5dfcc;
+}
+
+.builder-choices small {
+  display: block;
+  color: #624e46;
+  line-height: 1.5;
+}
+
+.builder-form button:disabled {
+  background: #e7d9cd;
+  color: #624e46;
+  cursor: default;
+}
+
+.builder-feedback-copy {
+  margin-top: 18px;
+  border-left: 4px solid var(--rust);
+}
+
+.builder-feedback h2 {
+  margin-top: 0;
+}
+
+.builder-feedback-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.builder-form > .text-link {
+  margin-top: 12px;
+}
+
+.lesson-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+.classroom-lesson h2 {
+  margin: 7px 0 10px;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.lesson-time {
+  margin: 0;
+  color: var(--rust);
+  font-weight: 750;
+}
+
+.classroom-lesson li + li {
+  margin-top: 10px;
+}
+
+.classroom-lesson ol {
+  padding-left: 1.4rem;
+  line-height: 1.55;
+}
+
+.classroom-lesson nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  color: var(--rust);
+}
+
+.classroom-lesson nav a,
+.teacher-notes summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.teacher-notes {
+  border-top: 1px solid var(--line);
+}
+
+.teacher-notes summary {
+  display: list-item;
+  padding-top: 12px;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.teacher-notes p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .exploration-activity .page-intro h1 {
+    font-size: clamp(2.15rem, 10vw, 3rem);
+    text-wrap: balance;
+  }
+
+  .activity-controls,
+  .builder-grid,
+  .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  body:has(.classroom-actions) :is(.site-header, footer, .breadcrumbs, .skip, .cursor-tracker, .classroom-actions) {
+    display: none !important;
+  }
+
+  body:has(.classroom-actions),
+  body:has(.classroom-actions) .classroom-lesson {
+    background: white;
+    color: black;
+  }
+
+  body:has(.classroom-actions) .exploration-activity {
+    padding: 0;
+  }
+
+  body:has(.classroom-actions) .lesson-grid {
+    display: block;
+  }
+
+  .classroom-lesson {
+    break-inside: avoid;
+    margin-bottom: 14px;
+  }
+
+  .classroom-lesson nav a {
+    min-height: 0;
+  }
+}

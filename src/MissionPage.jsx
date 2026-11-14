@@ -2,6 +2,9 @@ import React, {Component, lazy, Suspense, useEffect, useRef, useState} from 'rea
 import Icon from './Icon';
 import Breadcrumbs from './Breadcrumbs';
 import MissionImage from './MissionImage';
+import MissionComparison from './MissionComparison';
+import MissionEvidence from './MissionEvidence.jsx';
+import MissionAudio from './MissionAudio';
 import {missionDetails} from './missionDetails';
 import {locationLabel, surfaceSites} from './missionLocations';
 import {modelCatalog} from './modelCatalog';
@@ -29,7 +32,9 @@ const missionTerms = [
   ['Spectrometer', 'An instrument that separates a signal into parts, such as different wavelengths of light, to help identify materials.'],
   ['Sol', 'A day on Mars. It lasts about 24 hours and 39 minutes.'],
   ['Flyby', 'A close pass by a world as the spacecraft continues along its path.'],
-  ['Heliocentric orbit', 'A path around the Sun, also called a solar orbit.'],
+  ['Solar orbit', 'A path around the Sun. Earth and some spacecraft follow solar orbits.'],
+  ['Heliocentric orbit', 'Another name for a solar orbit. Heliocentric means centered on the Sun.'],
+  ['Mission relay', 'A spacecraft that receives a signal from another craft and passes it along. A Mars orbiter can relay a lander’s measurements to Earth.'],
 ];
 
 class ModelBoundary extends Component {
@@ -101,7 +106,8 @@ export default function MissionPage({story,completed,onComplete}) {
     <header className="mission-intro">
       <div className="mission-heading"><p className="kicker ink">{story.world} / {story.mission}</p><h1 ref={title} tabIndex="-1">{story.name}</h1><p className="mission-deck">{story.title}.</p><p className="mission-summary">{story.blurb}</p><span className="mission-status"><span/>{story.status}</span>
         <nav className="archive-links mission-explore" aria-label="Explore this mission">
-          <a className="text-link" href={'#/mission/' + story.id + '?section=overview'} onClick={event=>jump(event,'overview')}>Read the story <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href={'#/mission/' + story.id + '?section=overview'} onClick={event=>jump(event,'overview')}>Read full story <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href={'#/mission/' + story.id + '?section=audio'} onClick={event=>jump(event,'audio')}>Listen to the story <Icon name="arrow" size={17}/></a>
           <a className="text-link" href={'#/map?mission=' + story.id}>{onMap ? 'View on map' : 'Find in map list'} <Icon name="arrow" size={17}/></a>
           <a className="text-link" href={'#/timeline?mission=' + story.id}>View in timeline <Icon name="arrow" size={17}/></a>
         </nav>
@@ -109,16 +115,19 @@ export default function MissionPage({story,completed,onComplete}) {
       <MissionVisual story={story}/>
     </header>
     <dl className="mission-facts">{[['Mission type',details.type],['Launch',details.launch],['Destination',story.world],['Mission span',details.duration]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    <div className="mission-layout"><nav className="mission-nav" aria-label="On this page"><p>IN THIS STORY</p>{[['overview','Overview'],['discovery','The discoveries'],['hardware','The hardware'],['timeline','Mission timeline'],['legacy','What remains'],['sources','Explore the sources']].map(([id,label])=><a key={id} href={'#/mission/'+story.id+'?section='+id} onClick={event=>jump(event,id)}>{label}<span>↗</span></a>)}</nav>
+    <div className="mission-layout"><nav className="mission-nav" aria-label="On this page"><p>IN THIS STORY</p>{[['overview','Overview'],['audio','Listen to the story'],['discovery','The discoveries'],['evidence','Evidence trail'],['hardware','The hardware'],['timeline','Mission timeline'],['comparison','Planned vs. actual'],['legacy','What remains'],['sources','Explore the sources']].map(([id,label])=><a key={id} href={'#/mission/'+story.id+'?section='+id} onClick={event=>jump(event,id)}>{label}<span>↗</span></a>)}</nav>
       <article className="mission-article">
         <section id="overview" tabIndex="-1"><p className="kicker ink">01 / THE MISSION</p><h2>A closer look.</h2>{details.overview.map(p=><p key={p}>{p}</p>)}
           <details className="mission-glossary"><summary>Mission glossary</summary>
             <dl>{missionTerms.map(([term, definition]) => <div key={term}><dt>{term}</dt><dd>{definition}</dd></div>)}</dl>
           </details>
         </section>
+        <MissionAudio story={story}/>
         <section id="discovery" tabIndex="-1"><p className="kicker ink">02 / THE SCIENCE</p><h2>What did we learn?</h2>{details.sections.map(section=><div className="science-section" key={section.title}><h3>{section.title}</h3>{section.paragraphs.map(p=><p key={p}>{p}</p>)}</div>)}</section>
+        <MissionEvidence missionId={story.id}/>
         <section id="hardware" tabIndex="-1"><p className="kicker ink">03 / THE ENGINEERING</p><h2>Built to ask questions.</h2><p>Explore the hardware that made this mission possible. Select a component to learn what it did.</p><div className="instrument-list">{story.parts.map(([name,description],index)=><details key={name}><summary><span className="instrument-number">0{index+1}</span>{name}<span className="expand-mark">+</span></summary><p>{description}</p></details>)}</div><a className="text-link" href={'#/mission/'+story.id+'?section=spacecraft'} onClick={event=>jump(event,'spacecraft')}>Return to the spacecraft viewer <Icon name="arrow"/></a></section>
         <section id="timeline" tabIndex="-1"><p className="kicker ink">04 / THE JOURNEY</p><h2>A mission in moments.</h2><ol className="timeline">{details.timeline.map(([date,event])=><li key={date+event}><span>{date}</span><p>{event}</p></li>)}</ol></section>
+        <MissionComparison missionId={story.id} actualSource={details.sources[0]}/>
         <section id="legacy" tabIndex="-1"><p className="kicker ink">05 / THE LEGACY</p><h2>{story.chapters[2][0]}</h2><p>{story.chapters[2][1]}</p><div className="legacy-note"><span>{locationLabel(story.id)}</span><strong>{story.site}</strong><p>{story.status}</p></div><MissionCheck {...{story,completed,onComplete}}/></section>
         <section id="sources" tabIndex="-1" className="mission-sources"><p className="kicker ink">KEEP EXPLORING</p><h2>From the mission records.</h2><p>This story draws on NASA mission histories, science results, and instrument records. Follow the original sources for deeper reading.</p><ul>{sources.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}<span>↗</span></a></li>)}</ul></section>
       </article>

@@ -113,8 +113,8 @@ export const missionDetails = {
       section('Working within arm’s reach', 'The lander’s arm collected nearby soil for analysis. Its instrument suite included cameras, chemical and biological experiments, and a seismometer. Large rocks around the lander constrained where samples could be taken. The biology investigations, considered alongside Viking 1’s results, did not establish that Mars harbored life.'),
       section('Two viewpoints on one world', 'The Viking 2 orbiter finished operations before the lander, which continued until April 1980. The surviving hardware is still at the landing site. Its scientific value includes the ability to compare northern surface conditions with the different setting examined by Viking 1, rather than treating either site as the whole story of Mars.')
     ],
-    timeline: [['September 9, 1975','Viking 2 launches.','Launch'],['September 3, 1976','The lander arrives in Utopia Planitia.','Landing'],['April 12, 1980','Lander operations end.','Mission end']],
-    sources: [['Viking 2 mission',nasa('viking-2')],['Viking spacecraft and experiments',nasa('viking/spacecraft-and-science')]]
+    timeline: [['September 9, 1975','Viking 2 launches.','Launch'],['September 3, 1976','The lander arrives in Utopia Planitia.','Landing'],['April 11, 1980','The last data from the lander reach Earth, according to NASA’s Viking project summary.','Final signal'],['April 12, 1980','NASA’s Viking 2 mission record lists the end of the lander mission.','Mission end']],
+    sources: [['Viking 2 mission',nasa('viking-2')],['Viking project summary',nasa('viking')],['Viking spacecraft and experiments',nasa('viking/spacecraft-and-science')]]
   },
   insight: {
     type: 'Geophysical lander', launch: 'May 5, 2018', duration: 'About 4 years on Mars',
@@ -169,7 +169,7 @@ export const missionDetails = {
       section('A brief encounter with a giant', 'During the Jupiter flyby, particle detectors and magnetic measurements sampled the planet’s intense surrounding environment. A flyby offers limited time near the target, so the sequence of observations must be planned carefully. Pioneer’s results helped establish the radiation conditions that future spacecraft would have to tolerate.'),
       section('Silence does not mean a stop', 'NASA received the last weak signal in January 2003, after electrical power had declined substantially. The spacecraft continues along its outbound trajectory without communicating. Its motion does not require continuous engine thrust: in space, a vehicle keeps moving while gravity changes its path.')
     ],
-    timeline: [['March 2, 1972','Pioneer 10 launches.','Launch'],['December 4, 1973','The spacecraft makes its closest approach to Jupiter.','Orbit & flyby'],['March 31, 1997','The science mission ends. Intermittent contacts continue.','Mission end'],['January 23, 2003','Earth receives its last signal.','Final signal']],
+    timeline: [['March 2, 1972','Pioneer 10 launches.','Launch'],['December 4, 1973','The spacecraft makes its closest approach to Jupiter (December 3 in California).','Orbit & flyby'],['March 31, 1997','Routine tracking ends. Intermittent contacts continue.','Mission end'],['January 23, 2003','Earth receives its last signal.','Final signal']],
     sources: [['Pioneer 10 mission',nasa('pioneer-10')],['Launch and spacecraft design','https://www.nasa.gov/history/50-years-ago-pioneer-10-launches-to-explore-jupiter/'],['The final signal','https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/']]
   },
   kepler: {
@@ -211,8 +211,8 @@ export const missionDetails = {
       section('New science in old observations', 'In 2023, researchers reported changes in a volcanic vent in Magellan images collected months apart in 1991. They investigated whether different viewing angles could explain the appearance before interpreting it as evidence of volcanic activity. The discovery shows why preserving original observations matters: a new question can make an old dataset valuable again.'),
       section('The maps survived the spacecraft', 'The mission ended with a descent into Venus’s atmosphere in 1994, which destroyed Magellan. There is no intact orbiter waiting at Venus today. What remains is a radar archive that continues to guide geological research and planning for later Venus missions.')
     ],
-    timeline: [['May 4, 1989','Magellan launches aboard Space Shuttle Atlantis.','Launch'],['August 10, 1990','It enters Venus orbit.','Orbit & flyby'],['October 13, 1994','Contact ends after Magellan is sent into Venus’s atmosphere.','Mission end'],['March 2023','A study reports volcanic changes in its archived images.','Discovery']],
-    sources: [['Magellan mission',nasa('magellan')],['Volcanic activity in archived data','https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/']]
+    timeline: [['May 4, 1989','Magellan launches aboard Space Shuttle Atlantis.','Launch'],['August 10, 1990','It enters Venus orbit.','Orbit & flyby'],['October 12, 1994','NASA’s spacecraft chronology dates the loss of signal to October 12. NASA Science lists October 13.','Final signal'],['October 13, 1994','Magellan is presumed destroyed during atmospheric entry.','Mission end'],['March 2023','A study reports volcanic changes in its archived images.','Discovery']],
+    sources: [['Magellan mission',nasa('magellan')],['NASA spacecraft chronology','https://nssdc.gsfc.nasa.gov/planetary/magellan.html'],['Volcanic activity in archived data','https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/']]
   },
   galileo: {
     type: 'Jupiter orbiter and atmospheric probe', launch: 'October 18, 1989', duration: 'Nearly 14 years',
