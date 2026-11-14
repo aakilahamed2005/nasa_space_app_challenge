@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState, lazy, Suspense} from 'react';
 import {stories} from './stories';
 import Icon from './Icon';
+import {setupSmoothScrolling, scrollPageTo} from './smoothScroll';
 
 const MissionPage = lazy(() => import('./MissionPage'));
 const featuredIds = ['eagle', 'opportunity', 'dawn', 'spitzer'];
@@ -123,6 +124,7 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(setupSmoothScrolling, []);
   const [route,setRoute] = useState(readRoute);
   const [completed,setCompleted] = useState(initialProgress);
   const [filter,setFilter] = useState('All');
@@ -131,8 +133,8 @@ export default function App() {
   useEffect(() => { const change=()=>setRoute(readRoute()); window.addEventListener('hashchange',change); return ()=>window.removeEventListener('hashchange',change); }, []);
   useEffect(() => {
     document.title = `${story ? story.name : route.path === '/archive' ? 'The archive' : 'Left on Another World'}${story || route.path === '/archive' ? ' · Left on Another World' : ''}`;
-    if (!route.section) { window.scrollTo({top:0,behavior:'instant'}); document.querySelector('main h1')?.focus({preventScroll:true}); }
-    else document.getElementById(route.section)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    if (!route.section) { scrollPageTo(0, {immediate:true}); document.querySelector('main h1')?.focus({preventScroll:true}); }
+    else scrollPageTo(document.getElementById(route.section));
   }, [route.path,route.section,story]);
   const markComplete = id => setCompleted(previous => {
     if(previous.includes(id)) return previous;

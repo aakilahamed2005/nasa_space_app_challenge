@@ -4,6 +4,7 @@ import {missionDetails} from './missionDetails';
 import {modelCatalog} from './modelCatalog';
 import {stories} from './stories';
 import {setupScrollReveal} from './scrollReveal';
+import {scrollPageTo} from './smoothScroll';
 
 const HardwareViewer = lazy(() => import('./HardwareViewer'));
 class ModelBoundary extends Component {
@@ -44,11 +45,11 @@ export default function MissionPage({story,completed,onComplete}) {
   const page = useRef(null);
   useEffect(()=>{
     const section = new URLSearchParams(window.location.hash.split('?')[1]).get('section');
-    if (section) document.getElementById(section)?.scrollIntoView({behavior:'instant'});
+    if (section) scrollPageTo(document.getElementById(section), {immediate:true});
     else title.current?.focus({preventScroll:true});
   },[]);
   useEffect(() => setupScrollReveal(page.current), [story.id]);
-  const jump = (event,id) => { event.preventDefault(); const section=document.getElementById(id); section?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); section?.focus({preventScroll:true}); };
+  const jump = (event,id) => { event.preventDefault(); const section=document.getElementById(id); scrollPageTo(section); section?.focus({preventScroll:true}); };
   const sources = [...(details.sources||[]),...story.links,...(story.record?[['NASA mission record',story.record]]:[])].filter((item,index,array)=>array.findIndex(other=>other[1]===item[1])===index);
   const next = stories[(stories.findIndex(s=>s.id===story.id)+1)%stories.length];
   return <main ref={page} id="main-content" className={'mission-page page-shell ' + story.world.toLowerCase()}>
