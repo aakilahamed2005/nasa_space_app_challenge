@@ -1,29 +1,36 @@
 # Left on Another World
 
-An interactive archive for the NASA Space Apps Challenge **Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars**. Developed by Aakil Ahamed and Hafeel Faleel.
+An interactive archive created for the NASA Space Apps Challenge **Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars**. Developed by Aakil Ahamed and Hafeel Faleel.
 
-## Run on Windows
+## Run locally
 
-1. Install Node.js 22 or newer. The current project was built with Node.js 24.
-2. Open PowerShell and change to the `offworld-archive` folder, the folder containing `package.json`.
-3. Run:
+With Node.js 22 or newer, run `npm.cmd ci`, then `npm.cmd run dev` from this folder on Windows. Open the Local URL printed by Vite. On macOS/Linux, use `npm` instead of `npm.cmd`.
 
-   ```powershell
-   npm.cmd ci
-   npm.cmd run dev
-   ```
+Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. Run `npm.cmd run check` after building for page-rendering, content coverage, asset integrity, and download-budget checks.
 
-4. Open the Local URL Vite prints, usually http://localhost:5173/. Use Ctrl+C to stop the server.
+## Pages
 
-On macOS or Linux, use `npm` instead of `npm.cmd`. For the built version, run `npm run build` and then `npm run preview`. The first install needs internet access. The archive, images, Inter font, and 3D model assets are served locally after installation. Source links open external sites.
+- `#/`: four featured stories, introduction, and a link to the full collection.
+- `#/archive`: all 17 entries with destination filters and search.
+- `#/mission/dawn` (and each other story ID): a dedicated mission page with facts, interactive hardware, expanded explanations, timeline, legacy, quiz, and primary NASA sources.
 
-## Explore the archive
+Hash routes work with static hosting, direct links, browser Back/Forward, and refreshes without a server-side routing configuration. The legacy `#archive` and `#about` links are retained. Quiz progress is stored only in the visitor's browser.
 
-Browse 16 spacecraft and the Apollo 15 ALSEP science station. Use the world filters or search for a mission, open its story, orbit the hardware, and try the mission check. Quiz progress stays on that browser. A WebGL-capable browser is needed for the 3D view, and every story also has an image and a text description.
+## Models and sources
 
-Falcon and ALSEP share [NSSDCA record 1971-063C](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C). Falcon's 3D view uses the NASA Lunar Module mesh and includes the [NSSDCA diagram](https://nssdc.gsfc.nasa.gov/image/spacecraft/apollo_lm_diagram.gif) as a labeled reference. Eagle and Falcon share the NASA lunar module mesh, and Viking 1 and 2 share the NASA Viking lander mesh. The rover and ALSEP are reference-based reconstructions. Mission records and image and model credits appear inside the stories. Inter is included with its Open Font License.
+The mission layout takes inspiration from https://science.nasa.gov/mission/dawn/ while preserving this project's sand, orange, and charcoal theme. Each mission page links its NASA sources. Original educational explanations are in `src/missionDetails.js`.
 
-React drives the archive, Three.js renders the hardware, and Anime.js powers chapter transitions and model demonstrations.
+Thirteen official, self-contained NASA GLB files cover 15 entries. Eagle and Falcon share a full Apollo lunar-module model; Viking 1 and 2 share the same lander design. The InSight asset depicts the deployed lander. Each page explains relevant configuration limitations. The Apollo rover and ALSEP are explicitly labeled educational reconstructions: no downloadable versions were found in NASA's official model repository. ALSEP's spacing is compressed and its reconstruction is not a complete site survey. Model provenance and byte sizes are recorded in `src/modelCatalog.js`.
 
+The official NASA Space Apps Challenge footer logo comes from https://www.spaceappschallenge.org/brand/. Inter is locally served with its Open Font License.
 
-The footer uses the official NASA Space Apps Challenge logo from https://www.spaceappschallenge.org/brand/. The hero parallax respects reduced-motion preferences.
+## Performance and accessibility
+
+- The landing page does not load Three.js, the 3D viewer, or GLBs. The viewer downloads only after selecting **Explore in 3D**.
+- Mission content is a separate route chunk. Initial JS/CSS is checked against a 110 KB gzip budget (currently about 79 KB). The variable Inter Latin font is 48 KB; hero image is 269 KB.
+- GLBs are individually below 4 MB. The renderer draws on interaction/resize or during a short requested demonstration, rather than maintaining a continuous animation loop.
+- The background grid and spacecraft line art are lightweight SVG/CSS. Cards use lazy-loaded local images; no third-party embed is loaded automatically.
+- Reduced motion disables parallax, navigation animation, and the cursor tracker. The native pointer remains available. The tracker is hidden on touch devices.
+- The viewer has keyboard and button camera controls, loading/error feedback, and an archive-image alternative. Mission navigation, filters, instrument disclosures, and quizzes use native accessible controls.
+
+The automated checks render all 17 actual mission components and check source/model coverage, page structure, landing/archive story counts, GLB self-containment, and the built initial-bundle budget. They do not substitute for visual browser testing or measure real-network load time.

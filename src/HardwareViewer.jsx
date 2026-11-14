@@ -175,6 +175,23 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
   const sceneState = useRef(null);
   const lastAction = useRef(action);
   const [status, setStatus] = useState(asset ? 'loading' : 'ready');
+  const adjustView = (command) => {
+    const current = sceneState.current;
+    if (!current) return;
+    const {camera,controls} = current;
+    if (command === 'reset') { controls.reset(); current.frame.rotation.y = 0; }
+    else {
+      const offset = camera.position.clone().sub(controls.target);
+      const orbit = new T.Spherical().setFromVector3(offset);
+      if (command === 'left') orbit.theta -= Math.PI / 12;
+      if (command === 'right') orbit.theta += Math.PI / 12;
+      if (command === 'in') orbit.radius = Math.max(controls.minDistance, orbit.radius * .85);
+      if (command === 'out') orbit.radius = Math.min(controls.maxDistance, orbit.radius * 1.18);
+      camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(orbit));
+      controls.update();
+    }
+    current.render();
+  };
   useEffect(() => {
     const container = mount.current;
     const scene = new T.Scene();
@@ -195,7 +212,14 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
-    renderer.domElement.setAttribute('aria-hidden','true');
+    renderer.domElement.tabIndex = 0;
+    renderer.domElement.setAttribute('role','img');
+    renderer.domElement.setAttribute('aria-label','Interactive spacecraft model. Drag to orbit; use left and right arrow keys to rotate, plus and minus to zoom, or the controls below.');
+    const keyboard = event => {
+      const command = {ArrowLeft:'left',ArrowRight:'right','+':'in','=':'in','-':'out',Home:'reset'}[event.key];
+      if (command) {event.preventDefault();adjustView(command);}
+    };
+    renderer.domElement.addEventListener('keydown', keyboard);
     const camera = new T.PerspectiveCamera(37,1,.1,65);
     camera.position.set(3.8,2.6,4.5);
     const controls = new OrbitControls(camera,renderer.domElement);
@@ -205,6 +229,7 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
     controls.maxDistance = 8;
     controls.maxPolarAngle = Math.PI * .49;
     controls.update();
+    controls.saveState();
     const sun = new T.DirectionalLight('#fff0db',3.1);
     sun.position.set(-3,6,4); sun.castShadow = true;
     sun.shadow.mapSize.set(1024,1024);
@@ -225,6 +250,7 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
     scene.add(assembled.frame);
     const draco = asset ? new DRACOLoader().setDecoderPath('/draco/').setWorkerLimit(1) : null;
     let alive = true;
+    const loadingTimeout = asset ? setTimeout(() => { if (alive) setStatus('failed'); }, 25000) : null;
     function dispose(root) {
       const resources = new Set();
       root.traverse(node => {
@@ -240,6 +266,7 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
     }
     if (draco) {
       new GLTFLoader().setDRACOLoader(draco).load('/models/' + asset + '.glb', (gltf) => {
+        clearTimeout(loadingTimeout);
         if (!alive) { dispose(gltf.scene); return; }
         const original = gltf.scene;
         const bounds = new T.Box3().setFromObject(original);
@@ -260,7 +287,7 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
         assembled.frame.add(fit);
         setStatus('ready');
         render();
-      }, undefined, () => { if (alive) setStatus('failed'); });
+      }, undefined, () => { clearTimeout(loadingTimeout); if (alive) setStatus('failed'); });
     }
     const render = () => renderer.render(scene,camera);
     controls.addEventListener('change',render);
@@ -274,10 +301,11 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
     };
     const observer = new ResizeObserver(resize);
     observer.observe(container);
-    sceneState.current = {...assembled,render,motion:null};
+    sceneState.current = {...assembled,render,camera,controls,motion:null};
     resize();
     return () => {
       alive = false;
+      clearTimeout(loadingTimeout);
       sceneState.current?.motion?.cancel();
       sceneState.current = null;
       observer.disconnect();
@@ -285,6 +313,7 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
       dispose(scene);
       draco?.dispose();
       renderer.dispose();
+      renderer.domElement.removeEventListener('keydown', keyboard);
       renderer.domElement.remove();
     };
   }, [id,world,asset]);
@@ -322,6 +351,10 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
   }, [action,status]);
 
   return <div className="model" ref={mount} data-model-status={status}>
+    {status === 'ready' && <><p className="model-help">Drag to orbit · scroll to zoom</p><div className="model-controls" aria-label="3D camera controls">
+      <button aria-label="Rotate model left" onClick={()=>adjustView('left')}>←</button><button aria-label="Rotate model right" onClick={()=>adjustView('right')}>→</button>
+      <button aria-label="Zoom in" onClick={()=>adjustView('in')}>+</button><button aria-label="Zoom out" onClick={()=>adjustView('out')}>−</button><button onClick={()=>adjustView('reset')}>Reset view</button>
+    </div></>}
     {status !== 'ready' && <div className="loading" role="status"><div>
       {status === 'loading' ? 'Loading NASA’s 3D model…' : status === 'webgl' ? '3D needs WebGL on this device.' : 'The 3D model could not be loaded.'}
       {status !== 'loading' && <div><button className="primary compact" onClick={onFallback}>Open archive image</button></div>}
