@@ -68,8 +68,8 @@ function Header({path, section}) {
   return <header className="site-header" onKeyDown={dismiss}>
     <a className="logo" href="#/" aria-label="Left on Another World home">LEFT ON<br/>ANOTHER WORLD</a>
     <button ref={toggle} className="site-menu-toggle" type="button" aria-expanded={open}
-      aria-controls="main-navigation" onClick={() => setOpen(!open)}>
-      <Icon name={open ? 'close' : 'menu'} size={18}/> Menu
+      aria-label={open ? 'Close navigation' : 'Open navigation'} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
+      <Icon name={open ? 'close' : 'menu'} size={18}/>
     </button>
     <nav id="main-navigation" aria-label="Main navigation" data-open={open}>
       {[['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['About', '/?section=about']].map(([label, url]) =>
