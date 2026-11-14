@@ -2,6 +2,9 @@
 /node_modules/
 /dist/
 
+.env
+.env.local
+
 # Local hosting configuration and source-review downloads/helpers
 /.openai/
 /.source-cache/
