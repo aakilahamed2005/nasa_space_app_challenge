@@ -11,9 +11,9 @@ const MissionMap = lazy(() => import('./MissionMap'));
 const ArchiveTimeline = lazy(() => import('./ArchiveTimeline'));
 const featuredIds = ['eagle', 'opportunity', 'dawn', 'spitzer'];
 const exploreChoices = [
-  {title: 'Explore by story', description: `Browse all ${stories.length} spacecraft stories.`, href: '#/archive', icon: 'cube'},
-  {title: 'Explore by place', description: 'Find landing sites on the Moon and Mars.', href: '#/map', icon: 'globe'},
-  {title: 'Explore by time', description: 'Follow launches, landings, and discoveries on the mission timeline.', href: '#/timeline', icon: 'clock'},
+  {title: 'Explore by story', description: `Browse all ${stories.length} spacecraft stories.`, href: '#/archive', icon: 'book'},
+  {title: 'Explore by place', description: 'Find landing sites on the Moon and Mars.', href: '#/map', icon: 'pin'},
+  {title: 'Explore by time', description: 'Follow launches, landings, and discoveries on the mission timeline.', href: '#/timeline', icon: 'timeline'},
 ];
 const initialProgress = () => {
   try { const value = JSON.parse(localStorage.getItem('offworld-completed') || '[]'); return Array.isArray(value) ? value.filter(id => stories.some(s => s.id === id)) : []; }
