@@ -355,8 +355,8 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
       <button aria-label="Rotate model left" onClick={()=>adjustView('left')}>←</button><button aria-label="Rotate model right" onClick={()=>adjustView('right')}>→</button>
       <button aria-label="Zoom in" onClick={()=>adjustView('in')}>+</button><button aria-label="Zoom out" onClick={()=>adjustView('out')}>−</button><button onClick={()=>adjustView('reset')}>Reset view</button>
     </div></>}
-    {status !== 'ready' && <div className="loading" role="status"><div>
-      {status === 'loading' ? 'Loading NASA’s 3D model…' : status === 'webgl' ? '3D needs WebGL on this device.' : 'The 3D model could not be loaded.'}
+    {status !== 'ready' && <div className="loading"><div>
+      <div role="status">{status === 'loading' ? 'Loading NASA’s 3D model…' : status === 'webgl' ? '3D is unavailable on this device. You can still view the archive image.' : 'The 3D model could not be loaded. You can still view the archive image.'}</div>
       {status !== 'loading' && <div><button className="primary compact" onClick={onFallback}>Open archive image</button></div>}
     </div></div>}
   </div>;

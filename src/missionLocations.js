@@ -39,7 +39,20 @@ export const locationTypes = {
   near: 'Landing site · Abandoned hardware',
   pioneer: 'Jupiter flyby',
   kepler: 'Space telescope · Solar orbit',
+  mgs: 'Orbiter',
+  magellan: 'Orbiter · Atmospheric entry',
+  galileo: 'Orbiter · Atmospheric entry',
+  spitzer: 'Space telescope · Solar orbit',
 };
+
+export function locationLabel(id) {
+  if (id === 'pioneer') return 'Last known trajectory';
+  if (['opportunity', 'dawn', 'mgs'].includes(id)) return 'Last known location';
+  if (['lunar-rover', 'alsep', 'ingenuity'].includes(id)) return 'Approximate location';
+  if (['magellan', 'galileo'].includes(id)) return 'Mission end location';
+  if (['kepler', 'spitzer'].includes(id)) return 'Orbit at retirement';
+  return 'Final location';
+}
 
 export const worldMaps = {
   Moon: {

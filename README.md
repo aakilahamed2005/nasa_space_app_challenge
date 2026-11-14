@@ -11,25 +11,26 @@ Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. 
 ## Pages
 
 - `#/`: four featured stories, introduction, and a link to the full collection.
-<<<<<<< Updated upstream
 - `#/archive`: all 17 entries with destination filters and search.
-=======
-- `#/archive`: 13 reviewed entries with destination filters and search.
-- `#/map`: seven selectable Moon and Mars sites and a list covering all 13 stories, including spacecraft beyond the Moon and Mars. The list opens by default on narrow screens.
->>>>>>> Stashed changes
+- `#/map`: seven selectable Moon and Mars sites and a list covering all 17 stories. The list opens by default on narrow screens.
+- `#/timeline`: milestones from all 17 stories, grouped by decade and filterable by destination and event type.
 - `#/mission/dawn` (and each other story ID): a dedicated mission page with facts, interactive hardware, expanded explanations, timeline, legacy, quiz, and primary NASA sources.
 
 Hash routes work with static hosting, direct links, browser Back/Forward, and refreshes without a server-side routing configuration. The legacy `#archive` and `#about` links are retained. Quiz progress is stored only in the visitor's browser.
+
+Back restores map destination, view, and selected site, and timeline destination and event filters. Clearing mission focus keeps those choices. Archive search and destination selections stay in memory while navigating within the site.
 
 ## Models and sources
 
 The mission layout takes inspiration from https://science.nasa.gov/mission/dawn/ while preserving this project's sand, orange, and charcoal theme. Each mission page links its NASA sources. Original educational explanations are in `src/missionDetails.js`.
 
-Thirteen official, self-contained NASA GLB files cover 15 entries. Eagle and Falcon share a full Apollo lunar-module model; Viking 1 and 2 share the same lander design. The InSight asset depicts the deployed lander. Each page explains relevant configuration limitations. The Apollo rover and ALSEP are explicitly labeled educational reconstructions: no downloadable versions were found in NASA's official model repository. ALSEP's spacing is compressed and its reconstruction is not a complete site survey. Model provenance and byte sizes are recorded in `src/modelCatalog.js`.
+The 17 stories include 15 entries that use 13 official NASA GLB files and two entries with educational reconstructions. Eagle and Falcon share a full Apollo lunar-module model. Viking 1 and 2 share the same lander design. The InSight asset depicts the deployed lander. Each page explains relevant configuration limitations. The Apollo rover and ALSEP use educational reconstructions. ALSEP's spacing is compressed, and the reconstruction represents a simplified instrument layout. Model provenance and byte sizes are recorded in `src/modelCatalog.js`.
 
 The official NASA Space Apps Challenge footer logo comes from https://www.spaceappschallenge.org/brand/. Inter is locally served with its Open Font License.
 
 The map uses local basemaps from NASA’s Scientific Visualization Studio and JPL’s Solar System Simulator. Pin sources are recorded separately in `src/missionLocations.js` and linked in the map. The Opportunity and Ingenuity pins use regional coordinates, and the Apollo 15 pin groups nearby hardware around the landing site.
+
+The November 14, 2026 content review checked mission dates, status, location, and duration against the primary sources listed on the mission pages. The Opportunity and Kepler launch dates follow local launch-site dates, with the UTC dates noted in the timeline. The Viking 1 last-contact milestone uses month-level precision because NASA accounts give different November dates. Archive image credits link to the source image or its catalog record where available.
 
 ## Performance and accessibility
 
@@ -40,4 +41,4 @@ The map uses local basemaps from NASA’s Scientific Visualization Studio and JP
 - Reduced motion disables parallax, navigation animation, and the cursor tracker. The native pointer remains available. The tracker is hidden on touch devices.
 - The viewer has keyboard and button camera controls, loading/error feedback, and an archive-image alternative. Mission navigation, filters, instrument disclosures, and quizzes use native accessible controls.
 
-The automated checks render all 17 actual mission components and check source/model coverage, page structure, landing/archive story counts, GLB self-containment, and the built initial-bundle budget. They do not substitute for visual browser testing or measure real-network load time.
+The automated checks render all 17 mission pages and check source and model coverage, homepage links, story counts, map and timeline routes, GLB integrity, and the initial bundle budget. All 13 bundled GLBs matched the corresponding files in NASA’s 3D Resources repository on November 14, 2026.

@@ -43,7 +43,7 @@ const originalStories = [
     id: 'opportunity', number: '03', world: 'Mars', mission: 'Mars Exploration Rover', year: '2004–2018',
     name: 'Opportunity', title: 'The rover that followed a trail of “blueberries”',
     blurb: 'Round pebbles gave a six-wheeled geologist a clue to Mars’s watery past.',
-    site: 'Perseverance Valley', status: 'Mission complete · last contact in 2018',
+    site: 'Perseverance Valley · Meridiani Planum region, Mars', status: 'Mission complete · last contact in 2018',
     image: '/opportunity.webp', alt: 'Artist illustration of the Mars Exploration Rover with six wheels and solar panels', credit: 'NASA/JPL/Cornell University · artist’s concept',
     source: 'https://www.jpl.nasa.gov/images/pia04413-artists-concept-of-rover-on-mars/',
     links: [['Opportunity mission', 'https://science.nasa.gov/mission/mer-opportunity/'], ['Evidence of past water at Meridiani Planum', 'https://science.nasa.gov/resource/meridiani-planum-2/']],
@@ -63,7 +63,7 @@ const originalStories = [
     name: 'Ingenuity', title: 'The helicopter that learned to fly on Mars',
     blurb: 'Designed for up to five flights. It made seventy-two.',
     site: 'Valinor Hills, Jezero region', status: 'Remains on Mars · flight mission complete',
-    image: '/ingenuity.webp', alt: 'Ingenuity Mars Helicopter photographed by the Perseverance rover', credit: 'NASA/JPL-Caltech/ASU/MSSS · Perseverance image',
+    image: '/ingenuity.webp', alt: 'Rocky Martian terrain photographed from the air during Ingenuity’s sixth flight', credit: 'NASA/JPL-Caltech · Ingenuity flight photograph',
     source: 'https://science.nasa.gov/blog/surviving-an-in-flight-anomaly-what-happened-on-ingenuitys-sixth-flight/',
     links: [['Ingenuity mission', 'https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/'], ['The final airfield', 'https://science.nasa.gov/blog/farewell-to-our-flying-friend-and-closing-in-on-the-crater-rim/']],
     chapters: [

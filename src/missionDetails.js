@@ -15,7 +15,7 @@ export const missionDetails = {
       section('An experiment beyond the landing', 'A passive seismometer investigated lunar vibrations, while a laser reflector provided a target for ranging measurements from Earth. The crew also exposed a foil sheet to collect particles from the solar wind and returned it for analysis. These experiments asked different questions: what the Moon is like inside, how far away it is, and what particles arrive from the Sun.'),
       section('Reading the site from orbit', 'Later Lunar Reconnaissance Orbiter images reveal the descent stage and disturbed paths around the landing site. Changing sunlight alters the shadows, helping small features stand out. The site connects the photographs and radio conversations from 1969 with a landscape that can still be studied from above.')
     ],
-    timeline: [['July 16, 1969','Apollo 11 launches from Florida.'],['July 20, 1969','Eagle lands at Tranquility Base.'],['July 21, 1969','The ascent stage leaves the Moon.'],['July 24, 1969','The crew returns to Earth.']],
+    timeline: [['July 16, 1969','Apollo 11 launches from Florida.','Launch'],['July 20, 1969','Eagle lands at Tranquility Base.','Landing'],['July 21, 1969','The ascent stage leaves the Moon.','Operations'],['July 24, 1969','The crew returns to Earth.','Operations']],
     sources: [['Apollo 11 mission','https://www.nasa.gov/mission/apollo-11/'],['NASA lunar experiment records','https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html'],['Landing site from orbit','https://science.nasa.gov/resource/apollo-11-landing-site-from-dawn-to-dusk/']]
   },
   falcon: {
@@ -29,7 +29,7 @@ export const missionDetails = {
       section('Why Hadley mattered', 'The landing area placed the crew near both mountain material and the edge of Hadley Rille. Photographs, sample locations, and field descriptions gave the returned rocks a geological context. A sample alone can reveal composition and age; knowing its setting helps explain the larger history of the terrain.'),
       section('Hardware left as a record', 'Falcon’s ascent stage returned the crew to lunar orbit on August 2. Its descent stage remained beside the rover and experiment sites. The complete lunar-module model represents the vehicle before separation, rather than the exact present-day arrangement of equipment on the surface.')
     ],
-    timeline: [['July 26, 1971','Apollo 15 launches.'],['July 30, 1971','Falcon lands near Hadley Rille.'],['August 2, 1971','Scott and Irwin leave the surface.'],['August 7, 1971','Apollo 15 splashes down.']],
+    timeline: [['July 26, 1971','Apollo 15 launches.','Launch'],['July 30, 1971','Falcon lands near Hadley Rille.','Landing'],['August 2, 1971','Scott and Irwin leave the surface.','Operations'],['August 7, 1971','Apollo 15 splashes down.','Operations']],
     sources: [['Apollo 15 mission','https://www.nasa.gov/mission/apollo-15/'],['Apollo 15 mission summary','https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm'],['NASA lunar records','https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo15info.html']]
   },
   alsep: {
@@ -43,8 +43,8 @@ export const missionDetails = {
       section('More than one instrument', 'The payload included a surface magnetometer and instruments studying charged particles and the very thin lunar environment. A radioisotope generator supplied electricity without requiring sunlight. Cables connected the experiments to the central station, making careful placement part of the science: instruments needed suitable ground and separation from sources of interference.'),
       section('A quiet station, a useful archive', 'NASA shut down the ALSEP network on September 30, 1977. The equipment remains on the Moon, but the measurements are preserved in scientific archives. The station illustrates an important distinction: the end of data collection does not end the value of the data already collected.')
     ],
-    timeline: [['July 26, 1971','The equipment launches aboard Apollo 15.'],['July 31, 1971','The crew deploys the surface station.'],['September 30, 1977','NASA shuts down the ALSEP network.']],
-    sources: [['ALSEP hardware and operations','https://www.nasa.gov/wp-content/uploads/static/history/alsj/HamishALSEP.html'],['Apollo 15 experiment records','https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo15info.html'],['NASA radioisotope-powered missions','https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/missions/']]
+    timeline: [['July 26, 1971','The equipment launches aboard Apollo 15.','Launch'],['July 31, 1971','The crew deploys the surface station.','Operations'],['September 30, 1977','NASA shuts down the ALSEP network.','Mission end']],
+    sources: [['ALSEP hardware and operations','https://www.nasa.gov/wp-content/uploads/static/history/alsj/HamishALSEP.html'],['Apollo 15 experiment records','https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo15info.html'],['ALSEP operating dates','https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-31_ALSEP_Arrays_and_Status.htm'],['NASA radioisotope-powered missions','https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/missions/']]
   },
   'lunar-rover': {
     type: 'Crewed electric rover', launch: 'July 26, 1971', duration: '3 driving excursions',
@@ -57,11 +57,11 @@ export const missionDetails = {
       section('What the Genesis Rock tells us', 'One famous sample from the mission, rock 15415, is an anorthosite rich in plagioclase. It provided evidence about the Moon’s ancient crust. Its value comes from both laboratory analysis and the crew’s field observations: the astronauts could recognize a promising specimen, document its setting, and bring it home for repeated study.'),
       section('A field tool with a lasting footprint', 'The Apollo 15 rover covered about 27.9 kilometers and stayed on the Moon when the crew left. It did not return samples by itself; it extended the reach of the people collecting them. Its tracks and final parking place remain part of the physical record of that expedition.')
     ],
-    timeline: [['July 26, 1971','The folded rover launches with Apollo 15.'],['July 31, 1971','Scott and Irwin begin using it on the Moon.'],['August 2, 1971','The rover is left at Hadley–Apennine.']],
+    timeline: [['July 26, 1971','The folded rover launches with Apollo 15.','Launch'],['July 31, 1971','Scott and Irwin begin using it on the Moon.','Operations'],['August 2, 1971','The rover is left at Hadley–Apennine.','Operations']],
     sources: [['Rover design and Apollo 15 traverses','https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm'],['The Genesis Rock','https://science.nasa.gov/solar-system/moon/genesis-rock/']]
   },
   opportunity: {
-    type: 'Robotic rover', launch: 'July 7, 2003', duration: 'Nearly 15 years on Mars',
+    type: 'Robotic rover', launch: 'July 7, 2003', duration: 'About 14 years and 5 months from landing to last contact',
     overview: [
       'Opportunity explored Mars as a mobile field geologist. Its team used distant views to choose promising targets, then moved closer to investigate rock textures and chemistry. The goal was to reconstruct environments where water had once affected the ground, rather than to search directly for living organisms.',
       'A rover can connect measurements that would otherwise be isolated. At each stop, the shape of the landscape, the order of rock layers, and the minerals inside those layers become parts of the same investigation. Opportunity repeated that process over a route longer than 45 kilometers.'
@@ -71,8 +71,8 @@ export const missionDetails = {
       section('Building a case for ancient water', 'Hematite-rich spheres were one clue, but the interpretation depended on their surroundings too. Rock layers, mineral chemistry, and other textures provided complementary evidence of water-related processes. Finding an environment that could once have supported microbes is different from demonstrating that microbes actually lived there.'),
       section('A mission measured in persistence', 'Opportunity survived far beyond its planned 90-sol mission. A global dust storm cut off sunlight in 2018, and the last communication arrived on June 10. NASA ended recovery efforts in February 2019. Its photographs and instrument measurements still let researchers revisit places that no active rover is currently exploring.')
     ],
-    timeline: [['July 7, 2003','Opportunity launches.'],['January 2004','The rover lands at Meridiani Planum.'],['June 10, 2018','The last communication is received.'],['February 13, 2019','NASA declares the mission complete.']],
-    sources: [['Opportunity mission record',nasa('mer-opportunity')],['Evidence at Meridiani Planum','https://science.nasa.gov/resource/meridiani-planum-2/']]
+    timeline: [['July 7, 2003','Opportunity launches (July 8 UTC).','Launch'],['January 25, 2004','The rover lands at Meridiani Planum (January 24 Pacific Standard Time).','Landing'],['June 10, 2018','The last communication is received.','Final signal'],['February 13, 2019','NASA declares the mission complete.','Mission end']],
+    sources: [['Opportunity mission record',nasa('mer-opportunity')],['Evidence at Meridiani Planum','https://science.nasa.gov/resource/meridiani-planum-2/'],['Opportunity’s final traverse map','https://science.nasa.gov/photojournal/opportunitys-final-traverse-map/']]
   },
   ingenuity: {
     type: 'Experimental helicopter', launch: 'July 30, 2020', duration: '72 flights, 2021–2024',
@@ -85,8 +85,8 @@ export const missionDetails = {
       section('Small craft, demanding conditions', 'A lightweight body and fast counter-rotating blades made flight possible in very low-density air. Its solar panel recharged batteries, which also supported survival between flights. Every flight was therefore part of a wider operating cycle involving power, communications, temperature, and a suitable place to land.'),
       section('What remains after flight 72', 'The last flight took place on January 18, 2024; rotor damage ended further flying. The helicopter remains on Mars. The lasting result is more than a flight count: engineers gained experience with navigation, flight planning, and aircraft behavior in an environment where no powered aircraft had flown before.')
     ],
-    timeline: [['July 30, 2020','Ingenuity launches with Mars 2020.'],['April 19, 2021','It makes the first powered, controlled flight on another planet.'],['January 18, 2024','The helicopter completes its final flight.']],
-    sources: [['Ingenuity mission',nasa('mars-2020-perseverance/ingenuity-mars-helicopter')],['Flight navigation and the sixth-flight anomaly','https://science.nasa.gov/blog/surviving-an-in-flight-anomaly-what-happened-on-ingenuitys-sixth-flight/']]
+    timeline: [['July 30, 2020','Ingenuity launches with Mars 2020.','Launch'],['April 19, 2021','It makes the first powered, controlled flight on another planet.','Operations'],['January 18, 2024','The helicopter makes its final flight.','Operations'],['January 25, 2024','NASA announces the end of the flight mission.','Mission end']],
+    sources: [['Ingenuity mission',nasa('mars-2020-perseverance/ingenuity-mars-helicopter')],['Flight navigation and the sixth-flight anomaly','https://science.nasa.gov/blog/surviving-an-in-flight-anomaly-what-happened-on-ingenuitys-sixth-flight/'],['NASA mission end announcement','https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/']]
   },
   viking1: {
     type: 'Robotic lander', launch: 'August 20, 1975', duration: '1976–1982 surface operations',
@@ -99,7 +99,7 @@ export const missionDetails = {
       section('The difficult question of life', 'Viking’s biology experiments looked for chemical behavior that might indicate living processes. Interpreting the results required considering nonbiological explanations and comparing different instruments. The mission did not establish the presence of life. It demonstrated why a single intriguing signal needs supporting evidence before it can answer such a large question.'),
       section('A foundation for later explorers', 'The lander continued operating until 1982. Viking’s images, weather records, and soil measurements became reference points for later missions. Its durable presence on the surface is a reminder that an inactive spacecraft can mark the place where a new kind of planetary observation began.')
     ],
-    timeline: [['August 20, 1975','Viking 1 launches.'],['July 20, 1976','The lander touches down in Chryse Planitia.'],['November 1982','Communications with the lander end.']],
+    timeline: [['August 20, 1975','Viking 1 launches.','Launch'],['July 20, 1976','The lander touches down in Chryse Planitia.','Landing'],['November 1982','Communications with the lander end.','Final signal']],
     sources: [['Viking 1 mission',nasa('viking-1')],['Viking spacecraft and experiments',nasa('viking/spacecraft-and-science')]]
   },
   viking2: {
@@ -113,7 +113,7 @@ export const missionDetails = {
       section('Working within arm’s reach', 'The lander’s arm collected nearby soil for analysis. Its instrument suite included cameras, chemical and biological experiments, and a seismometer. Large rocks around the lander constrained where samples could be taken. The biology investigations, considered alongside Viking 1’s results, did not establish that Mars harbored life.'),
       section('Two viewpoints on one world', 'The Viking 2 orbiter finished operations before the lander, which continued until April 1980. The surviving hardware is still at the landing site. Its scientific value includes the ability to compare northern surface conditions with the different setting examined by Viking 1, rather than treating either site as the whole story of Mars.')
     ],
-    timeline: [['September 9, 1975','Viking 2 launches.'],['September 3, 1976','The lander arrives in Utopia Planitia.'],['April 12, 1980','Lander operations end.']],
+    timeline: [['September 9, 1975','Viking 2 launches.','Launch'],['September 3, 1976','The lander arrives in Utopia Planitia.','Landing'],['April 12, 1980','Lander operations end.','Mission end']],
     sources: [['Viking 2 mission',nasa('viking-2')],['Viking spacecraft and experiments',nasa('viking/spacecraft-and-science')]]
   },
   insight: {
@@ -127,8 +127,8 @@ export const missionDetails = {
       section('The experiment that could not dig deep enough', 'The heat probe, nicknamed the mole, was intended to burrow and measure heat escaping from below. The soil did not provide the friction its hammering mechanism needed. After extensive attempts to help it with the robotic arm, the team ended that effort. The experience still supplied useful information about the soil and the challenges of subsurface exploration.'),
       section('Science after the panels went dark', 'Accumulating dust reduced the power available from InSight’s solar arrays. The mission ended in December 2022, leaving its instruments on the surface. Its seismic archive remains valuable because new analytical methods can extract information from measurements even after the lander can no longer send another signal.')
     ],
-    timeline: [['May 5, 2018','InSight launches from California.'],['November 26, 2018','The lander reaches Elysium Planitia.'],['January 2021','The team ends attempts to bury the heat probe.'],['December 2022','The mission ends after power declines.']],
-    sources: [['InSight mission',nasa('insight')],['The mole investigation','https://www.jpl.nasa.gov/news/nasa-insights-mole-ends-its-journey-on-mars/']]
+    timeline: [['May 5, 2018','InSight launches from California.','Launch'],['November 26, 2018','The lander reaches Elysium Planitia.','Landing'],['January 2021','The team ends attempts to bury the heat probe.','Operations'],['December 15, 2022','Earth receives the last transmission from InSight.','Final signal'],['December 21, 2022','NASA announces the end of the mission.','Mission end']],
+    sources: [['InSight mission',nasa('insight')],['The mole investigation','https://www.jpl.nasa.gov/news/nasa-insights-mole-ends-its-journey-on-mars/'],['NASA mission retirement announcement','https://www.nasa.gov/missions/insight/nasa-retires-insight-mars-lander-mission-after-years-of-science/']]
   },
   dawn: {
     type: 'Asteroid-belt orbiter', launch: 'September 27, 2007', duration: '11 years',
@@ -141,7 +141,7 @@ export const missionDetails = {
       section('Different instruments, complementary clues', 'The framing camera recorded landforms, while spectrometers helped identify surface composition. An image can show where a bright deposit lies; spectral measurements help determine what it contains. Combining shape, chemistry, and geological setting is more informative than treating a visually striking feature as an answer by itself.'),
       section('A final orbit around Ceres', 'Dawn’s mission ended in 2018 after its supply of hydrazine for controlling orientation was exhausted. That was separate from the xenon used by the ion propulsion system. The spacecraft remained in orbit around Ceres, while its maps and measurements continue to support investigations of both worlds.')
     ],
-    timeline: [['September 27, 2007','Dawn launches.'],['July 2011','The spacecraft enters orbit around Vesta.'],['March 2015','Dawn arrives in orbit around Ceres.'],['November 2018','NASA announces the mission’s end.']],
+    timeline: [['September 27, 2007','Dawn launches.','Launch'],['July 16, 2011','The spacecraft enters orbit around Vesta (July 15 Pacific time).','Orbit & flyby'],['March 6, 2015','Dawn arrives in orbit around Ceres.','Orbit & flyby'],['November 1, 2018','NASA announces the mission’s end after Dawn misses scheduled contacts.','Mission end']],
     sources: [['Dawn mission',nasa('dawn')],['Comparing Vesta and Ceres',nasa('dawn/science/overview')],['Ion propulsion',nasa('dawn/technology/ion-propulsion')],['End of mission',nasa('dawn/toolkit/end-of-mission')]]
   },
   near: {
@@ -155,7 +155,7 @@ export const missionDetails = {
       section('An orbiter’s unexpected landing', 'The spacecraft was not designed as a lander, but a controlled descent brought it gently onto Eros on February 12, 2001. Surviving touchdown allowed additional measurements from the surface. The gamma-ray instrument, now much closer to the rock, obtained a stronger compositional record than it could from orbit.'),
       section('Why the last measurements mattered', 'Contact ended later that month. The final experiment showed how much the distance between an instrument and its target can affect a measurement. NEAR left behind a spacecraft on Eros and an archive linking global maps to an unusually close examination of asteroid material.')
     ],
-    timeline: [['February 17, 1996','NEAR launches.'],['February 14, 2000','It enters orbit around Eros.'],['February 12, 2001','The spacecraft lands on Eros.'],['February 28, 2001','Final contact with the spacecraft.']],
+    timeline: [['February 17, 1996','NEAR launches.','Launch'],['February 14, 2000','It enters orbit around Eros.','Orbit & flyby'],['February 12, 2001','The spacecraft lands on Eros.','Landing'],['February 28, 2001','Final contact with the spacecraft.','Final signal']],
     sources: [['NEAR Shoemaker mission',nasa('near-shoemaker')],['NASA NEAR science results','https://nssdc.gsfc.nasa.gov/planetary/mission/near/near_science.html']]
   },
   pioneer: {
@@ -169,7 +169,7 @@ export const missionDetails = {
       section('A brief encounter with a giant', 'During the Jupiter flyby, particle detectors and magnetic measurements sampled the planet’s intense surrounding environment. A flyby offers limited time near the target, so the sequence of observations must be planned carefully. Pioneer’s results helped establish the radiation conditions that future spacecraft would have to tolerate.'),
       section('Silence does not mean a stop', 'NASA received the last weak signal in January 2003, after electrical power had declined substantially. The spacecraft continues along its outbound trajectory without communicating. Its motion does not require continuous engine thrust: in space, a vehicle keeps moving while gravity changes its path.')
     ],
-    timeline: [['March 2, 1972','Pioneer 10 launches.'],['December 4, 1973','The spacecraft makes its closest approach to Jupiter.'],['January 23, 2003','Earth receives its last signal.']],
+    timeline: [['March 2, 1972','Pioneer 10 launches.','Launch'],['December 4, 1973','The spacecraft makes its closest approach to Jupiter.','Orbit & flyby'],['March 31, 1997','The science mission ends. Intermittent contacts continue.','Mission end'],['January 23, 2003','Earth receives its last signal.','Final signal']],
     sources: [['Pioneer 10 mission',nasa('pioneer-10')],['Launch and spacecraft design','https://www.nasa.gov/history/50-years-ago-pioneer-10-launches-to-explore-jupiter/'],['The final signal','https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/']]
   },
   kepler: {
@@ -183,7 +183,7 @@ export const missionDetails = {
       section('A second mission called K2', 'After two reaction wheels failed, the spacecraft could no longer maintain its original observing pattern. Engineers developed K2 by balancing sunlight pressure with the remaining control system. It observed a sequence of fields along the ecliptic, extending the scientific usefulness of hardware that had lost a critical capability.'),
       section('An archive that keeps producing questions', 'Kepler was retired in 2018 after its fuel supply became insufficient for further operations. It remains in solar orbit. Its light curves preserve changes in stellar brightness, allowing researchers to revisit planetary candidates and study stellar behavior long after the telescope stopped observing.')
     ],
-    timeline: [['March 6, 2009','Kepler launches.'],['May 2014','NASA approves the K2 mission.'],['October 30, 2018','NASA announces Kepler’s retirement.']],
+    timeline: [['March 6, 2009','Kepler launches (March 7 UTC).','Launch'],['May 2014','NASA approves the K2 mission.','Operations'],['October 30, 2018','NASA announces Kepler’s retirement.','Mission end']],
     sources: [['Kepler and K2 overview',nasa('kepler')],['Kepler mission history',nasa('kepler/in-depth')],['How K2 balanced the spacecraft','https://science.jpl.nasa.gov/projects/k2/']]
   },
   mgs: {
@@ -197,8 +197,8 @@ export const missionDetails = {
       section('Watching weather and terrain', 'The Mars Orbiter Camera had narrow-angle and wide-angle capabilities. Detailed views supported geological studies; wider views followed clouds, dust storms, and seasonal polar changes. Revisiting terrain is especially useful because a difference between images can reveal an active process rather than just a feature left by the distant past.'),
       section('A map for the next mission', 'Communications ended in 2006, when the spacecraft was in Mars orbit. The archive continued to support landing-site studies and comparisons with newer observations. Its legacy is a shared geographical framework: later measurements can be related to the same mapped landforms, elevations, and regional setting.')
     ],
-    timeline: [['November 7, 1996','Mars Global Surveyor launches.'],['September 12, 1997','The spacecraft enters Mars orbit.'],['November 2006','Communications and the mission end.']],
-    sources: [['Mars Global Surveyor mission',nasa('mars-global-surveyor')],['Science instruments',nasa('mars-global-surveyor/science-instruments')]]
+    timeline: [['November 7, 1996','Mars Global Surveyor launches.','Launch'],['September 12, 1997','The spacecraft enters Mars orbit.','Orbit & flyby'],['November 2, 2006','Earth receives its last communication.','Final signal'],['November 14, 2006','NASA records the end of the mission.','Mission end']],
+    sources: [['Mars Global Surveyor mission',nasa('mars-global-surveyor')],['Science instruments',nasa('mars-global-surveyor/science-instruments')],['JPL report on the last contact','https://www.jpl.nasa.gov/news/report-reveals-likely-causes-of-mars-spacecraft-loss/']]
   },
   magellan: {
     type: 'Venus radar orbiter', launch: 'May 4, 1989', duration: '5 years',
@@ -211,7 +211,7 @@ export const missionDetails = {
       section('New science in old observations', 'In 2023, researchers reported changes in a volcanic vent in Magellan images collected months apart in 1991. They investigated whether different viewing angles could explain the appearance before interpreting it as evidence of volcanic activity. The discovery shows why preserving original observations matters: a new question can make an old dataset valuable again.'),
       section('The maps survived the spacecraft', 'The mission ended with a descent into Venus’s atmosphere in 1994, which destroyed Magellan. There is no intact orbiter waiting at Venus today. What remains is a radar archive that continues to guide geological research and planning for later Venus missions.')
     ],
-    timeline: [['May 4, 1989','Magellan launches aboard Space Shuttle Atlantis.'],['August 10, 1990','It enters Venus orbit.'],['October 1994','The mission ends in Venus’s atmosphere.'],['March 2023','A study reports volcanic changes in its archived images.']],
+    timeline: [['May 4, 1989','Magellan launches aboard Space Shuttle Atlantis.','Launch'],['August 10, 1990','It enters Venus orbit.','Orbit & flyby'],['October 13, 1994','Contact ends after Magellan is sent into Venus’s atmosphere.','Mission end'],['March 2023','A study reports volcanic changes in its archived images.','Discovery']],
     sources: [['Magellan mission',nasa('magellan')],['Volcanic activity in archived data','https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/']]
   },
   galileo: {
@@ -225,7 +225,7 @@ export const missionDetails = {
       section('A protected ending', 'With the spacecraft aging and its propellant running low, NASA directed it into Jupiter in September 2003. This avoided the risk of a future uncontrolled collision with Europa. The decision connected an engineering action—choosing the final trajectory—with the scientific value of keeping a potentially habitable world free of contamination from the spacecraft.'),
       section('What the archive preserves', 'Galileo itself was destroyed, but its images, spectra, and magnetic measurements remain available for analysis. They provide a historical baseline for later investigations of Jupiter and its moons. New missions can test interpretations and examine how familiar features look when measured with newer instruments.')
     ],
-    timeline: [['October 18, 1989','Galileo launches aboard Atlantis.'],['December 1995','The orbiter and atmospheric probe arrive at Jupiter.'],['September 21, 2003','The orbiter enters Jupiter’s atmosphere.']],
+    timeline: [['October 18, 1989','Galileo launches aboard Atlantis.','Launch'],['December 7, 1995','Galileo enters Jupiter orbit and relays measurements from its atmospheric probe.','Orbit & flyby'],['September 21, 2003','The orbiter enters Jupiter’s atmosphere.','Mission end']],
     sources: [['Galileo mission and science results',nasa('galileo')],['NASA end-of-mission science overview','https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf']]
   },
   spitzer: {
@@ -239,7 +239,7 @@ export const missionDetails = {
       section('A second life after the coolant', 'Spitzer exhausted its liquid helium in May 2009. Some instruments could no longer operate usefully, but two shorter-wavelength camera channels continued working. Passive cooling kept the telescope cold enough for this warm mission, extending its usefulness for years beyond the original cooled phase.'),
       section('A wider view of planetary systems', 'Spitzer investigated exoplanets as well as stars and galaxies, helping characterize the TRAPPIST-1 system and measuring planetary infrared emission. Operations ended on January 30, 2020. The telescope remains in an Earth-trailing solar orbit, while its observations can still be combined with newer data to study how cosmic objects behave across different wavelengths.')
     ],
-    timeline: [['August 25, 2003','Spitzer launches.'],['May 15, 2009','Its liquid-helium supply runs out.'],['2009','Observations continue in the warm mission.'],['January 30, 2020','NASA retires the observatory.']],
+    timeline: [['August 25, 2003','Spitzer launches.','Launch'],['May 15, 2009','Its liquid-helium supply runs out.','Operations'],['July 27, 2009','Spitzer begins its warm mission.','Operations'],['January 30, 2020','NASA retires the observatory.','Mission end']],
     sources: [['Spitzer mission',nasa('spitzer')],['Spitzer instruments and mission phases','https://www.jpl.nasa.gov/news/press_kits/spitzer/quick-facts/']]
   }
 };

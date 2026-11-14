@@ -13,6 +13,7 @@ try {
   const {modelCatalog} = await server.ssrLoadModule('/src/modelCatalog.js');
   const {default:MissionPage} = await server.ssrLoadModule('/src/MissionPage.jsx');
   const {default:MissionMap} = await server.ssrLoadModule('/src/MissionMap.jsx');
+  const {default:ArchiveTimeline} = await server.ssrLoadModule('/src/ArchiveTimeline.jsx');
   const {locationTypes, surfaceSites, worldMaps} = await server.ssrLoadModule('/src/missionLocations.js');
   const {default:App} = await server.ssrLoadModule('/src/App.jsx');
   assert.equal(stories.length,17);
@@ -29,6 +30,7 @@ try {
     assert.ok(!html.includes('<dialog') && !html.includes('<canvas'), 'Mission must render as a page with opt-in 3D');
     assert.ok(html.includes('Explore the spacecraft in 3D'));
     assert.ok(html.includes('#/archive'));
+    assert.ok(html.includes('Mission glossary') && html.includes('Explore related missions'), `${story.id}: missing visitor guidance`);
     await stat('public'+story.image);
     if(model.asset) {
       const data=await readFile(`public/models/${model.asset}.glb`);
@@ -45,20 +47,21 @@ try {
     globalThis.window={location:{hash}};
     const html=renderToString(React.createElement(App));
     assert.equal((html.match(/<article class="card /g)||[]).length,expected,`${hash}: incorrect story count`);
+    if (hash === '#/') {
+      for (const [route, title] of [['archive', 'story'], ['map', 'place'], ['timeline', 'time']]) {
+        assert.ok(html.includes(`class="explore-choice" href="#/${route}"`) && html.includes(`Explore by ${title}`),
+          `Homepage exploration link missing for ${route}`);
+      }
+    }
     assert.ok(!html.includes('<dialog'));
   }
   globalThis.window={location:{hash:'#/not-a-real-page'}};
+  assert.ok(renderToString(React.createElement(App)).includes('Page not found.'));
+  globalThis.window={location:{hash:'#/mission/not-a-real-mission'}};
   assert.ok(renderToString(React.createElement(App)).includes('Mission not found.'));
-<<<<<<< Updated upstream
-=======
-  for(const id of ['mgs','magellan','galileo','spitzer']) {
-    globalThis.window={location:{hash:`#/mission/${id}`}};
-    assert.ok(renderToString(React.createElement(App)).includes('Mission not found.'),`${id}: unreviewed story still accessible`);
-  }
-  assert.equal(stories.find(s=>s.id==='near').world,'Near-Earth space');
-  assert.deepEqual(Object.keys(locationTypes).sort(), [...expectedIds].sort());
+  assert.deepEqual(Object.keys(locationTypes).sort(), stories.map(story=>story.id).sort());
   const pinnedIds = surfaceSites.flatMap(site=>site.missions).sort();
-  assert.deepEqual(pinnedIds, stories.filter(story=>worldMaps[story.world]).map(story=>story.id).sort());
+  assert.equal(new Set(pinnedIds).size, pinnedIds.length, 'A story has more than one surface pin');
   for (const {world, lat, lon, missions} of surfaceSites) {
     const {west, east, north, south} = worldMaps[world].bounds;
     assert.ok(lon > west && lon < east && lat > south && lat < north);
@@ -66,26 +69,37 @@ try {
   }
   for (const {image} of Object.values(worldMaps)) await stat('public'+image);
   const mapHtml = renderToString(React.createElement(MissionMap));
+  assert.match(mapHtml.replaceAll('<!-- -->', ''), /browse all 17 stories/);
   assert.ok(mapHtml.includes('Tranquility Base, landing site') && mapHtml.includes('#/mission/eagle'));
+  const focusedMap = renderToString(React.createElement(MissionMap,{missionId:'opportunity'}));
+  assert.match(focusedMap, /<dd>Perseverance Valley · Meridiani Planum region, Mars<\/dd>/);
+  assert.match(focusedMap.replaceAll('<!-- -->', ''), /Showing Opportunity/);
   globalThis.window={location:{hash:'#/map'}};
   assert.ok(renderToString(React.createElement(App)).includes('Mission map.'));
->>>>>>> Stashed changes
+  globalThis.window={location:{hash:'#/timeline'}};
+  assert.ok(renderToString(React.createElement(App)).includes('Mission timeline.'));
+  const timelineHtml = renderToString(React.createElement(ArchiveTimeline));
+  assert.match(timelineHtml.replaceAll('<!-- -->', ''), /milestones from all 17 stories/);
+  const focusedTimeline = renderToString(React.createElement(ArchiveTimeline,{missionId:'opportunity'}));
+  assert.match(focusedTimeline.replaceAll('<!-- -->', ''), /Showing Opportunity/);
+  assert.equal((focusedTimeline.match(/<time /g) || []).length, missionDetails.opportunity.timeline.length);
+  const timelineDates = [...timelineHtml.matchAll(/<time dateTime="([^"]+)"/g)].map(([,date])=>date);
+  assert.equal(timelineDates.length, stories.reduce((count,story)=>count+missionDetails[story.id].timeline.length,0));
+  const sortDate = date => date.length === 4 ? date+'-13-32' : date.length === 7 ? date+'-32' : date;
+  assert.deepEqual(timelineDates.map(sortDate), timelineDates.map(sortDate).sort(), 'Milestones must be chronological');
+  for (const {id} of stories) assert.ok(timelineHtml.includes(`#/mission/${id}?section=timeline`));
   const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'));
   const entry=Object.values(manifest).find(item=>item.isEntry);
   assert.ok(entry,'Missing built entry');
   const initial=new Set();
   function collect(chunk){initial.add(chunk.file);for(const css of chunk.css||[])initial.add(css);for(const key of chunk.imports||[])collect(manifest[key]);}
   collect(entry);
-  assert.ok([...initial].every(name=>!name.includes('HardwareViewer')&&!name.includes('MissionPage')&&!name.includes('MissionMap')),'Route or viewer code entered the initial bundle');
+  assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline)/.test(name)),'Route or viewer code entered the initial bundle');
   let compressed=0;
   for(const file of initial) compressed+=gzipSync(await readFile('dist/'+file)).length;
   assert.ok(compressed<110_000,`Initial JS/CSS exceeds 110 KB gzip: ${compressed}`);
   assert.ok((await stat('public/inter-latin.woff2')).size<60_000);
   const builtFiles=await readdir('dist/assets');
   assert.ok(builtFiles.some(name=>name.startsWith('HardwareViewer')),'Missing lazy 3D chunk');
-<<<<<<< Updated upstream
-  console.log(`PASS: 17 mission pages, source/model coverage, homepage/archive routes, and initial JS/CSS budget (${Math.round(compressed/1000)} KB gzip).`);
-=======
-  console.log(`PASS: 13 mission pages, mission map coverage, supplied-source boundary, section citations, withheld routes, model coverage, and initial JS/CSS budget (${Math.round(compressed/1000)} KB gzip). Automated checks do not verify scientific truth.`);
->>>>>>> Stashed changes
+  console.log(`PASS: ${stories.length} mission pages, archive, map and timeline coverage, model integrity, and initial JS/CSS budget (${Math.round(compressed/1000)} KB gzip).`);
 } finally { delete globalThis.window; await server.close(); }

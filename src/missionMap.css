@@ -55,6 +55,24 @@
   margin: 0;
 }
 
+.map-unavailable {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffaf2;
+}
+
+.map-unavailable p {
+  margin: 0 0 8px;
+  color: #624e46;
+  line-height: 1.5;
+}
+
+.map-unavailable button {
+  min-height: 44px;
+}
+
 .surface-map {
   position: relative;
   overflow: hidden;
@@ -263,6 +281,11 @@
   object-fit: cover;
   border-radius: 5px;
   background: #e8d8ca;
+}
+
+.location-card[data-mission-focus=true] {
+  border-color: var(--rust);
+  box-shadow: inset 3px 0 var(--rust);
 }
 
 .location-card h3 {

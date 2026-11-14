@@ -1,5 +1,5 @@
 // NASA GLBs are self-contained and fetched only when a visitor opens the 3D viewer.
-// Source catalog checked against nasa/NASA-3D-Resources on 2026-11-14.
+// All 13 GLBs matched Git blob hashes in nasa/NASA-3D-Resources on 2026-11-14.
 const base = 'https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/';
 const nasaModel = (asset, folder, bytes, note = 'NASA visualization model. Explore the spacecraft’s overall shape and hardware.') => ({
   asset, bytes, official: true, label: 'NASA 3D model', creditUrl: base + encodeURIComponent(folder), source: base + encodeURIComponent(folder), note,
@@ -30,7 +30,7 @@ export const modelCatalog = {
   viking1: viking,
   viking2: viking,
   insight: nasaModel('insight', 'InSight Cruise Lander', 3949036,
-    'NASA’s InSight lander model with its robotic arm and solar panels deployed.'),
+    'NASA’s landed InSight model shows the arm and solar panels deployed before the science instruments were set on the ground.'),
   dawn: nasaModel('dawn', 'Dawn', 927020),
   near: nasaModel('near', 'NEAR Shoemaker', 701808),
   pioneer: nasaModel('pioneer', 'Pioneer 10', 2049840),
