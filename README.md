@@ -11,7 +11,12 @@ Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. 
 ## Pages
 
 - `#/`: four featured stories, introduction, and a link to the full collection.
+<<<<<<< Updated upstream
 - `#/archive`: all 17 entries with destination filters and search.
+=======
+- `#/archive`: 13 reviewed entries with destination filters and search.
+- `#/map`: seven selectable Moon and Mars sites and a list covering all 13 stories, including spacecraft beyond the Moon and Mars. The list opens by default on narrow screens.
+>>>>>>> Stashed changes
 - `#/mission/dawn` (and each other story ID): a dedicated mission page with facts, interactive hardware, expanded explanations, timeline, legacy, quiz, and primary NASA sources.
 
 Hash routes work with static hosting, direct links, browser Back/Forward, and refreshes without a server-side routing configuration. The legacy `#archive` and `#about` links are retained. Quiz progress is stored only in the visitor's browser.
@@ -23,6 +28,8 @@ The mission layout takes inspiration from https://science.nasa.gov/mission/dawn/
 Thirteen official, self-contained NASA GLB files cover 15 entries. Eagle and Falcon share a full Apollo lunar-module model; Viking 1 and 2 share the same lander design. The InSight asset depicts the deployed lander. Each page explains relevant configuration limitations. The Apollo rover and ALSEP are explicitly labeled educational reconstructions: no downloadable versions were found in NASA's official model repository. ALSEP's spacing is compressed and its reconstruction is not a complete site survey. Model provenance and byte sizes are recorded in `src/modelCatalog.js`.
 
 The official NASA Space Apps Challenge footer logo comes from https://www.spaceappschallenge.org/brand/. Inter is locally served with its Open Font License.
+
+The map uses local basemaps from NASA’s Scientific Visualization Studio and JPL’s Solar System Simulator. Pin sources are recorded separately in `src/missionLocations.js` and linked in the map. The Opportunity and Ingenuity pins use regional coordinates, and the Apollo 15 pin groups nearby hardware around the landing site.
 
 ## Performance and accessibility
 

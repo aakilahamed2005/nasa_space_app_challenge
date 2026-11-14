@@ -4,7 +4,12 @@ import Icon from './Icon';
 import {setupSmoothScrolling, scrollPageTo} from './smoothScroll';
 
 const MissionPage = lazy(() => import('./MissionPage'));
+<<<<<<< Updated upstream
 const featuredIds = ['eagle', 'opportunity', 'dawn', 'spitzer'];
+=======
+const MissionMap = lazy(() => import('./MissionMap'));
+const featuredIds = ['eagle', 'opportunity', 'dawn', 'kepler'];
+>>>>>>> Stashed changes
 const initialProgress = () => {
   try { const value = JSON.parse(localStorage.getItem('offworld-completed') || '[]'); return Array.isArray(value) ? value.filter(id => stories.some(s => s.id === id)) : []; }
   catch { return []; }
@@ -50,6 +55,7 @@ function Header({path}) {
     <nav aria-label="Main navigation">
       <a href="#/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
       <a href="#/archive" aria-current={path === '/archive' ? 'page' : undefined}>Explore stories</a>
+      <a href="#/map" aria-current={path === '/map' ? 'page' : undefined}>Map</a>
       <a href="#/?section=about">About</a>
     </nav>
   </header>;
@@ -104,7 +110,11 @@ function Archive({completed, filter, setFilter, search, setSearch}) {
   const visible = stories.filter(s => (filter === 'All' || s.world === filter || (filter === 'Beyond' && !['Moon','Mars'].includes(s.world))) && [s.name,s.mission,s.site,s.world].join(' ').toLowerCase().includes(searchTerm));
   return <main id="main-content" className="archive-page page-shell">
     <a className="breadcrumb" href="#/">Home /</a>
+<<<<<<< Updated upstream
     <div className="page-intro"><p className="kicker ink">MOON, MARS &amp; BEYOND</p><h1 tabIndex="-1">The archive.</h1><p>Seventeen machines. Decades of discovery. Choose a mission and explore the science behind it.</p></div>
+=======
+    <div className="page-intro"><p className="kicker ink">MOON, MARS &amp; BEYOND</p><h1 tabIndex="-1">The archive.</h1><p>{stories.length} stories based on the challenge’s supplied NASA resources and NSSDCA records. Choose a mission to explore its history and sources.</p><a className="text-link" href="#/map">Explore the mission map <Icon name="arrow" size={17}/></a></div>
+>>>>>>> Stashed changes
     <section aria-label="Mission archive">
       <div className="archive-tools"><div className="filters" aria-label="Filter by world">{[['All','All worlds'],['Moon','Moon'],['Mars','Mars'],['Beyond','Beyond']].map(([value,label]) => <button key={value} aria-pressed={filter===value} onClick={() => setFilter(value)}>{label}</button>)}</div>
         <div className="catalog-search"><label htmlFor="search">Find a mission</label><input id="search" type="search" value={search} placeholder="Apollo, Mars, Kepler…" onChange={e=>setSearch(e.target.value)}/></div></div>
@@ -132,7 +142,8 @@ export default function App() {
   const story = route.path.startsWith('/mission/') ? stories.find(s => s.id===route.path.slice(9)) : null;
   useEffect(() => { const change=()=>setRoute(readRoute()); window.addEventListener('hashchange',change); return ()=>window.removeEventListener('hashchange',change); }, []);
   useEffect(() => {
-    document.title = `${story ? story.name : route.path === '/archive' ? 'The archive' : 'Left on Another World'}${story || route.path === '/archive' ? ' · Left on Another World' : ''}`;
+    const page = story?.name ?? {'/archive': 'The archive', '/map': 'Mission map'}[route.path];
+    document.title = page ? page + ' · Left on Another World' : 'Left on Another World';
     if (!route.section) { scrollPageTo(0, {immediate:true}); document.querySelector('main h1')?.focus({preventScroll:true}); }
     else scrollPageTo(document.getElementById(route.section));
   }, [route.path,route.section,story]);
@@ -143,7 +154,9 @@ export default function App() {
   });
   const skip = e => { e.preventDefault(); const target=document.querySelector('main h1'); target?.focus(); };
   return <><a className="skip" href="#main-content" onClick={skip}>Skip to content</a><Header path={route.path}/>
-    {route.path==='/' ? <Home completed={completed}/> : route.path==='/archive' ? <Archive {...{completed,filter,setFilter,search,setSearch}}/> : story ? <Suspense fallback={<main id="main-content" className="page-shell"><h1 tabIndex="-1">{story.name}</h1><p role="status">Opening mission…</p></main>}><MissionPage key={story.id} story={story} completed={completed.includes(story.id)} onComplete={markComplete}/></Suspense> : <main id="main-content" className="page-shell"><h1 tabIndex="-1">Mission not found.</h1><a className="primary" href="#/archive">Return to the archive</a></main>}
+    {route.path==='/' ? <Home completed={completed}/> : route.path==='/archive' ? <Archive {...{completed,filter,setFilter,search,setSearch}}/>
+      : route.path==='/map' ? <Suspense fallback={<main id="main-content" className="page-shell"><h1 tabIndex="-1">Mission map.</h1><p role="status">Opening map…</p></main>}><MissionMap/></Suspense>
+      : story ? <Suspense fallback={<main id="main-content" className="page-shell"><h1 tabIndex="-1">{story.name}</h1><p role="status">Opening mission…</p></main>}><MissionPage key={story.id} story={story} completed={completed.includes(story.id)} onComplete={markComplete}/></Suspense> : <main id="main-content" className="page-shell"><h1 tabIndex="-1">Mission not found.</h1><a className="primary" href="#/archive">Return to the archive</a></main>}
     <Footer/><CursorTracker/>
   </>;
 }
