@@ -57,7 +57,15 @@ function CursorTracker() {
 
 function Header({path, section}) {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(() => globalThis.matchMedia?.('(max-width: 650px)').matches ?? false);
   const toggle = useRef(null);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 650px)');
+    const update = () => { setCompact(media.matches); setOpen(false); };
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   useEffect(() => { setOpen(false); }, [path, section]);
   function dismiss(event) {
     if (event.key === 'Escape' && open) {
@@ -68,10 +76,10 @@ function Header({path, section}) {
   return <header className="site-header" onKeyDown={dismiss}>
     <a className="logo" href="#/" aria-label="Left on Another World home">LEFT ON<br/>ANOTHER WORLD</a>
     <button ref={toggle} className="site-menu-toggle" type="button" aria-expanded={open}
-      aria-label={open ? 'Close navigation' : 'Open navigation'} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
-      <Icon name={open ? 'close' : 'menu'} size={18}/>
+      aria-label={open ? 'Close navigation' : 'Open navigation'} aria-controls="main-navigation" onClick={() => setOpen(value => !value)}>
+      <span className="menu-lines" aria-hidden="true"><span/><span/><span/></span>
     </button>
-    <nav id="main-navigation" aria-label="Main navigation" data-open={open}>
+    <nav id="main-navigation" aria-label="Main navigation" data-open={open} inert={compact && !open}>
       {[['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['About', '/?section=about']].map(([label, url]) =>
         <a key={url} href={'#' + url} aria-current={url === path || (label === 'About' && path === '/' && section === 'about') ? 'page' : undefined}
           onClick={event => {
