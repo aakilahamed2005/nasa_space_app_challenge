@@ -2,10 +2,10 @@ import React, {useEffect, useLayoutEffect, useRef, useState, lazy, Suspense} fro
 import {createRoot} from 'react-dom/client';
 import {animate, stagger} from 'animejs';
 import {stories} from './stories';
+import {modelCredit} from './addedStories';
 import './styles.css';
 
 const HardwareViewer = lazy(() => import('./HardwareViewer'));
-const challengeURL = 'https://www.spaceappschallenge.org/2026/challenges/abandoned-but-not-forgotten-storytelling-about-nasas-discarded-equipment-on-the-moon-and-mars/';
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Icon({name, size = 20}) {
@@ -32,7 +32,7 @@ function Story({story, onClose, onComplete}) {
   const [part, setPart] = useState(0);
   const [answer, setAnswer] = useState(null);
   const [action, setAction] = useState(0);
-  const [showModel, setShowModel] = useState(true);
+  const [exhibit, setExhibit] = useState('model');
   useEffect(() => {
     const node = dialog.current;
     const opener = document.activeElement;
@@ -68,13 +68,14 @@ function Story({story, onClose, onComplete}) {
       <div className="story-grid">
         <div className="exhibit">
           <div className="exhibit-bar">
-            <button aria-pressed={showModel} onClick={() => setShowModel(true)}><Icon name="cube" size={16}/> 3D hardware</button>
-            <button aria-pressed={!showModel} onClick={() => setShowModel(false)}>Archive image</button>
+            <button aria-pressed={exhibit === 'model'} onClick={() => setExhibit('model')}><Icon name="cube" size={16}/> 3D hardware</button>
+            <button aria-pressed={exhibit === 'photo'} onClick={() => setExhibit('photo')}>Archive image</button>
+            {story.diagram && <button aria-pressed={exhibit === 'diagram'} onClick={() => setExhibit('diagram')}>NASA diagram</button>}
           </div>
-          {showModel ? <><div className="model-wrap"><Suspense fallback={<p className="loading">Loading hardware model…</p>}><HardwareViewer id={story.id} world={story.world} action={action} selectedPart={part}/></Suspense></div>
-          <div className="exhibit-note"><span>Illustrative model · drag to orbit</span><button onClick={() => setAction(n => n + 1)}>{story.demo}<Icon name="arrow" size={15}/></button></div>
+          {exhibit === 'model' ? <><div className="model-wrap"><Suspense fallback={<p className="loading">Loading hardware model…</p>}><HardwareViewer id={story.id} world={story.world} action={action} selectedPart={part} asset={story.model} onFallback={() => setExhibit('photo')}/></Suspense></div>
+          <div className="exhibit-note"><span>{story.model ? <a href={modelCredit(story.model)} target="_blank" rel="noreferrer">{story.model === 'apollo' ? 'NASA lunar module model' : 'NASA 3D model'} ↗</a> : 'Illustrated reconstruction'} · drag to orbit</span><button onClick={() => setAction(n => n + 1)}>{story.demo}<Icon name="arrow" size={15}/></button></div>
           <div className="parts" aria-label="Hardware parts">{story.parts.map(([name], i) => <button key={name} aria-pressed={part === i} onClick={() => setPart(i)}>{name}</button>)}</div>
-          <p className="part-detail" aria-live="polite">{story.parts[part][1]}</p></> : <figure className="archive-photo"><img src={story.image} alt={story.alt}/><figcaption><a href={story.source} target="_blank" rel="noreferrer">{story.credit} ↗</a></figcaption></figure>}
+          <p className="part-detail" aria-live="polite">{story.parts[part][1]}</p></> : exhibit === 'diagram' ? <figure className="archive-photo diagram"><img src="/apollo-lm-diagram.gif" alt="NASA Lunar Module drawing labeling the ladder, landing gear, cabin, antennas and rover bay"/><figcaption><a href="https://nssdc.gsfc.nasa.gov/image/spacecraft/apollo_lm_diagram.gif" target="_blank" rel="noreferrer">NASA NSSDCA lunar module diagram ↗</a></figcaption></figure> : <figure className="archive-photo"><img src={story.image} alt={story.alt}/><figcaption><a href={story.source} target="_blank" rel="noreferrer">{story.credit} ↗</a></figcaption></figure>}
         </div>
         <div className="story-copy">
           <nav className="chapter-nav" aria-label="Story chapters">{['The mission', 'The breakthrough', 'What remains', 'Mission check'].map((name, i) =>
@@ -87,7 +88,7 @@ function Story({story, onClose, onComplete}) {
           <div className="chapter-actions">{chapter > 0 && <button className="outline" onClick={() => changeChapter(chapter - 1)}>Back</button>}
             {chapter < 3 ? <button className="primary compact" onClick={() => changeChapter(chapter + 1)}>{chapter === 2 ? 'Try the mission check' : 'Next chapter'}<Icon name="arrow" size={17}/></button> :
               <button className="primary compact" onClick={onClose}>Back to the archive<Icon name="arrow" size={17}/></button>}</div>
-          <div className="story-sources"><h4>Mission records</h4>{story.links.map(([label, href]) => <a href={href} key={href} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+          <div className="story-sources"><h4>Mission records</h4>{story.record && <a href={story.record} target="_blank" rel="noreferrer">NSSDCA record ↗</a>}{story.links.map(([label, href]) => <a href={href} key={href} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
         </div>
       </div>
     </article>
@@ -104,18 +105,26 @@ function initialProgress() {
 function App() {
   const [filter, setFilter] = useState('All');
   const [openStory, setOpenStory] = useState(null);
+  const [search, setSearch] = useState('');
   const [completed, setCompleted] = useState(initialProgress);
   const grid = useRef(null);
+  const searchTerm = search.trim().toLowerCase();
+  const visible = stories.filter(story => {
+    const matchesWorld = filter === 'All' || story.world === filter ||
+      (filter === 'Beyond' && !['Moon', 'Mars'].includes(story.world));
+    const searchable = [story.name, story.mission, story.site, story.world].join(' ').toLowerCase();
+    return matchesWorld && searchable.includes(searchTerm);
+  });
   useEffect(() => {
     if (reduceMotion()) return;
     const motion = animate('.hero-content > *', {opacity:[0,1], translateY:[14,0], delay:stagger(65), duration:520, ease:'outQuad'});
     return () => motion.revert();
   }, []);
   useEffect(() => {
-    if (reduceMotion()) return;
+    if (reduceMotion() || !grid.current.children.length) return;
     const motion = animate(grid.current.children, {opacity:[0.35,1], translateY:[10,0], delay:stagger(45), duration:280, ease:'outQuad'});
     return () => motion.revert();
-  }, [filter]);
+  }, [filter, searchTerm]);
   const markComplete = (id) => {
     setCompleted(prev => {
       if (prev.includes(id)) return prev;
@@ -128,32 +137,34 @@ function App() {
     <a className="skip" href="#archive">Skip to stories</a>
     <header className="site-header"><a className="logo" href="#" aria-label="Left on Another World home"><span className="logo-mark"><Icon name="star" size={21}/></span><span>LEFT ON<br/>ANOTHER WORLD</span></a>
       <nav aria-label="Main navigation"><a href="#archive">Explore stories</a><a href="#about">About</a></nav>
-      <a className="progress" href="#archive" aria-label={completed.length + ' of 4 missions completed'}><Icon name="star" size={15}/><span>{completed.length} / 4</span></a></header>
+      <a className="progress" href="#archive" aria-label={completed.length + ' of ' + stories.length + ' stories completed'}><Icon name="star" size={15}/><span>{completed.length} / {stories.length}</span></a></header>
     <main>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-image" role="img" aria-label="NASA artist's concept of a Mars Exploration Rover on rocky Mars terrain"></div>
         <div className="hero-content"><p className="kicker"><span></span> THE OFF-WORLD ARCHIVE</p>
           <h1 id="hero-title">Left on<br/>another <em>world.</em></h1>
-          <p className="lead">Their wheels stopped. Their science kept going. Meet the real machines we left on the Moon and Mars.</p>
+          <p className="lead">Their wheels stopped. Their science kept going. Meet the real machines we sent to the Moon, Mars, and beyond.</p>
           <a className="primary" href="#archive">Explore the archive <Icon name="down" size={20}/></a>
         </div>
         <a className="hero-caption" href="https://www.jpl.nasa.gov/images/pia04413-artists-concept-of-rover-on-mars/" target="_blank" rel="noreferrer">Mars Exploration Rover · NASA/JPL/Cornell University</a>
       </section>
       <section className="catalog" id="archive" aria-labelledby="archive-title">
-        <div className="catalog-head"><div><p className="kicker ink"><span></span> MOON &amp; MARS</p><h2 id="archive-title">Pick a machine.</h2><p>Open a story, try its hardware, and see what it helped us learn.</p></div>
-          <div className="filters" aria-label="Filter by world">{[['All','globe','All worlds'],['Moon','moon','Moon'],['Mars','mars','Mars']].map(([name,icon,label]) => <button key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}><Icon name={icon} size={17}/>{label}</button>)}</div></div>
-        <div className="story-cards" ref={grid}>{stories.filter(s => filter === 'All' || filter === s.world).map(story =>
+        <div className="catalog-head"><div><p className="kicker ink"><span></span> MOON, MARS &amp; BEYOND</p><h2 id="archive-title">Pick a machine.</h2><p>Open a story, try its hardware, and see what it helped us learn.</p></div>
+          <div className="filters" aria-label="Filter by world">{[['All','globe','All worlds'],['Moon','moon','Moon'],['Mars','mars','Mars'],['Beyond','star','Beyond']].map(([name,icon,label]) => <button key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}><Icon name={icon} size={17}/>{label}</button>)}</div></div>
+        <div className="catalog-search"><label htmlFor="search">Find a spacecraft or instrument</label><input id="search" type="search" value={search} placeholder="Try Apollo 15, Mars, or Kepler" onChange={event => setSearch(event.target.value)}/><span role="status">{visible.length} {visible.length === 1 ? 'story' : 'stories'}</span></div>
+        {!visible.length && <p className="no-results">Try another name or choose All worlds.</p>}
+        <div className="story-cards" ref={grid}>{visible.map(story =>
           <article className={'card ' + story.world.toLowerCase()} key={story.id}>
             <button onClick={() => setOpenStory(story)} className="card-open" aria-label={'Open story: ' + story.title}>
-              <div className="card-image"><img src={story.image} alt={story.alt} loading="lazy" width="480" height="300"/><span className="world-tag"><Icon name={story.world.toLowerCase()} size={15}/>{story.world}</span>{completed.includes(story.id) && <span className="complete-tag" aria-label="Mission check complete"><Icon name="check" size={16}/></span>}</div>
+              <div className="card-image"><img src={story.image} alt={story.alt} loading="lazy" width="480" height="300"/><span className="world-tag"><Icon name={['Moon','Mars'].includes(story.world) ? story.world.toLowerCase() : 'star'} size={15}/>{story.world}</span>{completed.includes(story.id) && <span className="complete-tag" aria-label="Mission check complete"><Icon name="check" size={16}/></span>}</div>
               <div className="card-copy"><p className="card-mission">{story.mission} <span>·</span> {story.year}</p><h3>{story.name}</h3><p>{story.blurb}</p><span className="card-cta">Open story <Icon name="arrow" size={19}/></span></div>
             </button>
           </article>
         )}</div>
       </section>
-      <section className="about" id="about"><span className="about-icon"><Icon name="star" size={28}/></span><div><h2>About the archive</h2><p>Four stories for young space explorers, drawn from NASA mission records and imagery. Each 3D model is an educational illustration. Open any story for its full mission and image credits.</p><a href={challengeURL} target="_blank" rel="noreferrer">NASA Space Apps challenge ↗</a></div></section>
+      <section className="about" id="about"><span className="about-icon"><Icon name="star" size={28}/></span><div><h2>About the archive</h2><p>Explore {stories.length} stories grounded in NASA’s mission records. Open any story for image and model credits.</p><p className="challenge-credit"><strong>NASA Space Apps Challenge project</strong><br/>Abandoned but not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars</p><a href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/" target="_blank" rel="noreferrer">NASA spacecraft catalog ↗</a></div></section>
     </main>
-    <footer><span>Left on Another World</span><a href="#archive">Back to the archive ↑</a></footer>
+    <footer><span>Developed by <strong>Aakil Ahamed</strong> and <strong>Hafeel Faleel</strong></span><a href="#archive">Back to the archive ↑</a></footer>
     {openStory && <Story key={openStory.id} story={openStory} onComplete={markComplete} onClose={() => setOpenStory(null)}/>}
   </>;
 }

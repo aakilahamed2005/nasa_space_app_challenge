@@ -1,20 +1,27 @@
 # Left on Another World
 
-An interactive museum for NASA Space Apps' **Abandoned but not Forgotten** challenge, designed for roughly ages 10–14. Follow four stories from mission to discovery to the hardware left behind.
+An interactive archive for the NASA Space Apps Challenge **Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars**. Developed by Aakil Ahamed and Hafeel Faleel.
 
-## Run
+## Run on Windows
 
-```sh
-npm ci
-npm run dev
-npm run build
-npm run preview
-```
+1. Install Node.js 22 or newer. The current project was built with Node.js 24.
+2. Open PowerShell and change to the `offworld-archive` folder, the folder containing `package.json`.
+3. Run:
 
-React renders the archive and the story reader. Three.js provides four simplified, original teaching models. Anime.js animates chapter transitions and the hardware demonstrations. With reduced motion enabled, the demonstrations switch between still poses. The archive photographs and text remain available without WebGL. Quiz progress stays in browser storage.
+   ```powershell
+   npm.cmd ci
+   npm.cmd run dev
+   ```
 
-## Educational demo
+4. Open the Local URL Vite prints, usually http://localhost:5173/. Use Ctrl+C to stop the server.
 
-Open Ingenuity, replay its hover, and select the counter-rotating blades to learn why they mattered. Read through its final flight and answer the mission check. Then switch to the Moon and explore how Apollo 15's rover expanded the astronauts' geological fieldwork.
+On macOS or Linux, use `npm` instead of `npm.cmd`. For the built version, run `npm run build` and then `npm run preview`. The first install needs internet access. The archive, images, Roboto font, and 3D model assets are served locally after installation. Source links open external sites.
 
-Mission records and image credits appear within each story. NASA/JPL imagery is credited under the [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Font licenses ship with the app. Three.js models are educational approximations, and the demonstrations show engineering principles.
+## Explore the archive
+
+Browse 16 spacecraft and the Apollo 15 ALSEP science station. Use the world filters or search for a mission, open its story, orbit the hardware, and try the mission check. Quiz progress stays on that browser. A WebGL-capable browser is needed for the 3D view, and every story also has an image and a text description.
+
+Falcon and ALSEP share [NSSDCA record 1971-063C](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C). Falcon's 3D view uses the NASA Lunar Module mesh and includes the [NSSDCA diagram](https://nssdc.gsfc.nasa.gov/image/spacecraft/apollo_lm_diagram.gif) as a labeled reference. Eagle and Falcon share the NASA lunar module mesh, and Viking 1 and 2 share the NASA Viking lander mesh. The rover and ALSEP are reference-based reconstructions. Mission records and image and model credits appear inside the stories. Roboto is included with its Open Font License.
+
+React drives the archive, Three.js renders the hardware, and Anime.js powers chapter transitions and model demonstrations.
+

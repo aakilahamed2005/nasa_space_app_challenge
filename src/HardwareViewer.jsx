@@ -2,6 +2,8 @@ import React, {useEffect, useRef, useState} from 'react';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {animate} from 'animejs';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 
 const mat = (color, metalness = 0.15) => new T.MeshStandardMaterial({color, metalness, roughness: 0.54});
 function shape(parent, geometry, material, x, y, z) {
@@ -38,7 +40,40 @@ function model(id) {
   const copper = mat('#8e5724');
   const parts = [[],[],[]];
   const tracked = {};
-  if (id === 'eagle') {
+  if (id === 'alsep') {
+    const foil = mat('#c2a05a', .3);
+    const cable = mat('#554434');
+    const station = box(frame,steel,-.57,.115,.14,.58,.21,.44);
+    box(frame,foil,-.57,.229,.14,.56,.025,.42);
+    for (let i=0;i<6;i++) box(frame,charcoal,-.80 + .09*i,.127,.366,.048,.11,.012);
+    rod(frame,steel,[-.56,.23,.18],[-.56,.85,.18],.014);
+    const antenna = cyl(frame,white,-.56,.88,.18,.026,.089,.165,9);
+    parts[0].push(station,antenna);
+    const sensor = shape(frame,new T.SphereGeometry(.21,32,16,0,Math.PI*2,0,Math.PI/2),white,.48,.095,.59);
+    sensor.scale.y=.45;
+    parts[1].push(sensor,cyl(frame,foil,.48,.06,.59,.225,.23,.036));
+    parts[2].push(box(frame,steel,.53,.105,-.55,.32,.17,.25));
+    box(frame,foil,.53,.195,-.55,.31,.014,.24);
+    for (const z of [-.47,-.91]) {
+      parts[2].push(cyl(frame,steel,.97,.083,z,.029,.029,.12));
+      cyl(frame,charcoal,.97,.021,z,.045,.045,.025);
+    }
+    const generator = cyl(frame,charcoal,-1.06,.12,-.57,.14,.14,.2,20);
+    generator.rotation.z = Math.PI/2;
+    for(let i=0;i<7;i++) {
+      const fin=cyl(frame,steel,-1.18+i*.04,.12,-.57,.154,.154,.012,20);
+      fin.rotation.z=Math.PI/2;
+    }
+    for (const points of [
+      [[-.34,.03,.18],[-.1,.029,.44],[.16,.028,.43],[.42,.032,.59]],
+      [[-.55,.019,-.075],[-.33,.024,-.39],[-.04,.018,-.47],[.39,.034,-.55]],
+      [[-.66,.025,-.075],[-.84,.022,-.25],[-1.07,.02,-.49]],
+      [[.65,.025,-.55],[.84,.024,-.66],[.96,.025,-.91]]
+    ]) {
+      const route=new T.CatmullRomCurve3(points.map(point=>new T.Vector3(...point)));
+      shape(frame,new T.TubeGeometry(route,30,.012,7,false),cable,0,0,0);
+    }
+  } else if (id === 'eagle') {
     cyl(frame,gold,0,.7,0,.86,1,.42,8);
     parts[1].push(cyl(frame,copper,0,.37,0,.15,.28,.32));
     for (const x of [-1,1]) for (const z of [-1,1]) {
@@ -76,13 +111,19 @@ function model(id) {
     const wheelPositions = lunar ? [-.67,.67] : [-.75,0,.75];
     for (const x of wheelPositions) for (const z of [-1,1]) {
       const wheel = new T.Group(); wheel.position.set(x,.295,z*.67); frame.add(wheel);
-      const tire = cyl(wheel,charcoal,0,0,0,.275,.275,.17);
+      const tire = cyl(wheel,lunar ? mat('#7d8283',.42) : charcoal,0,0,0,.275,.275,.17);
+      if (lunar) {
+        const lattice = new T.WireframeGeometry(new T.CylinderGeometry(.281,.281,.177,40,5,true));
+        const wires = new T.LineSegments(lattice,new T.LineBasicMaterial({color:'#cbd2d1',transparent:true,opacity:.68}));
+        wires.rotation.x=Math.PI/2;
+        wheel.add(wires);
+      }
       tire.rotation.x = Math.PI/2;
       const hub = cyl(wheel,lunar ? steel : copper,0,0,z*.1,.123,.123,.036);
       hub.rotation.x = Math.PI/2;
-      for (let i=0;i<18;i++) {
-        const angle = i / 18 * Math.PI * 2;
-        const tread = box(wheel,lunar ? steel : charcoal,.257*Math.cos(angle),.257*Math.sin(angle),0,.054,.05,.174);
+      for (let i=0;i<(lunar ? 32 : 18);i++) {
+        const angle = i / (lunar ? 32 : 18) * Math.PI * 2;
+        const tread = box(wheel,lunar ? steel : charcoal,.274*Math.cos(angle),.274*Math.sin(angle),0,lunar ? .023 : .054,.019,.174);
         tread.rotation.z = angle;
       }
       if (lunar) parts[0].push(tire,hub);
@@ -99,6 +140,19 @@ function model(id) {
       dish.rotation.x = Math.PI * .72;
       parts[2].push(dish);
       box(frame,charcoal,.65,.85,-.32,.22,.23,.22);
+      for (const z of [-.51,.51]) {
+        rod(frame,steel,[-.83,.59,z],[.83,.59,z],.026);
+        rod(frame,steel,[-.67,.59,z],[.62,.64,z],.017);
+      }
+      for(const z of [-.27,.27]) {
+        rod(frame,steel,[-.53,.68,z-.16],[-.53,1.21,z-.16],.017);
+        rod(frame,steel,[-.53,.68,z+.16],[-.53,1.21,z+.16],.017);
+        for(let i=0;i<6;i++) box(frame,mat('#a8ab93'),-.427,.824+i*.057,z,.012,.023,.31);
+      }
+      rod(frame,steel,[.26,.66,.01],[.43,1.02,.01],.024);
+      box(frame,charcoal,.45,1.045,.01,.12,.037,.075);
+      box(frame,white,.84,.63,.0,.12,.13,.56);
+      box(frame,steel,-.82,.63,0,.13,.14,.63);
     } else {
       for (const z of [-.63,.63]) {
         parts[2].push(box(frame,solar,-.3,.72,z,1.22,.047,.47));
@@ -116,27 +170,30 @@ function model(id) {
   return {frame, parts, tracked};
 }
 
-export default function HardwareViewer({id, world, action, selectedPart}) {
+export default function HardwareViewer({id, world, action, selectedPart, asset, onFallback}) {
   const mount = useRef(null);
   const sceneState = useRef(null);
   const lastAction = useRef(action);
-  const [error, setError] = useState(false);
+  const [status, setStatus] = useState(asset ? 'loading' : 'ready');
   useEffect(() => {
     const container = mount.current;
     const scene = new T.Scene();
     const isMars = world === 'Mars';
+    const surface = world === 'Moon' || ['opportunity','ingenuity','viking1','viking2','insight'].includes(id);
     scene.background = new T.Color(isMars ? '#362522' : '#292c3e');
     let renderer;
     try {
       renderer = new T.WebGLRenderer({antialias: true});
     } catch {
-      setError(true);
+      setStatus('webgl');
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.outputColorSpace = T.SRGBColorSpace;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
     renderer.domElement.setAttribute('aria-hidden','true');
     const camera = new T.PerspectiveCamera(37,1,.1,65);
@@ -153,6 +210,7 @@ export default function HardwareViewer({id, world, action, selectedPart}) {
     sun.shadow.mapSize.set(1024,1024);
     sun.shadow.bias = -.001;
     scene.add(sun,new T.HemisphereLight('#e9e6ff','#645448',2.35));
+    if (surface) {
     const floor = cyl(scene,mat(isMars ? '#9d624b' : '#777c9a'),0,-.12,0,2.35,2.38,.2,72);
     floor.castShadow = false;
     const rockMat = mat(isMars ? '#884d38' : '#6a6f87');
@@ -162,8 +220,48 @@ export default function HardwareViewer({id, world, action, selectedPart}) {
       pebble.scale.y = .45;
       pebble.rotation.y = i;
     }
-    const assembled = model(id);
+    }
+    const assembled = asset ? {frame:new T.Group(),parts:[[],[],[]],tracked:{}} : model(id);
     scene.add(assembled.frame);
+    const draco = asset ? new DRACOLoader().setDecoderPath('/draco/').setWorkerLimit(1) : null;
+    let alive = true;
+    function dispose(root) {
+      const resources = new Set();
+      root.traverse(node => {
+        if (node.geometry) resources.add(node.geometry);
+        const materials = Array.isArray(node.material) ? node.material : [node.material];
+        for (const material of materials) {
+          if (!material) continue;
+          resources.add(material);
+          for (const value of Object.values(material)) if (value?.isTexture) resources.add(value);
+        }
+      });
+      for (const resource of resources) resource.dispose();
+    }
+    if (draco) {
+      new GLTFLoader().setDRACOLoader(draco).load('/models/' + asset + '.glb', (gltf) => {
+        if (!alive) { dispose(gltf.scene); return; }
+        const original = gltf.scene;
+        const bounds = new T.Box3().setFromObject(original);
+        const size = bounds.getSize(new T.Vector3());
+        const center = bounds.getCenter(new T.Vector3());
+        const scale = 2.6 / Math.max(size.x,size.y,size.z);
+        const fit = new T.Group();
+        fit.scale.setScalar(scale);
+        original.position.set(-center.x,surface ? -bounds.min.y : -center.y + .65 / scale,-center.z);
+        fit.add(original);
+        if (asset === 'ingenuity') {
+          assembled.tracked.rotors = [original.getObjectByName('rotors_01'),original.getObjectByName('rotors_02')].filter(Boolean);
+          assembled.tracked.rotorBases = assembled.tracked.rotors.map(rotor => rotor.rotation.y);
+        }
+        original.traverse(node => {
+          if (node.isMesh) { node.castShadow = true; node.receiveShadow = true; }
+        });
+        assembled.frame.add(fit);
+        setStatus('ready');
+        render();
+      }, undefined, () => { if (alive) setStatus('failed'); });
+    }
     const render = () => renderer.render(scene,camera);
     controls.addEventListener('change',render);
     const resize = () => {
@@ -179,20 +277,17 @@ export default function HardwareViewer({id, world, action, selectedPart}) {
     sceneState.current = {...assembled,render,motion:null};
     resize();
     return () => {
-      sceneState.current.motion?.cancel();
+      alive = false;
+      sceneState.current?.motion?.cancel();
       sceneState.current = null;
       observer.disconnect();
       controls.dispose();
-      const materials = new Set();
-      scene.traverse(node => {
-        node.geometry?.dispose();
-        if(node.material) materials.add(node.material);
-      });
-      for (const material of materials) material.dispose();
+      dispose(scene);
+      draco?.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [id,world]);
+  }, [id,world,asset]);
 
   useEffect(() => {
     const current = sceneState.current;
@@ -203,20 +298,19 @@ export default function HardwareViewer({id, world, action, selectedPart}) {
 
   useEffect(() => {
     const current = sceneState.current;
-    if (!current || action === lastAction.current) return;
+    if (!current || status !== 'ready' || action === lastAction.current) return;
     lastAction.current = action;
     current.motion?.cancel();
     const phase = {value:0};
     const show = (value) => {
       const lift = Math.sin(Math.PI*value);
-      const {ascent,rotors,wheels,arm} = current.tracked;
-      if (ascent) ascent.position.y = .94 + lift * 1.06;
+      const {rotors,rotorBases,wheels} = current.tracked;
+      if (!wheels && !rotors) current.frame.rotation.y = value * Math.PI * 2;
       if (rotors) {
         current.frame.position.y = lift * .64;
-        rotors.forEach((rotor,i) => {rotor.rotation.y = i * Math.PI/2 + (i ? -1 : 1)*value*Math.PI*14;});
+        rotors.forEach((rotor,i) => {rotor.rotation.y = rotorBases[i] + (i ? -1 : 1)*value*Math.PI*14;});
       }
-      if (wheels && !arm) wheels.forEach(wheel => {wheel.rotation.z = -value*Math.PI*4;});
-      if (arm) arm.rotation.y = lift * -.8;
+      if (wheels) wheels.forEach(wheel => {wheel.rotation.z = -value*Math.PI*4;});
       current.render();
     };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -225,8 +319,13 @@ export default function HardwareViewer({id, world, action, selectedPart}) {
       return;
     }
     current.motion = animate(phase,{value:1,duration:1600,ease:'linear',onUpdate:() => show(phase.value)});
-  }, [action]);
+  }, [action,status]);
 
-  return <div className="model" ref={mount}>{error && <p className="loading">3D needs WebGL. Open the archive image or read the hardware descriptions below.</p>}</div>;
+  return <div className="model" ref={mount} data-model-status={status}>
+    {status !== 'ready' && <div className="loading" role="status"><div>
+      {status === 'loading' ? 'Loading NASA’s 3D model…' : status === 'webgl' ? '3D needs WebGL on this device.' : 'The 3D model could not be loaded.'}
+      {status !== 'loading' && <div><button className="primary compact" onClick={onFallback}>Open archive image</button></div>}
+    </div></div>}
+  </div>;
 }
 

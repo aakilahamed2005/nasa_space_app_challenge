@@ -1,4 +1,6 @@
-export const stories = [
+import {addedStories} from './addedStories';
+
+const originalStories = [
   {
     id: 'eagle', number: '01', world: 'Moon', mission: 'Apollo 11', year: '1969',
     name: 'Eagle’s descent stage', title: 'The landing gear that stayed behind',
@@ -78,3 +80,17 @@ export const stories = [
 ];
 
 
+
+const [falcon, alsep, ...otherMissions] = addedStories;
+const [eagle, rover, opportunity, ingenuity] = originalStories;
+const apolloRecord = falcon.record;
+
+export const stories = [
+  {...eagle, model:'apollo', diagram:true, demo:'Turn to the landing gear'},
+  falcon,
+  alsep,
+  {...rover, record:apolloRecord},
+  {...opportunity, model:'opportunity', demo:'Look at the robotic arm'},
+  {...ingenuity, model:'ingenuity', demo:'Replay a short hover'},
+  ...otherMissions
+];
