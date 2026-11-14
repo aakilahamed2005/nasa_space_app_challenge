@@ -14,9 +14,15 @@ try {
   const {default:MissionPage} = await server.ssrLoadModule('/src/MissionPage.jsx');
   const {default:MissionMap} = await server.ssrLoadModule('/src/MissionMap.jsx');
   const {default:ArchiveTimeline} = await server.ssrLoadModule('/src/ArchiveTimeline.jsx');
+  const {default:WhatRemains} = await server.ssrLoadModule('/src/WhatRemains.jsx');
+  const {default:ExploreActivities} = await server.ssrLoadModule('/src/ExploreActivities.jsx');
+  const {challenges, lessons, scaleExamples} = await server.ssrLoadModule('/src/explorationActivities.js');
+  const {audioStories} = await server.ssrLoadModule('/src/audioStories.js');
   const {locationTypes, surfaceSites, worldMaps} = await server.ssrLoadModule('/src/missionLocations.js');
   const {default:App} = await server.ssrLoadModule('/src/App.jsx');
   assert.equal(stories.length,17);
+  const storyIds = new Set(stories.map(({id}) => id));
+  assert.deepEqual(Object.keys(audioStories).sort(), [...storyIds].sort());
   for(const story of stories) {
     const details=missionDetails[story.id], model=modelCatalog[story.id];
     assert.ok(details && model, `${story.id}: missing content or model`);
@@ -26,7 +32,19 @@ try {
     assert.ok(prose.split(/\s+/).length>=200,`${story.id}: incomplete explanation`);
     for(const [,url] of details.sources) assert.match(new URL(url).hostname,/(^|\.)nasa\.gov$/);
     const html=renderToString(React.createElement(MissionPage,{story,completed:false,onComplete:()=>{}}));
-    for(const id of ['overview','discovery','hardware','timeline','legacy','sources']) assert.ok(html.includes(`id="${id}"`),`${story.id}: missing ${id}`);
+    for(const id of ['overview','audio','discovery','evidence','hardware','timeline','comparison','legacy','sources']) assert.ok(html.includes(`id="${id}"`),`${story.id}: missing ${id}`);
+    const evidence = html.match(/<section id="evidence".*?<\/section>/)?.[0] ?? '';
+    assert.equal((evidence.match(/class="evidence-stage"/g) || []).length, 4, `${story.id}: incomplete evidence trail`);
+    const source = evidence.match(/class="evidence-source" href="([^"]+)"/)?.[1];
+    assert.ok(source, `${story.id}: missing evidence source`);
+    assert.match(new URL(source).hostname, /(^|\.)nasa\.gov$/);
+    assert.ok(html.includes(`href="#/mission/${story.id}?section=evidence"`), `${story.id}: missing evidence link`);
+    assert.ok(html.includes(`src="/audio/${story.id}.mp3"`) && html.includes('Read transcript'));
+    assert.ok(html.includes('preload="none"') && !html.includes('autoPlay='));
+    const audioFile = await readFile(`public/audio/${story.id}.mp3`);
+    assert.equal(audioFile.toString('ascii', 0, 3), 'ID3');
+    assert.ok(audioFile.length < 300_000, `${story.id}: audio exceeds 300 KB`);
+    assert.equal((html.match(/class="comparison-topic"/g) || []).length, 4, `${story.id}: incomplete comparison`);
     assert.ok(!html.includes('<dialog') && !html.includes('<canvas'), 'Mission must render as a page with opt-in 3D');
     assert.ok(html.includes('Explore the spacecraft in 3D'));
     assert.ok(html.includes('#/archive'));
@@ -52,6 +70,7 @@ try {
         assert.ok(html.includes(`class="explore-choice" href="#/${route}"`) && html.includes(`Explore by ${title}`),
           `Homepage exploration link missing for ${route}`);
       }
+      for (const route of ['scale', 'builder', 'classroom']) assert.ok(html.includes(`href="#/${route}"`));
     }
     assert.ok(!html.includes('<dialog'));
   }
@@ -88,18 +107,62 @@ try {
   const sortDate = date => date.length === 4 ? date+'-13-32' : date.length === 7 ? date+'-32' : date;
   assert.deepEqual(timelineDates.map(sortDate), timelineDates.map(sortDate).sort(), 'Milestones must be chronological');
   for (const {id} of stories) assert.ok(timelineHtml.includes(`#/mission/${id}?section=timeline`));
+  globalThis.window={location:{hash:'#/remains'}};
+  assert.ok(renderToString(React.createElement(App)).includes('What remains?'));
+  const remainsHtml = renderToString(React.createElement(WhatRemains));
+  const outcomeIds = [...remainsHtml.matchAll(/href="#\/mission\/([^?"]+)\?section=legacy"/g)].map(([, id])=>id);
+  assert.deepEqual(outcomeIds.sort(), stories.map(story=>story.id).sort(), 'Every story must appear in one outcome group');
+  const outcomeMapIds = [...remainsHtml.matchAll(/href="#\/map\?mission=([^"]+)"/g)].map(([, id])=>id);
+  assert.deepEqual(outcomeMapIds.sort(), pinnedIds, 'Every mapped story must have a map link');
+  for (const site of surfaceSites) {
+    for (const missionId of site.missions) {
+      const linkedMap = renderToString(React.createElement(MissionMap,{missionId}));
+      assert.ok(linkedMap.includes(`id="selected-site-name" tabindex="-1">${site.name}</h2>`),
+        `Map link for ${missionId} must select ${site.name}`);
+      assert.match(linkedMap, /class="location-card" data-mission-focus="true"/);
+    }
+  }
+  for (const {id} of stories) assert.ok(remainsHtml.includes(`#/timeline?mission=${id}`));
+  const beyondOutcomes = renderToString(React.createElement(WhatRemains,{initialDestination:'Beyond'}));
+  assert.ok(beyondOutcomes.includes('#/timeline?mission=pioneer') && !beyondOutcomes.includes('#/timeline?mission=opportunity'));
+  assert.match(beyondOutcomes, /<dt>Last communication<\/dt><dd>January 23, 2003<\/dd>/);
+  const marsOutcomes = renderToString(React.createElement(WhatRemains,{initialOutcome:'mars'}));
+  assert.equal((marsOutcomes.match(/class="outcome-card"/g) || []).length, 5);
+  assert.ok(marsOutcomes.includes('#/map?mission=opportunity') && !marsOutcomes.includes('#/mission/eagle'));
+  for (const path of ['/scale', '/builder', '/classroom']) {
+    globalThis.window = {location: {hash: '#' + path}};
+    assert.ok(renderToString(React.createElement(App)).includes('Opening this page'));
+  }
+  const activity = (path, title) => renderToString(React.createElement(ExploreActivities, {path, title}));
+  const scaleHtml = activity('/scale', 'Spacecraft scale comparison');
+  for (const {id, source, meters} of scaleExamples) {
+    assert.ok(storyIds.has(id) && meters > 0 && meters <= 20);
+    assert.ok(scaleHtml.includes(source) && scaleHtml.includes('#/mission/' + id));
+    assert.match(new URL(source).hostname, /(^|\.)nasa\.gov$/);
+  }
+  assert.equal((scaleHtml.match(/class="scale-track"/g) || []).length, scaleExamples.length);
+  const builderHtml = activity('/builder', 'Mission builder');
+  assert.match(builderHtml, /<button class="primary" type="submit" disabled="">Review mission plan/);
+  for (const {id, story} of challenges) {
+    assert.ok(storyIds.has(story) && builderHtml.includes(`<option value="${id}"`));
+  }
+  const classroomHtml = activity('/classroom', 'Classroom mode');
+  for (const {id, stories: lessonStories} of lessons) {
+    assert.ok(classroomHtml.includes(`id="lesson-${id}"`));
+    for (const story of lessonStories) assert.ok(storyIds.has(story) && classroomHtml.includes(`#/mission/${story}?section=evidence`));
+  }
   const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'));
   const entry=Object.values(manifest).find(item=>item.isEntry);
   assert.ok(entry,'Missing built entry');
   const initial=new Set();
   function collect(chunk){initial.add(chunk.file);for(const css of chunk.css||[])initial.add(css);for(const key of chunk.imports||[])collect(manifest[key]);}
   collect(entry);
-  assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline)/.test(name)),'Route or viewer code entered the initial bundle');
+  assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline|WhatRemains|ExploreActivities)/.test(name)),'Route or viewer code entered the initial bundle');
   let compressed=0;
   for(const file of initial) compressed+=gzipSync(await readFile('dist/'+file)).length;
   assert.ok(compressed<110_000,`Initial JS/CSS exceeds 110 KB gzip: ${compressed}`);
   assert.ok((await stat('public/inter-latin.woff2')).size<60_000);
   const builtFiles=await readdir('dist/assets');
   assert.ok(builtFiles.some(name=>name.startsWith('HardwareViewer')),'Missing lazy 3D chunk');
-  console.log(`PASS: ${stories.length} mission pages, archive, map and timeline coverage, model integrity, and initial JS/CSS budget (${Math.round(compressed/1000)} KB gzip).`);
+  console.log(`PASS: ${stories.length} mission pages and audio stories, activity routes, archive, map and timeline coverage, model integrity, and initial JS/CSS budget (${Math.round(compressed/1000)} KB gzip).`);
 } finally { delete globalThis.window; await server.close(); }

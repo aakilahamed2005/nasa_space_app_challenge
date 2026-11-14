@@ -1,0 +1,52 @@
+.evidence-stages {
+  margin: 0 0 0 1.4rem;
+  padding: 0;
+}
+
+.evidence-stages li {
+  padding: 14px 14px 14px 16px;
+  border-left: 2px solid var(--line);
+  background: #fffaf2;
+}
+
+.evidence-stages li + li {
+  border-top: 1px solid var(--line);
+}
+
+.evidence-stages li::marker {
+  color: var(--rust);
+  font-weight: 700;
+}
+
+.evidence-stage {
+  display: grid;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  gap: 6px 12px;
+}
+
+.mission-article .evidence-stage h3 {
+  margin: 0;
+  font-size: .93rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.mission-article .evidence-stage p:not(.kicker) {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.evidence-source {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--rust);
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .evidence-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

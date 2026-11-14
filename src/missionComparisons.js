@@ -1,0 +1,126 @@
+const apollo15Plan = ['Apollo 15 press kit', 'https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A15_PressKit.pdf'];
+const vikingPlan = ['Viking encounter press kit', 'https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf'];
+
+// Each row holds the plan and the recorded result. Duration pairs name the
+// phase being measured so that a design lifetime is clear beside an extension.
+export const missionComparisons = {
+  eagle: {
+    source: ['Apollo 11 mission report', 'https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf'],
+    duration: ['About 22 hours on the lunar surface.', 'About 21½ hours on the lunar surface.'],
+    objective: ['Land astronauts safely, collect samples, and return them to Earth.', 'The crew landed and returned safely with lunar rock and soil for laboratory study.'],
+    ending: ['Lift off in the ascent stage and leave the descent stage on the Moon.', 'The ascent stage lifted off on July 21, 1969. The crew splashed down on July 24.'],
+    destination: ['Mare Tranquillitatis on the Moon.', 'Eagle’s descent stage remains at Tranquility Base.'],
+  },
+  falcon: {
+    source: apollo15Plan,
+    duration: ['About 67 hours on the lunar surface.', '66 hours and 55 minutes on the lunar surface.'],
+    objective: ['Explore the Hadley region, collect samples, and deploy experiments.', 'The crew collected the Genesis Rock, a sample of the Moon’s ancient crust, and set up a surface science station.'],
+    ending: ['Leave the descent stage behind and reunite with the command module in lunar orbit.', 'The crew left the surface on August 2 and returned to Earth on August 7, 1971.'],
+    destination: ['Hadley–Apennine, near Hadley Rille.', 'Falcon’s descent stage remains at the landing site.'],
+  },
+  alsep: {
+    source: ['ALSEP design and operations report', 'https://ntrs.nasa.gov/api/citations/19740009979/downloads/19740009979.pdf'],
+    duration: ['One year of operating life specified for Apollo 15 ALSEP.', 'Just over six years, from deployment in July 1971 to shutdown in September 1977.'],
+    objective: ['Monitor seismic activity, heat flow, and the lunar environment after the crew left.', 'The instruments returned measurements that helped researchers study the Moon’s interior and surface environment.'],
+    ending: ['Continue reporting to Earth after the astronauts departed.', 'NASA commanded the station off on September 30, 1977.'],
+    destination: ['A science station near Falcon’s landing site.', 'The instruments remain in the Hadley–Apennine region.'],
+  },
+  'lunar-rover': {
+    source: apollo15Plan,
+    duration: ['Use the rover during three Apollo 15 surface excursions.', 'The crew drove it on three excursions during the lunar stay.'],
+    objective: ['Extend the crew’s range and carry tools and samples.', 'The rover helped the crew reach geological stops and collect samples including the Genesis Rock.'],
+    ending: ['Leave the rover on the Moon when the astronauts departed.', 'The crew parked it where its camera could watch Falcon’s ascent.'],
+    destination: ['Hadley–Apennine aboard Falcon.', 'The rover remains near the Apollo 15 landing site.'],
+  },
+  opportunity: {
+    source: ['NASA Opportunity mission record', 'https://science.nasa.gov/mission/mer-opportunity/'],
+    duration: ['90 sols, or Martian days, of surface operations.', 'About 14 years and 5 months from landing to last contact.'],
+    objective: ['Examine rocks and soil for clues to past water.', 'The rover found hematite-rich spheres and rock layers that helped reconstruct ancient watery environments.'],
+    ending: ['Complete the 90-sol prime mission on Mars.', 'A dust storm cut solar power. The last signal arrived in June 2018, and NASA ended recovery efforts in February 2019.'],
+    destination: ['Meridiani Planum on Mars.', 'The rover’s last known location is Perseverance Valley on the rim of Endeavour Crater.'],
+  },
+  ingenuity: {
+    source: ['Ingenuity landing press kit', 'https://www.jpl.nasa.gov/news/press_kits/ingenuity/landing/mission/'],
+    duration: ['Up to five test flights in a 30-sol experiment window.', '72 flights from April 2021 through January 2024.'],
+    objective: ['Demonstrate powered, controlled flight in the Martian atmosphere.', 'Ingenuity achieved the first powered, controlled flight on another planet and later tested aerial scouting for Perseverance.'],
+    ending: ['Finish after the short flight demonstration.', 'Rotor damage on flight 72 ended flying. NASA announced the end of the flight mission on January 25, 2024.'],
+    destination: ['Jezero Crater, carried to Mars by Perseverance.', 'The helicopter remains at Valinor Hills in the Jezero region.'],
+  },
+  viking1: {
+    source: vikingPlan,
+    duration: ['A roughly 90-day primary surface mission.', 'The lander operated from July 1976 to November 1982.'],
+    objective: ['Study the Martian soil and atmosphere and look for evidence of life.', 'Viking 1 returned surface images, soil measurements, and weather records. Its experiments did not establish the presence of life.'],
+    ending: ['Complete the prime mission as a stationary laboratory on Mars.', 'The lander continued through several extensions, then lost contact in November 1982.'],
+    destination: ['Chryse Planitia, in a site selected after orbital imaging.', 'The lander remains at its touchdown site in Chryse Planitia.'],
+  },
+  viking2: {
+    source: vikingPlan,
+    duration: ['A roughly 90-day primary surface mission.', 'The lander operated from September 1976 to April 1980.'],
+    objective: ['Collect comparable soil, weather, and biology measurements at a second Mars site.', 'Viking 2 documented seasonal frost and provided a second set of surface measurements from farther north.'],
+    ending: ['Complete the prime mission as a stationary laboratory on Mars.', 'The lander kept operating after the prime mission. Its final data reached Earth in April 1980.'],
+    destination: ['Utopia Planitia, the revised site chosen after orbital imaging.', 'The lander remains at its touchdown site in Utopia Planitia.'],
+  },
+  insight: {
+    source: ['InSight launch press kit', 'https://mars.nasa.gov/system/internal_resources/details/original/326_InSight_NASA_Press_Kit.pdf'],
+    duration: ['One Mars year plus 40 sols on the surface, about two Earth years.', 'About four Earth years on the surface, through December 2022.'],
+    objective: ['Measure seismic activity and heat flow to study Mars’s interior.', 'Marsquake recordings revealed details of the crust, mantle, and core. The heat probe could not reach its intended depth.'],
+    ending: ['Complete the prime science program from a fixed landing site.', 'Dust reduced solar power. The last signal arrived on December 15, 2022, and NASA announced retirement six days later.'],
+    destination: ['Elysium Planitia on Mars.', 'The lander and instruments remain at the Elysium Planitia site.'],
+  },
+  dawn: {
+    source: ['Dawn launch press kit', 'https://www.jpl.nasa.gov/news/press_kits/dawn-launch.pdf'],
+    duration: ['At launch, the prime mission was scheduled to end in July 2015.', 'From September 2007 through November 2018, about 11 years including extensions.'],
+    objective: ['Orbit and compare Vesta and Ceres to study early solar system formation.', 'Dawn mapped both bodies and found salts in Ceres’s bright deposits, evidence of brines.'],
+    ending: ['Finish the prime science campaign at Ceres.', 'During the extended mission, Dawn ran out of fuel for pointing its antenna and missed scheduled contacts. NASA announced the end on November 1, 2018.'],
+    destination: ['Vesta first, then Ceres in the asteroid belt.', 'Dawn was in orbit around Ceres when the mission ended.'],
+  },
+  near: {
+    source: ['NEAR mission plan at NASA NSSDCA', 'https://nssdc.gsfc.nasa.gov/planetary/near.html'],
+    duration: ['About one year of science in orbit around Eros, originally starting in 1999.', 'About one year in orbit beginning in 2000, followed by roughly two weeks of data from the surface.'],
+    objective: ['Measure Eros’s shape, composition, and other physical properties from orbit.', 'NEAR mapped Eros and measured surface materials. It returned additional data after touchdown.'],
+    ending: ['Complete the orbital survey. The spacecraft was designed as an orbiter.', 'The team guided it to the surface in February 2001 and received its last signal on February 28.'],
+    destination: ['Orbit around the near-Earth asteroid Eros.', 'NEAR Shoemaker ended up on the surface of Eros.'],
+  },
+  pioneer: {
+    source: ['NASA history of Pioneer 10', 'https://www.nasa.gov/history/50-years-ago-pioneer-10-launches-to-explore-jupiter/'],
+    duration: ['21 months of operations through the Jupiter encounter.', 'About 25 years to the end of routine operations and nearly 31 years to the last signal.'],
+    objective: ['Fly through the asteroid belt and study Jupiter, its moons, and its radiation environment.', 'Pioneer 10 returned close-up observations of Jupiter and measured intense radiation that informed later missions.'],
+    ending: ['Complete the Jupiter flyby and continue on an escape trajectory.', 'Science operations ended in 1997. Earth received the final weak signal in January 2003.'],
+    destination: ['A flyby of Jupiter.', 'The last known trajectory was outbound from the solar system.'],
+  },
+  kepler: {
+    source: ['NASA Kepler mission history', 'https://science.nasa.gov/mission/kepler/in-depth/'],
+    duration: ['Three and a half years of prime observations.', 'More than nine years in space across Kepler and K2.'],
+    objective: ['Measure dips in starlight to estimate how common planets are.', 'The survey showed that planets are common. K2 continued observing new fields after reaction-wheel failures ended the original observing program.'],
+    ending: ['Complete the prime survey in an orbit around the Sun.', 'NASA announced retirement in October 2018 after the telescope ran low on fuel.'],
+    destination: ['An orbit around the Sun, trailing Earth.', 'Kepler was retired in that solar orbit.'],
+  },
+  mgs: {
+    source: ['NASA history of Mars Global Surveyor', 'https://www.nasa.gov/history/25-years-ago-mars-global-surveyor-launches-to-the-red-planet/'],
+    duration: ['One Mars year of prime observations, about 687 Earth days.', 'The prime mission ended in 2001, and extended operations continued until 2006, about ten years after launch.'],
+    objective: ['Map the surface and measure Mars’s atmosphere and magnetic environment.', 'Its laser produced a global elevation map, and its images and measurements helped select sites for later landers.'],
+    ending: ['Complete the prime mapping campaign in Mars orbit.', 'The spacecraft continued through extensions, then stopped communicating in November 2006.'],
+    destination: ['A near-polar mapping orbit around Mars.', 'Mars orbit was its last known location when contact was lost.'],
+  },
+  magellan: {
+    source: ['NASA history of Magellan’s launch and objectives', 'https://www.nasa.gov/history/35-years-ago-sts-30-launches-magellan-to-venus/'],
+    duration: ['One 243-day prime radar mapping cycle at Venus.', 'The prime cycle lasted 243 days. Extended operations continued until October 1994.'],
+    objective: ['Use radar to map at least 70% of Venus’s surface through the clouds.', 'Magellan imaged 83.7% in its first cycle and about 98% over the full mission. Later analysis found evidence of volcanic change.'],
+    ending: ['Complete the first radar mapping cycle in Venus orbit.', 'After additional mapping and gravity studies, the team directed Magellan into the atmosphere in October 1994.'],
+    destination: ['Orbit around Venus.', 'Magellan was destroyed in the Venusian atmosphere.'],
+  },
+  galileo: {
+    source: ['NASA Galileo mission record', 'https://science.nasa.gov/mission/galileo/'],
+    duration: ['An initial two-year Jupiter tour, from arrival in 1995 through 1997.', 'Nearly eight years in the Jupiter system after arrival, through September 2003.'],
+    objective: ['Study Jupiter and its moons from orbit and sample Jupiter’s atmosphere with a probe.', 'Galileo measured the atmosphere and found magnetic evidence consistent with a salty ocean beneath Europa’s ice.'],
+    ending: ['Finish the prime tour in the Jupiter system after the planned encounters.', 'After three extensions, NASA sent the orbiter into Jupiter to avoid a potential collision with Europa.'],
+    destination: ['Jupiter orbit for the spacecraft and Jupiter’s atmosphere for the probe.', 'The orbiter entered Jupiter’s atmosphere on September 21, 2003.'],
+  },
+  spitzer: {
+    source: ['NASA Spitzer mission overview and design lifetime', 'https://astrobiology.nasa.gov/missions/spitzer/'],
+    duration: ['At least 2½ years of cooled observations, with a five-year goal.', 'More than 5½ years in the cooled phase and more than 16 years of operations overall.'],
+    objective: ['Observe stars, galaxies, and dust in infrared light from space.', 'Spitzer studied obscured star formation and helped reveal seven Earth-sized planets around TRAPPIST-1.'],
+    ending: ['Finish the cooled phase when the liquid helium ran out.', 'Two infrared channels remained usable after the coolant ran out in 2009. NASA retired Spitzer in January 2020.'],
+    destination: ['An orbit around the Sun, trailing Earth.', 'Spitzer was retired in its Earth-trailing solar orbit.'],
+  },
+};

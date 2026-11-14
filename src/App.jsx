@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState, lazy, Suspense} from 'react';
+import React, {Component, useEffect, useRef, useState, lazy, Suspense} from 'react';
 import {stories} from './stories';
 import Icon from './Icon';
 import Breadcrumbs from './Breadcrumbs';
@@ -9,6 +9,13 @@ import {DestinationFilters, matchesDestination} from './DestinationFilters';
 const MissionPage = lazy(() => import('./MissionPage'));
 const MissionMap = lazy(() => import('./MissionMap'));
 const ArchiveTimeline = lazy(() => import('./ArchiveTimeline'));
+const WhatRemains = lazy(() => import('./WhatRemains'));
+const ExploreActivities = lazy(() => import('./ExploreActivities'));
+const activityChoices = [
+  {path: '/scale', title: 'Spacecraft scale comparison', icon: 'cube', description: 'See how six spacecraft measure up.'},
+  {path: '/builder', title: 'Mission builder', icon: 'globe', description: 'Design a mission to answer a science question.'},
+  {path: '/classroom', title: 'Classroom mode', icon: 'clock', description: 'Find printable activities with teacher notes.'},
+];
 const featuredIds = ['eagle', 'opportunity', 'dawn', 'spitzer'];
 const exploreChoices = [
   {title: 'Explore by story', description: `Browse all ${stories.length} spacecraft stories.`, href: '#/archive', icon: 'cube'},
@@ -27,6 +34,30 @@ const readRoute = () => {
   const params = new URLSearchParams(query);
   return {path, section:params.get('section'), params};
 };
+
+class PageBoundary extends Component {
+  state = {failed: false};
+  static getDerivedStateFromError() { return {failed: true}; }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <main id="main-content" className="page-shell">
+      <h1 tabIndex="-1" ref={heading => heading?.focus()}>This page couldn’t load.</h1>
+      <p>Reload to try again, or choose a story from the archive.</p>
+      <div className="archive-links">
+        <button className="outline" type="button" onClick={() => window.location.reload()}>Reload page</button>
+        <a className="text-link" href="#/archive">Return to the archive</a>
+      </div>
+    </main>;
+  }
+}
+
+function OpeningPage({title}) {
+  return <main id="main-content" className="page-shell">
+    <h1 tabIndex="-1">{title}</h1>
+    <p role="status">Opening this page…</p>
+    <a className="text-link" href="#/archive">Return to the archive</a>
+  </main>;
+}
 
 function CursorTracker() {
   const dot = useRef(null);
@@ -72,8 +103,9 @@ function Header({path, section}) {
       <Icon name={open ? 'close' : 'menu'} size={18}/> Menu
     </button>
     <nav id="main-navigation" aria-label="Main navigation" data-open={open}>
-      {[['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['About', '/?section=about']].map(([label, url]) =>
-        <a key={url} href={'#' + url} aria-current={url === path || (label === 'About' && path === '/' && section === 'about') ? 'page' : undefined}
+      {[['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['What remains?', '/remains'], ['Activities', '/?section=activities'], ['About', '/?section=about']].map(([label, url]) =>
+        <a key={url} href={'#' + url} aria-current={url === path ? 'page' :
+          url === path + '?section=' + section ? 'location' : undefined}
           onClick={event => {
             if (open && event.currentTarget.hash === window.location.hash) toggle.current?.focus();
             setOpen(false);
@@ -128,6 +160,19 @@ function Home({completed}) {
             </a>
           )}
         </div>
+        <a className="text-link" href="#/remains">See what remains <Icon name="arrow" size={17}/></a>
+      </section>
+      <section id="activities" className="explore-choices home-activities" aria-labelledby="activities-title" tabIndex="-1">
+        <h2 id="activities-title">Try an activity</h2>
+        <div className="explore-choice-grid">
+          {activityChoices.map(({path, title, description, icon}) =>
+            <a key={path} className="explore-choice" href={'#' + path}>
+              <Icon name={icon} size={24}/>
+              <h3>{title} <Icon name="arrow" size={18}/></h3>
+              <p>{description}</p>
+            </a>
+          )}
+        </div>
       </section>
       <section className="catalog featured" aria-labelledby="featured-title">
         <div className="catalog-head"><div><p className="kicker ink">A FEW PLACES TO BEGIN</p><h2 id="featured-title">Small machines.<br/>Giant stories.</h2><p>Four journeys into the science we left behind.</p></div><a className="text-link" href="#/archive">Show all {stories.length} stories <Icon name="arrow"/></a></div>
@@ -154,6 +199,7 @@ function Archive({completed, filter, setFilter, search, setSearch}) {
       <nav className="archive-links" aria-label="Explore the archive by place or time">
         <a className="text-link" href="#/map">Mission map <Icon name="arrow" size={17}/></a>
         <a className="text-link" href="#/timeline">Mission timeline <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href="#/remains">What remains? <Icon name="arrow" size={17}/></a>
       </nav>
     </div>
     <section aria-label="Mission archive">
@@ -192,18 +238,19 @@ export default function App() {
   const missionId = route.params?.get('mission');
   const world = route.params?.get('world');
   const eventType = route.params?.get('event');
+  const activityTitle = activityChoices.find(({path}) => path === route.path)?.title;
   const story = route.path.startsWith('/mission/') ? stories.find(s => s.id===route.path.slice(9)) : null;
   useEffect(() => { const change=()=>setRoute(readRoute()); window.addEventListener('hashchange',change); return ()=>window.removeEventListener('hashchange',change); }, []);
   useEffect(() => {
-    const page = story?.name ?? {'/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline'}[route.path];
+    const page = story?.name ?? activityTitle ?? {'/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline', '/remains': 'What remains?'}[route.path];
     document.title = page ? page + ' · Left on Another World' : 'Left on Another World';
     if (!route.section) { scrollPageTo(0, {immediate:true}); document.querySelector('main h1')?.focus({preventScroll:true}); }
     else {
       const target = document.getElementById(route.section);
       scrollPageTo(target);
-      if (route.path === '/timeline' || route.section === 'about' || route.section === 'explore') target?.focus({preventScroll:true});
+      if (route.path === '/timeline' || ['about', 'explore', 'activities'].includes(route.section)) target?.focus({preventScroll:true});
     }
-  }, [route.path,route.section,route.params,story]);
+  }, [route.path,route.section,route.params,story,activityTitle]);
   const markComplete = id => setCompleted(previous => {
     if(previous.includes(id)) return previous;
     const next=[...previous,id]; try{localStorage.setItem('offworld-completed',JSON.stringify(next));}catch{}
@@ -211,15 +258,19 @@ export default function App() {
   });
   const skip = e => { e.preventDefault(); const target=document.querySelector('main h1'); target?.focus(); };
   return <><a className="skip" href="#main-content" onClick={skip}>Skip to content</a><Header path={route.path} section={route.section}/>
+    <PageBoundary key={route.path}>
     {route.path==='/' ? <Home completed={completed}/> : route.path==='/archive' ? <Archive {...{completed,filter,setFilter,search,setSearch}}/>
-      : route.path==='/map' ? <Suspense fallback={<main id="main-content" className="page-shell"><h1 tabIndex="-1">Mission map.</h1><p role="status">Opening map…</p></main>}><MissionMap key={route.params.toString()} initialWorld={world} missionId={missionId} initialView={route.params.get('view')} initialSite={route.params.get('site')}/></Suspense>
-      : route.path==='/timeline' ? <Suspense fallback={<main id="main-content" className="page-shell"><h1 tabIndex="-1">Mission timeline.</h1><p role="status">Opening timeline…</p></main>}><ArchiveTimeline key={JSON.stringify([missionId, world, eventType])} missionId={missionId} initialDestination={world} initialCategory={eventType}/></Suspense>
-      : story ? <Suspense fallback={<main id="main-content" className="page-shell"><h1 tabIndex="-1">{story.name}</h1><p role="status">Opening mission…</p></main>}><MissionPage key={story.id} story={story} completed={completed.includes(story.id)} onComplete={markComplete}/></Suspense>
+      : route.path==='/map' ? <Suspense fallback={<OpeningPage title="Mission map."/>}><MissionMap key={route.params.toString()} initialWorld={world} missionId={missionId} initialView={route.params.get('view')} initialSite={route.params.get('site')}/></Suspense>
+      : route.path==='/timeline' ? <Suspense fallback={<OpeningPage title="Mission timeline."/>}><ArchiveTimeline key={JSON.stringify([missionId, world, eventType])} missionId={missionId} initialDestination={world} initialCategory={eventType}/></Suspense>
+      : route.path==='/remains' ? <Suspense fallback={<OpeningPage title="What remains?"/>}><WhatRemains key={route.params.toString()} initialOutcome={route.params.get('outcome')} initialDestination={world}/></Suspense>
+      : activityTitle ? <Suspense fallback={<OpeningPage title={activityTitle}/>}><ExploreActivities path={route.path} title={activityTitle}/></Suspense>
+      : story ? <Suspense fallback={<OpeningPage title={story.name}/>}><MissionPage key={story.id} story={story} completed={completed.includes(story.id)} onComplete={markComplete}/></Suspense>
       : <main id="main-content" className="page-shell"><header className="page-intro">
         <h1 tabIndex="-1">{route.path.startsWith('/mission/') ? 'Mission not found.' : 'Page not found.'}</h1>
         <p>The link may be outdated. You can find all {stories.length} spacecraft stories in the archive.</p>
         <a className="primary" href="#/archive">Browse all stories <Icon name="arrow"/></a>
       </header></main>}
+    </PageBoundary>
     <Footer/><CursorTracker/>
   </>;
 }

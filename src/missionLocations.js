@@ -9,7 +9,7 @@ export const surfaceSites = [
   {world: 'Moon', name: 'Hadley–Apennine', lat: 26.13239, lon: 3.63330, kind: 'Landing site',
     missions: ['falcon', 'lunar-rover', 'alsep'], source: apolloSites,
     note: 'The shared pin marks Falcon’s landing site. The rover and ALSEP are nearby.'},
-  {world: 'Mars', name: 'Perseverance Valley', lat: -2.28, lon: -5.23, kind: 'Approximate location',
+  {world: 'Mars', name: 'Perseverance Valley', lat: -2.28, lon: -5.20, kind: 'Approximate location',
     missions: ['opportunity'], source: 'https://science.nasa.gov/photojournal/opportunitys-final-traverse-map/',
     coordinatesSource: 'https://planetarynames.wr.usgs.gov/Feature/14501',
     note: 'The pin marks the Endeavour Crater area. Opportunity was last heard from on its western rim.'},
@@ -47,12 +47,23 @@ export const locationTypes = {
 
 export function locationLabel(id) {
   if (id === 'pioneer') return 'Last known trajectory';
-  if (['opportunity', 'dawn', 'mgs'].includes(id)) return 'Last known location';
+  if (['opportunity', 'mgs'].includes(id)) return 'Last known location';
   if (['lunar-rover', 'alsep', 'ingenuity'].includes(id)) return 'Approximate location';
-  if (['magellan', 'galileo'].includes(id)) return 'Mission end location';
+  if (['dawn', 'magellan', 'galileo'].includes(id)) return 'Mission end location';
   if (['kepler', 'spitzer'].includes(id)) return 'Orbit at retirement';
   return 'Final location';
 }
+
+// These groups describe the recorded outcome, including cases where tracking ended.
+export const missionOutcomes = [
+  {id: 'moon', label: 'On the Moon', description: 'Landing stages, a rover, and science instruments were left at Apollo landing sites.', missions: ['eagle', 'falcon', 'lunar-rover', 'alsep']},
+  {id: 'mars', label: 'On Mars', description: 'Landers stayed at their landing sites. The rover and helicopter stopped at their last operating sites.', missions: ['opportunity', 'ingenuity', 'viking1', 'viking2', 'insight']},
+  {id: 'eros', label: 'On an asteroid', description: 'NEAR Shoemaker touched down on Eros and sent measurements from the surface.', missions: ['near']},
+  {id: 'orbit', label: 'Orbits at mission end', description: 'Dawn ended operations in orbit around Ceres. Kepler and Spitzer were retired in orbits around the Sun.', missions: ['dawn', 'kepler', 'spitzer']},
+  {id: 'entry', label: 'Atmospheric entry', description: 'Magellan and Galileo were directed into planetary atmospheres and destroyed during entry.', missions: ['magellan', 'galileo']},
+  {id: 'lost', label: 'Contact lost in orbit', description: 'Mars Global Surveyor was orbiting Mars when it fell silent. Its recorded location is the orbit at last contact.', missions: ['mgs']},
+  {id: 'outbound', label: 'Outbound trajectory', description: 'Pioneer 10 was moving away from the Sun when Earth received its last signal. The trajectory describes its path.', missions: ['pioneer']},
+];
 
 export const worldMaps = {
   Moon: {
