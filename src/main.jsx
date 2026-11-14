@@ -108,6 +108,7 @@ function App() {
   const [search, setSearch] = useState('');
   const [completed, setCompleted] = useState(initialProgress);
   const grid = useRef(null);
+  const hero = useRef(null);
   const searchTerm = search.trim().toLowerCase();
   const visible = stories.filter(story => {
     const matchesWorld = filter === 'All' || story.world === filter ||
@@ -119,6 +120,28 @@ function App() {
     if (reduceMotion()) return;
     const motion = animate('.hero-content > *', {opacity:[0,1], translateY:[14,0], delay:stagger(65), duration:520, ease:'outQuad'});
     return () => motion.revert();
+  }, []);
+  useEffect(() => {
+    const node = hero.current;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const {top, height} = node.getBoundingClientRect();
+      const offset = preference.matches ? 0 : Math.min(Math.max(-top, 0), height) * 0.2;
+      node.style.setProperty('--parallax-offset', `${offset}px`);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    preference.addEventListener('change', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      preference.removeEventListener('change', schedule);
+    };
   }, []);
   useEffect(() => {
     if (reduceMotion() || !grid.current.children.length) return;
@@ -135,11 +158,10 @@ function App() {
   };
   return <>
     <a className="skip" href="#archive">Skip to stories</a>
-    <header className="site-header"><a className="logo" href="#" aria-label="Left on Another World home"><span className="logo-mark"><Icon name="star" size={21}/></span><span>LEFT ON<br/>ANOTHER WORLD</span></a>
-      <nav aria-label="Main navigation"><a href="#archive">Explore stories</a><a href="#about">About</a></nav>
-      <a className="progress" href="#archive" aria-label={completed.length + ' of ' + stories.length + ' stories completed'}><Icon name="star" size={15}/><span>{completed.length} / {stories.length}</span></a></header>
+    <header className="site-header"><a className="logo" href="#" aria-label="Left on Another World home"><span>LEFT ON<br/>ANOTHER WORLD</span></a>
+      <nav aria-label="Main navigation"><a href="#archive">Explore stories</a><a href="#about">About</a></nav></header>
     <main>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero" ref={hero} aria-labelledby="hero-title">
         <div className="hero-image" role="img" aria-label="NASA artist's concept of a Mars Exploration Rover on rocky Mars terrain"></div>
         <div className="hero-content"><p className="kicker"><span></span> THE OFF-WORLD ARCHIVE</p>
           <h1 id="hero-title">Left on<br/>another <em>world.</em></h1>
@@ -162,9 +184,14 @@ function App() {
           </article>
         )}</div>
       </section>
-      <section className="about" id="about"><span className="about-icon"><Icon name="star" size={28}/></span><div><h2>About the archive</h2><p>Explore {stories.length} stories grounded in NASA’s mission records. Open any story for image and model credits.</p><p className="challenge-credit"><strong>NASA Space Apps Challenge project</strong><br/>Abandoned but not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars</p><a href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/" target="_blank" rel="noreferrer">NASA spacecraft catalog ↗</a></div></section>
+      <section className="about" id="about"><div><p className="kicker ink">THE STORIES LIVE ON</p><h2>About the archive</h2><p>Explore {stories.length} stories grounded in NASA’s mission records. Open any story for image and model credits.</p><a href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/" target="_blank" rel="noreferrer">NASA spacecraft catalog ↗</a></div></section>
     </main>
-    <footer><span>Developed by <strong>Aakil Ahamed</strong> and <strong>Hafeel Faleel</strong></span><a href="#archive">Back to the archive ↑</a></footer>
+    <footer>
+      <a className="challenge-logo" href="https://www.spaceappschallenge.org/" target="_blank" rel="noreferrer"><img src="/space-apps-logo.png" width="440" height="170" alt="NASA Space Apps Challenge"/></a>
+      <p className="challenge-credit">Created for the <strong>NASA Space Apps Challenge</strong>.<br/><span>Abandoned but not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars</span></p>
+      <p>Developed by <strong>Aakil Ahamed</strong> and <strong>Hafeel Faleel</strong></p>
+      <a className="footer-back" href="#archive">Back to the archive ↑</a>
+    </footer>
     {openStory && <Story key={openStory.id} story={openStory} onComplete={markComplete} onClose={() => setOpenStory(null)}/>}
   </>;
 }
