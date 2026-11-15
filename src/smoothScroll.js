@@ -4,9 +4,9 @@ export function scrollPageTo(target, {immediate = false} = {}) {
   if (target == null) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (scroller) {
-    const offset = typeof target === 'number' ? 0 : -(parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
     scroller.resize();
-    scroller.scrollTo(target, {offset, immediate:immediate || reduceMotion});
+    // Lenis already accounts for the target's CSS scroll margin.
+    scroller.scrollTo(target, {immediate:immediate || reduceMotion});
   } else {
     const behavior = immediate || reduceMotion ? 'instant' : 'smooth';
     if (typeof target === 'number') window.scrollTo({top:target, behavior});

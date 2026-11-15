@@ -1,6 +1,8 @@
 import React from 'react';
 export default function Icon({name, size = 20}) {
   const paths = {
+    search: 'M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',
+    filter: 'M4 6h16M7 12h10m-7 6h4M8 4v4m8 2v4m-4 2v4',
     arrow: 'M4 12h15m-6-6 6 6-6 6',
     down: 'M12 4v15m-6-6 6 6 6-6',
     close: 'm6 6 12 12M18 6 6 18',

@@ -1,0 +1,20 @@
+// Display headings only. Dates, descriptions and categories stay in missionDetails.
+export const timelineTitles = {
+  eagle: ['Apollo 11 lifts off', 'Touchdown at Tranquility Base', 'Leaving the lunar surface', 'Home to Earth'],
+  falcon: ['Apollo 15 lifts off', 'Arrival at Hadley Rille', 'Departure from the Moon', 'Splashdown on Earth'],
+  alsep: ['Science equipment heads to the Moon', 'A surface station comes online', 'The ALSEP network shuts down'],
+  'lunar-rover': ['A rover packed for the Moon', 'Driving on another world', 'Parked at Hadley–Apennine'],
+  opportunity: ['Opportunity leaves Earth', 'Landing at Meridiani Planum', 'The last communication', 'A mission declared complete'],
+  ingenuity: ['A helicopter heads to Mars', 'Arrival at Jezero Crater', 'Powered flight on another planet', 'Ingenuity’s final flight', 'The flight mission ends', 'A final scheduled downlink shift'],
+  viking1: ['Viking 1 lifts off', 'Touchdown in Chryse Planitia', 'Communications come to an end'],
+  viking2: ['Viking 2 lifts off', 'Arrival in Utopia Planitia', 'The last data reach Earth', 'The lander mission ends'],
+  insight: ['InSight leaves California', 'Landing on Elysium Planitia', 'Heat-probe attempts conclude', 'InSight’s last transmission', 'The mission comes to an end'],
+  dawn: ['Dawn sets out', 'Into orbit around Vesta', 'Arrival at Ceres', 'Dawn’s mission ends'],
+  near: ['NEAR begins its journey', 'Orbiting Eros', 'Landing on an asteroid', 'The final contact'],
+  pioneer: ['Pioneer 10 lifts off', 'A close encounter with Jupiter', 'Routine tracking ends', 'Pioneer’s last signal'],
+  kepler: ['Kepler begins its search', 'A new chapter: K2', 'Kepler retires', 'The transmitters shut down'],
+  mgs: ['Mars Global Surveyor launches', 'Arrival in Mars orbit', 'The last communication', 'The mission officially ends'],
+  magellan: ['Launching aboard Atlantis', 'Into orbit around Venus', 'Contact with Magellan is lost', 'Presumed atmospheric entry', 'A discovery in archived images'],
+  galileo: ['Galileo launches', 'Arrival at Jupiter', 'Into Jupiter’s atmosphere', 'Galileo’s last signal arrives'],
+  spitzer: ['Spitzer leaves Earth', 'The helium supply runs out', 'The warm mission begins', 'Spitzer retires'],
+};

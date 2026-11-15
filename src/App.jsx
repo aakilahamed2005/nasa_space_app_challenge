@@ -296,7 +296,7 @@ export default function App() {
       : route.path==='/activities' ? <ActivitiesHome/>
       : route.path==='/simulator' ? <Suspense fallback={<OpeningPage title="Moon & Mars simulator."/>}><Simulator/></Suspense>
       : route.path==='/map' ? <Suspense fallback={<OpeningPage title="Mission map."/>}><MissionMap key={route.params.toString()} initialWorld={world} missionId={missionId} initialView={route.params.get('view')} initialSite={route.params.get('site')}/></Suspense>
-      : route.path==='/timeline' ? <Suspense fallback={<OpeningPage title="Mission timeline."/>}><ArchiveTimeline key={JSON.stringify([missionId, world, eventType])} missionId={missionId} initialDestination={world} initialCategory={eventType}/></Suspense>
+      : route.path==='/timeline' ? <Suspense fallback={<OpeningPage title="Mission timeline."/>}><ArchiveTimeline key={JSON.stringify([missionId, world, eventType, route.params.get('q')])} missionId={missionId} initialDestination={world} initialCategory={eventType} initialSearch={route.params.get('q')}/></Suspense>
       : route.path==='/remains' ? <Suspense fallback={<OpeningPage title="What remains?"/>}><WhatRemains key={route.params.toString()} initialOutcome={route.params.get('outcome')} initialDestination={world}/></Suspense>
       : activityTitle ? <Suspense fallback={<OpeningPage title={activityTitle}/>}><ExploreActivities path={route.path} title={activityTitle}/></Suspense>
       : story ? <Suspense fallback={<OpeningPage title={story.name}/>}><MissionPage key={story.id} story={story} completed={completed.includes(story.id)} onComplete={markComplete}/></Suspense>
