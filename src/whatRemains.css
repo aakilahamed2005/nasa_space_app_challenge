@@ -55,10 +55,9 @@
 }
 
 .remains-tools {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
   gap: 12px 24px;
   padding: 14px 0;
   border-block: 1px solid var(--line);
@@ -77,9 +76,9 @@
 
 .remains-tools label {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
+  white-space: nowrap;
 }
 
 .remains-tools select {
@@ -94,6 +93,7 @@
 
 .remains-tools p {
   margin: 0;
+  white-space: nowrap;
 }
 
 .outcome-group {
@@ -181,19 +181,30 @@
 
 .outcome-copy .outcome-map-link {
   gap: 6px;
-  padding-inline: 10px;
-  border: 1px solid #ad8b72;
-  border-radius: 6px;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .outcome-map-link:hover {
-  background: #fff0df;
+  background: transparent;
 }
 
 @media (max-width: 900px) {
   .outcome-grid, .outcome-diagram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .remains-tools { grid-template-columns: 1fr auto; }
+  .remains-tools label { grid-column: 1 / -1; grid-row: 1; justify-self: end; }
+  .remains-tools .filters { grid-column: 1; grid-row: 1; }
+  .remains-tools p { grid-column: 2; grid-row: 2; justify-self: end; }
 }
 
 @media (max-width: 560px) {
   .outcome-grid, .outcome-diagram { grid-template-columns: 1fr; }
+  .remains-tools { grid-template-columns: 1fr; }
+  .remains-tools .filters,
+  .remains-tools label,
+  .remains-tools p { grid-column: 1; grid-row: auto; justify-self: stretch; }
+  .remains-tools label { white-space: normal; }
+  .remains-tools select { flex: 1; }
+  .remains-tools p { text-align: right; }
 }

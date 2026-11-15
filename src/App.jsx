@@ -220,10 +220,10 @@ function Archive({completed, initialFilter, initialSearch}) {
       <p className="kicker ink">MOON, MARS &amp; BEYOND</p>
       <h1 tabIndex="-1">The archive.</h1>
       <p>Browse all {stories.length} spacecraft stories and explore the science behind each mission.</p>
-      <nav className="archive-links" aria-label="Explore the archive by place or time">
-        <a className="text-link" href="#/map">Mission map <Icon name="arrow" size={17}/></a>
-        <a className="text-link" href="#/timeline">Mission timeline <Icon name="arrow" size={17}/></a>
-        <a className="text-link" href="#/remains">What remains? <Icon name="arrow" size={17}/></a>
+      <nav className="archive-links archive-discovery-links" aria-label="Explore the archive by place or time">
+        <a className="text-link" href="#/map">Mission map</a>
+        <a className="text-link" href="#/timeline">Mission timeline</a>
+        <a className="text-link" href="#/remains">What remains?</a>
       </nav>
     </div>
     <section aria-label="Mission archive">

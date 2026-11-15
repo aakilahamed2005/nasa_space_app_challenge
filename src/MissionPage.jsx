@@ -112,10 +112,10 @@ export default function MissionPage({story,completed,onComplete}) {
     <header className="mission-intro">
       <div className="mission-heading"><p className="kicker ink">{story.world} / {story.mission}</p><h1 ref={title} tabIndex="-1">{story.name}</h1><p className="mission-deck">{story.title}.</p><p className="mission-summary">{story.blurb}</p><span className="mission-status"><span/>{story.status}</span>
         <nav className="archive-links mission-explore" aria-label="Explore this mission">
-          <a className="text-link" href={'#/mission/' + story.id + '?section=overview'} onClick={event=>jump(event,'overview')}>Read full story <Icon name="arrow" size={17}/></a>
-          <a className="text-link" href={'#/mission/' + story.id + '?section=audio'} onClick={event=>jump(event,'audio')}>Listen to the story <Icon name="arrow" size={17}/></a>
-          <a className="text-link" href={'#/map?mission=' + story.id}>{onMap ? 'View on map' : 'Find in map list'} <Icon name="arrow" size={17}/></a>
-          <a className="text-link" href={'#/timeline?mission=' + story.id}>View in timeline <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href={'#/mission/' + story.id + '?section=overview'} onClick={event=>jump(event,'overview')}>Read full story</a>
+          <a className="text-link" href={'#/mission/' + story.id + '?section=audio'} onClick={event=>jump(event,'audio')}>Listen to the story</a>
+          <a className="text-link" href={'#/map?mission=' + story.id}>{onMap ? 'View on map' : 'Find in map list'}</a>
+          <a className="text-link" href={'#/timeline?mission=' + story.id}>View in timeline</a>
         </nav>
       </div>
       <MissionVisual story={story}/>
