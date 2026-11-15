@@ -1,6 +1,9 @@
-// Change the selected key below to 'rover' to restore the previous hero,
-// including its original crop, image description, and source credit.
+// Select 'hubble' for the previous still photograph or 'rover' for the original hero.
 const heroes = {
+  orbital: {
+    scene: 'orbital',
+    description: 'Animated composite of NASA imagery: Hubble floats above Earth’s blue atmospheric horizon. Decorative motion, not a real-time orbital simulation.',
+  },
   hubble: {
     scene: 'hubble',
     description: 'NASA photograph of the silver Hubble Space Telescope above Earth’s blue horizon and the blackness of space in March 2002',
@@ -15,4 +18,4 @@ const heroes = {
   },
 };
 
-export const activeHero = heroes.hubble;
+export const activeHero = heroes.orbital;

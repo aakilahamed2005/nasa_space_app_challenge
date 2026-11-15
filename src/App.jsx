@@ -7,6 +7,7 @@ import {setupSmoothScrolling, scrollPageTo} from './smoothScroll';
 import {DestinationFilters, matchesDestination} from './DestinationFilters';
 import {explorerHref, rememberExplorerLocation} from './explorerLocation';
 import {activeHero} from './heroConfig';
+import OrbitalHero from './OrbitalHero';
 import './hero.css';
 
 const MissionPage = lazy(() => import('./MissionPage'));
@@ -155,6 +156,7 @@ export function StoryCards({items, completed, heading: CardHeading = 'h3'}) {
 function Home({completed}) {
   const hero = useRef(null);
   useEffect(() => {
+    if (activeHero.scene === 'orbital') return;
     const node = hero.current;
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
@@ -169,13 +171,14 @@ function Home({completed}) {
   }, []);
   return <main id="main-content" className="home-page">
     <section className="hero" data-scene={activeHero.scene} ref={hero} aria-labelledby="hero-title">
-      <div className="hero-image" role="img" aria-label={activeHero.description}/>
+      {activeHero.scene === 'orbital' ? <OrbitalHero description={activeHero.description}/> :
+        <div className="hero-image" role="img" aria-label={activeHero.description}/>}
       <div className="hero-content"><p className="kicker"><span/> THE OFF-WORLD ARCHIVE</p>
         <h1 id="hero-title" tabIndex="-1">Left on<br/>another <em>world.</em></h1>
         <p className="lead">Their wheels stopped. Their science kept going. Meet the real machines we sent to the Moon, Mars, and beyond.</p>
         <a className="primary" href="#/?section=explore">Choose how to explore <Icon name="down"/></a>
       </div>
-      <a className="hero-caption" href={activeHero.source} target="_blank" rel="noreferrer">{activeHero.credit}</a>
+      {activeHero.source && <a className="hero-caption" href={activeHero.source} target="_blank" rel="noreferrer">{activeHero.credit}</a>}
     </section>
     <div className="landing-grid">
       <section id="explore" className="explore-choices" aria-labelledby="explore-choices-title" tabIndex="-1">

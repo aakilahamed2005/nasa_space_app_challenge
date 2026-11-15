@@ -5,6 +5,83 @@
   inset: -16% 0 -8% 20%;
   background: var(--bg) url('/hero-hubble.webp') center 48% / cover no-repeat;
 }
+
+/* Independent photographic layers: transform-only motion, no video or WebGL. */
+.hero[data-scene=orbital] { background: var(--bg); }
+.hero[data-scene=orbital]::before {
+  background:
+    linear-gradient(90deg, var(--bg) 3%, color-mix(in srgb, var(--bg) 93%, transparent) 24%, color-mix(in srgb, var(--bg) 62%, transparent) 43%, transparent 70%),
+    linear-gradient(0deg, var(--bg), transparent 27%);
+}
+.orbital-scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+/* Scroll transforms live on wrappers so the continuous drift keeps its phase. */
+.orbital-earth-depth, .orbital-spacecraft-depth { position: absolute; inset: 0; }
+.orbital-earth-depth { transform: translate3d(0, var(--earth-parallax, 0px), 0); }
+.orbital-spacecraft-depth { z-index: 3; transform: translate3d(0, var(--spacecraft-parallax, 0px), 0); }
+.orbital-earth {
+  position: absolute; width: 112%; height: 118%; max-width: none; left: -6%; top: -9%;
+  animation: orbital-earth-drift 40s linear infinite,
+    orbital-earth-reveal 40s linear infinite,
+    orbital-earth-order 40s steps(1, end) infinite;
+}
+.orbital-earth img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.orbital-earth-next { animation-delay: -20s;
+}
+.orbital-spacecraft {
+  z-index: 3; position: absolute; width: min(46vw, 700px); right: 1%; top: 18%;
+  animation: orbital-hubble-float 24s ease-in-out infinite alternate;
+}
+.orbital-spacecraft img { display: block; width: 100%; height: auto; }
+.orbital-earth, .orbital-spacecraft { animation-play-state: paused; }
+.orbital-scene[data-running=true] .orbital-earth,
+.orbital-scene[data-running=true] .orbital-spacecraft { animation-play-state: running; }
+.orbital-footer {
+  position: absolute; inset: auto max(4.8vw, 20px) 18px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 18px;
+}
+.orbital-credit { margin: 0; color: var(--muted); text-align: right; font-size: .62rem; line-height: 1.7; }
+.orbital-credit a { color: inherit; text-underline-offset: 3px; }
+.orbital-credit a:hover { color: var(--text); }
+@keyframes orbital-earth-drift {
+  from { transform: translate3d(-3%, 1%, 0) rotate(-2deg) scale(1.04); }
+  to { transform: translate3d(3%, -1%, 0) rotate(1deg) scale(1.08); }
+}
+/* Each photograph resets only behind the other, fully opaque layer.
+   The incoming layer fades in while both keep moving in the same direction. */
+@keyframes orbital-earth-reveal {
+  0% { opacity: 0; }
+  20%, 100% { opacity: 1; }
+}
+@keyframes orbital-earth-order {
+  0% { z-index: 2; }
+  50%, 100% { z-index: 1; }
+}
+.orbital-scene[data-still=true] .orbital-earth-next { display: none; }
+.orbital-scene[data-still=true] .orbital-earth { animation: none; }
+@keyframes orbital-hubble-float {
+  from { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  to { transform: translate3d(-7px, -10px, 0) rotate(.5deg); }
+}
+@media (max-width: 900px) {
+  .orbital-spacecraft { width: 64vw; right: -10%; top: 12%; }
+}
+@media (max-width: 650px) {
+  .hero[data-scene=orbital] { min-height: 690px; }
+  .hero[data-scene=orbital] .hero-content { padding-top: 280px; padding-bottom: 95px; }
+  .hero[data-scene=orbital]::before {
+    background: linear-gradient(0deg, var(--bg) 2%, color-mix(in srgb, var(--bg) 94%, transparent) 24%, color-mix(in srgb, var(--bg) 80%, transparent) 47%, transparent 78%);
+  }
+  .orbital-earth { width: 160%; height: 100%; left: -30%; top: -10%; }
+  .orbital-earth img { object-position: 62% center; }
+  .orbital-spacecraft { width: 345px; max-width: 85%; right: -1%; top: 57px; }
+  .orbital-footer { inset: auto 20px 14px; gap: 10px; }
+  .orbital-credit { font-size: .56rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbital-earth-depth, .orbital-spacecraft-depth { transform: none; }
+  .orbital-earth, .orbital-spacecraft { animation: none; }
+  .orbital-earth-next { display: none; }
+}
 .hero[data-scene=hubble]::before {
   background:
     linear-gradient(90deg, var(--bg) 8%, color-mix(in srgb, var(--bg) 95%, transparent) 28%, color-mix(in srgb, var(--bg) 66%, transparent) 48%, transparent 76%),

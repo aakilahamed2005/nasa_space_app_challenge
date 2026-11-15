@@ -84,6 +84,10 @@ try {
     const html=renderToString(React.createElement(App));
     assert.equal((html.match(/<article class="card /g)||[]).length,expected,`${hash}: incorrect story count`);
     if (hash === '#/') {
+      assert.ok(!html.includes('<canvas') && !html.includes('<video'), 'The homepage hero must remain lightweight');
+      const heroImages = ['/hero-earth.webp', '/hero-hubble-cutout.webp'];
+      const heroBytes = await Promise.all(heroImages.map(async path => (await stat('public' + path)).size));
+      assert.ok(heroBytes.reduce((sum, bytes) => sum + bytes, 0) < 250_000, 'Orbital hero exceeds its combined 250 KB image budget');
       for (const [route, title] of [['archive', 'story'], ['map', 'place'], ['timeline', 'time']]) {
         assert.ok(html.includes(`class="explore-choice" href="#/${route}"`) && html.includes(`Explore by ${title}`),
           `Homepage exploration link missing for ${route}`);
