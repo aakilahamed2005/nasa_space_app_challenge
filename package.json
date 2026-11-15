@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build --manifest",
-    "check": "node scripts/check-site.mjs && node scripts/check-lunar.mjs",
+    "check": "node scripts/check-site.mjs && node scripts/check-lunar.mjs && node scripts/check-mars.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

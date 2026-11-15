@@ -192,7 +192,14 @@ try {
   globalThis.window={location:{hash:'#/simulator'}};
   const simulatorRoute=renderToString(React.createElement(App));
   assert.ok(simulatorRoute.includes('href="#/simulator" aria-current="page"'), 'Simulator must be reachable in main navigation');
-  assert.ok(simulatorRoute.includes('Moon rover simulator.'), 'Simulator route must load lazily');
+  assert.ok(simulatorRoute.includes('Moon &amp; Mars simulator.'), 'Simulator route must load lazily');
+  const {default:MarsSimulator,LandingNotice}=await server.ssrLoadModule('/src/MarsSimulator.jsx');
+  const marsHtml=renderToString(React.createElement(MarsSimulator));
+  const landingHtml=renderToString(React.createElement(LandingNotice,{landing:{pad:'delta',verticalSpeed:.8,horizontalSpeed:0},onDismiss:()=>{}}));
+  for(const text of ['Well done!', 'You landed safely at', 'Ancient delta', 'Dismiss landing message']) assert.ok(landingHtml.includes(text));
+  assert.ok(!renderToString(React.createElement(MarsSimulator)).includes('Well done!'), 'No landing celebration on initial spawn');
+  for(const text of ['Mars flight simulator', 'Find a new horizon.', 'Altitude assist', 'Your Mars field notebook', 'Preparing Martian terrain']) assert.ok(marsHtml.includes(text), `Mars simulator is missing ${text}`);
+  assert.ok(simulatorRoute.includes('>Simulator</a>'), 'Navigation should use the shared Simulator label');
   const simulatorHtml=renderToString(React.createElement(LunarSimulator));
   for (const text of ['Take the wheel.', 'Preparing lunar terrain', 'Your field notebook', 'Controls &amp; simulation notes']) {
     assert.ok(simulatorHtml.includes(text), `Simulator is missing ${text}`);
@@ -202,7 +209,7 @@ try {
   const initial=new Set();
   function collect(chunk){initial.add(chunk.file);for(const css of chunk.css||[])initial.add(css);for(const key of chunk.imports||[])collect(manifest[key]);}
   collect(entry);
-  assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline|WhatRemains|ExploreActivities|LunarSimulator|lunarScene|three.module)/.test(name)),'Route or viewer code entered the initial bundle');
+  assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline|WhatRemains|ExploreActivities|Simulator|MarsSimulator|marsScene|LunarSimulator|lunarScene|three.module)/.test(name)),'Route or viewer code entered the initial bundle');
   let compressed=0;
   for(const file of initial) compressed+=gzipSync(await readFile('dist/'+file)).length;
   assert.ok(compressed<110_000,`Initial JS/CSS exceeds 110 KB gzip: ${compressed}`);
