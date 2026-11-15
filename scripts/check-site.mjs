@@ -123,6 +123,13 @@ try {
   const mapHtml = renderToString(React.createElement(MissionMap));
   assert.match(mapHtml.replaceAll('<!-- -->', ''), /browse all 17 stories/);
   assert.ok(mapHtml.includes('Tranquility Base, landing site') && mapHtml.includes('#/mission/eagle'));
+  assert.ok(mapHtml.includes('Moon interactive globe') && mapHtml.includes('0.67416° N, 23.47314° E'));
+  const marsMapHtml = renderToString(React.createElement(MissionMap,{initialWorld:'Mars'}));
+  assert.ok(marsMapHtml.includes('Mars interactive globe') && marsMapHtml.includes('Endeavour region, regional reference'));
+  const mapListHtml = renderToString(React.createElement(MissionMap,{initialWorld:'Mars',initialView:'list'}));
+  assert.ok(!mapListHtml.includes('interactive globe') && mapListHtml.includes('Mars locations'));
+  assert.ok(mapListHtml.includes('not Opportunity') && mapListHtml.includes('not Ingenuity'));
+  for(const {heightImage} of Object.values(worldMaps)) if(heightImage) await stat('public'+heightImage);
   const focusedMap = renderToString(React.createElement(MissionMap,{missionId:'opportunity'}));
   assert.match(focusedMap, /<dd>Perseverance Valley · Meridiani Planum region, Mars<\/dd>/);
   assert.match(focusedMap.replaceAll('<!-- -->', ''), /Showing Opportunity/);
@@ -191,6 +198,22 @@ try {
     assert.match(new URL(source).hostname, /(^|\.)nasa\.gov$/);
   }
   assert.equal((scaleHtml.match(/class="scale-track"/g) || []).length, scaleExamples.length);
+  for (const label of ['Explore scale', 'Guess the size', 'Compare two spacecraft', 'Compare with a person', 'Fit selected dimensions', 'What is measured?']) assert.ok(scaleHtml.includes(label));
+  const {GuessSize} = await server.ssrLoadModule('/src/ScaleComparison.jsx');
+  const guessHtml = renderToString(React.createElement(GuessSize,{unit:'m'}));
+  assert.ok(guessHtml.includes('Reveal the measurement') && guessHtml.includes('Schematic · not to scale'));
+  assert.ok(!guessHtml.includes('1.2 m') && !guessHtml.includes('NASA dimensions'), 'Guess mode must hide the answer until reveal');
+  const {toDisplayUnits,fromDisplayUnits,scaleMaximum,estimateResult} = await server.ssrLoadModule('/src/scaleMath.js');
+  for(const item of scaleExamples){
+    assert.ok(Math.abs(fromDisplayUnits(toDisplayUnits(item.meters,'ft'),'ft')-item.meters)<1e-10);
+    for(const unit of ['m','ft']) assert.ok(scaleMaximum([item],unit,true,2.2)>=toDisplayUnits(Math.max(item.meters,2.2),unit),'Fitted ruler clips a dimension or reference');
+  }
+  assert.equal(toDisplayUnits(.3048,'ft'),1);
+  assert.equal(scaleMaximum(scaleExamples.slice(0,2),'m',true),2);
+  assert.equal(scaleMaximum(scaleExamples.slice(0,2),'m',true,2.2),5);
+  assert.deepEqual(estimateResult(1.2,1.2),{difference:0,percent:0,direction:'equal'});
+  assert.deepEqual(estimateResult(3,6),{difference:3,percent:50,direction:'under'});
+  assert.deepEqual(estimateResult(9,6),{difference:3,percent:50,direction:'over'});
   const builderHtml = activity('/builder', 'Mission builder');
   assert.match(builderHtml, /<button class="primary" type="submit" disabled="">Review mission plan/);
   for (const {id, story} of challenges) {

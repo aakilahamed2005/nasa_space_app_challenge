@@ -2,67 +2,15 @@ import React, {useEffect, useRef, useState} from 'react';
 import Breadcrumbs from './Breadcrumbs';
 import Icon from './Icon';
 import {stories} from './stories';
-import {challenges, instruments, lessons, platforms, scaleExamples} from './explorationActivities';
+import {challenges, instruments, lessons, platforms} from './explorationActivities';
 import './exploreActivities.css';
+import ScaleComparison from './ScaleComparison';
 
 const activities = {
   '/scale': {Content: ScaleComparison, description: 'Compare six NASA spacecraft dimensions using the same ruler.'},
   '/builder': {Content: MissionBuilder, description: 'Choose a science question, then pair a spacecraft with an instrument that can investigate it.'},
   '/classroom': {Content: Classroom, description: 'Three 20–30 minute activities for ages 11–14. Work from mission evidence, compare designs, and defend a conclusion.'},
 };
-
-function ScaleComparison() {
-  const [selected, setSelected] = useState(() => scaleExamples.map(({id}) => id));
-  const [unit, setUnit] = useState('m');
-  const visible = scaleExamples.filter(({id}) => selected.includes(id));
-  const maximum = unit === 'm' ? 20 : 70;
-  const units = meters => unit === 'm' ? meters : meters / 0.3048;
-
-  return <>
-    <div className="activity-controls">
-      <fieldset>
-        <legend>Spacecraft to compare</legend>
-        <div className="activity-options">
-          {scaleExamples.map(({id, name}) => <label key={id}>
-            <input type="checkbox" checked={selected.includes(id)} onChange={event => {
-              const checked = event.target.checked;
-              setSelected(previous => checked ? [...previous, id] : previous.filter(item => item !== id));
-            }}/>{name}
-          </label>)}
-        </div>
-      </fieldset>
-      <div className="activity-units">
-        <label htmlFor="scale-unit">Units</label>
-        <select id="scale-unit" value={unit} onChange={event => setUnit(event.target.value)}>
-          <option value="m">Meters</option><option value="ft">Feet</option>
-        </select>
-        <button type="button" className="outline" onClick={() => setSelected(scaleExamples.map(({id}) => id))}>Show all</button>
-      </div>
-    </div>
-    <figure className="spacecraft-chart">
-      <figcaption>Each row identifies what was measured. All bars start at zero and use the ruler shown below.</figcaption>
-      <p className="activity-count" role="status">{visible.length} {visible.length === 1 ? 'measurement' : 'measurements'} shown in {unit === 'm' ? 'meters' : 'feet'}</p>
-      {visible.length > 0 ? <>
-        <ul aria-label="Spacecraft dimensions">
-          {visible.map(({id, name, meters, measurement, color, source}) => <li key={id} data-world={color}>
-            <div className="scale-row-label">
-              <a href={'#/mission/' + id}>{name}</a>
-              <span>{measurement}</span>
-              <strong>{Number(units(meters).toFixed(1))} {unit}</strong>
-            </div>
-            <div className="scale-track" aria-hidden="true">
-              <span style={{width: (100 * units(meters) / maximum) + '%'}}/>
-            </div>
-            <a className="measure-source" href={source} target="_blank" rel="noreferrer">NASA dimensions for {name} <span aria-hidden="true">↗</span></a>
-          </li>)}
-        </ul>
-        <div className="scale-ruler" aria-hidden="true">
-          {[0, .25, .5, .75, 1].map(fraction => <span key={fraction}>{fraction * maximum}{fraction === 1 ? ' ' + unit : ''}</span>)}
-        </div>
-      </> : <p>Select a spacecraft above or choose Show all to restore the comparison.</p>}
-    </figure>
-  </>;
-}
 
 function MissionBuilder() {
   const [challengeId, setChallenge] = useState(challenges[0].id);

@@ -3,14 +3,14 @@ import Icon from './Icon';
 import Breadcrumbs from './Breadcrumbs';
 import MissionFocus from './MissionFocus';
 import MissionImage from './MissionImage';
+import SurfaceGlobe from './SurfaceGlobe';
+import {coordinateLabel} from './globeCoordinates';
 import {locationLabel, locationTypes, surfaceSites, worldMaps} from './missionLocations';
 import {stories} from './stories';
 import {scrollPageTo} from './smoothScroll';
 import {explorerHref, rememberExplorerLocation} from './explorerLocation';
 import './missionMap.css';
 
-const compactMap = '(max-width: 700px)';
-const stackedMap = '(max-width: 900px)';
 const storiesById = new Map(stories.map(story => [story.id, story]));
 const sitesByMission = new Map(surfaceSites.flatMap(site => site.missions.map(id => [id, site])));
 
@@ -23,7 +23,7 @@ function SourceLink({href, children}) {
 function SiteSources({site}) {
   return <>
     <SourceLink href={site.source}>Site source</SourceLink>
-    {site.coordinatesSource && <> · <SourceLink href={site.coordinatesSource}>Regional coordinates</SourceLink></>}
+    {site.coordinatesSource && <> · <SourceLink href={site.coordinatesSource}>Coordinate source</SourceLink></>}
   </>;
 }
 
@@ -41,7 +41,7 @@ function MissionLocation({story, showSiteNote = false, focused = false}) {
         <div><dt>Status</dt><dd>{story.status}</dd></div>
       </dl>
       {showSiteNote && site && <p className="location-note">
-        {site.note && <span>{site.note} </span>}
+        <span>{site.coordinateLabel || 'Landing coordinates'}: {coordinateLabel(site.lat,site.lon,site.precision)}. {site.note} </span>
         <SiteSources site={site}/>
       </p>}
       <a className="text-link" href={'#/mission/' + story.id} aria-label={'Read full story: ' + story.name}>
@@ -51,62 +51,7 @@ function MissionLocation({story, showSiteNote = false, focused = false}) {
   </article>;
 }
 
-function SurfaceMap({world, sites, selected, onSelect, selectedPin, onShowList}) {
-  const {bounds, image, credit, source} = worldMaps[world];
-  const [basemap, setBasemap] = useState({image, status: 'loading'});
-  useEffect(() => {
-    const request = new Image();
-    request.onload = () => setBasemap({image, status: 'ready'});
-    request.onerror = () => setBasemap({image, status: 'failed'});
-    request.src = image;
-    return () => { request.onload = request.onerror = null; };
-  }, [image]);
-  const basemapStatus = basemap.image === image ? basemap.status : 'loading';
-  const {west, east, north, south} = bounds;
-  const width = east - west;
-  const height = north - south;
-  const grid = world === 'Moon' ? 15 : 30;
-  const longitudes = [];
-  const latitudes = [];
-  for (let lon = Math.ceil(west / grid) * grid; lon < east; lon += grid) longitudes.push(lon);
-  for (let lat = Math.ceil(south / grid) * grid; lat < north; lat += grid) latitudes.push(lat);
-
-  return <figure className="surface-figure">
-    {basemapStatus === 'failed' && <div className="map-unavailable">
-      <p role="status">The map image couldn’t load. You can still select sites on the grid.</p>
-      <button type="button" className="outline" onClick={onShowList}>Browse the location list</button>
-    </div>}
-    <div className="surface-map" style={{aspectRatio: width + ' / ' + height}} role="group"
-      aria-label={world + ' surface locations'} aria-describedby="map-instructions">
-      <svg aria-hidden="true" viewBox={`${west} ${-north} ${width} ${height}`}>
-        {basemapStatus === 'ready' && <image href={image} x="-180" y="-90" width="360" height="180"/>}
-        <g className="surface-grid">
-          {longitudes.map(lon => <line key={lon} x1={lon} x2={lon} y1={-north} y2={-south}/>)}
-          {latitudes.map(lat => <line key={lat} x1={west} x2={east} y1={-lat} y2={-lat}/>)}
-        </g>
-      </svg>
-      {sites.map(site => <button key={site.name} type="button" className="surface-pin"
-        style={{left: (site.lon - west) / width * 100 + '%', top: (north - site.lat) / height * 100 + '%'}}
-        data-approximate={site.kind === 'Approximate location'}
-        data-align={site.lon > west + width * .6 ? 'left' : 'right'}
-        aria-label={site.name + ', ' + site.kind.toLowerCase()} aria-pressed={selected === site}
-        ref={selected === site ? selectedPin : null}
-        aria-controls="selected-site" onClick={() => onSelect(site)}>
-        <span className="surface-dot" aria-hidden="true"/>
-        <span className="surface-pin-label" aria-hidden="true">{site.name}</span>
-      </button>)}
-    </div>
-    <figcaption className="surface-caption">
-      <span><i aria-hidden="true"/> Landing site</span>
-      <span><i aria-hidden="true"/> Approximate location</span>
-      <SourceLink href={source}>{credit}</SourceLink>
-    </figcaption>
-  </figure>;
-}
-
-function defaultView() {
-  return globalThis.matchMedia?.(compactMap).matches ? 'list' : 'map';
-}
+function defaultView() { return 'map'; }
 
 export default function MissionMap({initialWorld, missionId, initialView, initialSite}) {
   const mission = storiesById.get(missionId);
@@ -172,24 +117,19 @@ export default function MissionMap({initialWorld, missionId, initialView, initia
 
   function selectSite(site) {
     updateMap(world, view, site);
-    if (window.matchMedia(stackedMap).matches) {
-      requestAnimationFrame(() => {
-        siteHeading.current?.focus({preventScroll: true});
-        scrollPageTo(siteHeading.current);
-      });
-    }
   }
 
   function jumpToSelectedLocation() {
+    selectedPin.current?.click();
     selectedPin.current?.focus({preventScroll: true});
-    scrollPageTo(selectedPin.current?.closest('.surface-map'));
+    scrollPageTo(selectedPin.current?.closest('.surface-figure'));
   }
 
   return <main id="main-content" className="map-page page-shell">
     <Breadcrumbs current="Mission map"/>
     <header className="page-intro">
       <h1 ref={pageHeading} tabIndex="-1">Mission map.</h1>
-      <p>Explore Moon and Mars sites on the map, or browse all {stories.length} stories across the destination lists.</p>
+      <p>Turn the Moon and Mars in 3D, explore mission sites, or browse all {stories.length} stories across the destination lists.</p>
     </header>
     <section aria-label="Mission locations" className="map-explorer">
       <div className="map-toolbar">
@@ -200,7 +140,7 @@ export default function MissionMap({initialWorld, missionId, initialView, initia
             </button>)}
         </div>
         {hasSurfaceMap && <div className="filters map-views" role="group" aria-label="View">
-          <button type="button" aria-pressed={showingMap} onClick={() => updateMap(world, 'map', selected)}>Map</button>
+          <button type="button" aria-pressed={showingMap} onClick={() => updateMap(world, 'map', selected)}>3D globe</button>
           <button type="button" aria-pressed={!showingMap} onClick={() => updateMap(world, 'list', selected)}>List</button>
         </div>}
         <button className="filter-reset" type="button" onClick={resetFilters}>Reset filters</button>
@@ -208,14 +148,14 @@ export default function MissionMap({initialWorld, missionId, initialView, initia
       {highlighted && <MissionFocus mission={highlighted} clearHref={explorerHref('map', {world, view, site: selected?.name})}
         isVisible={(showingMap ? selectedStories : listedStories).includes(highlighted)}/>}
       <div className="map-context">
-        {showingMap && <p id="map-instructions">Select a marker to see the mission details. Choose List to browse all stories for this world.</p>}
-        {hasSurfaceMap && !showingMap && <p>Choose Map to explore surface markers, or open a story from this list.</p>}
+        {showingMap && <p id="map-instructions">Drag the globe to explore. Select a marker or a site below it to read its story.</p>}
+        {hasSurfaceMap && !showingMap && <p>Choose 3D globe to explore surface markers, or open a story from this list.</p>}
         {hasSurfaceMap && highlighted && highlighted.world === world && !missionSite && <p>{highlighted.name} has no surface marker. Choose List to read its location and status.</p>}
         {!hasSurfaceMap && <p>These missions ended in orbit, flyby trajectories, or on other worlds.</p>}
         <p className="map-count" role="status">{showingMap ? storyCount + ' across ' + siteCount : storyCount}</p>
       </div>
       {showingMap && <div className="map-layout">
-        <SurfaceMap world={world} sites={visibleSites} selected={selected} onSelect={selectSite} selectedPin={selectedPin}
+        <SurfaceGlobe key={world} world={world} sites={visibleSites} selected={selected} onSelect={selectSite} selectedPin={selectedPin}
           onShowList={() => {
             updateMap(world, 'list', selected);
             requestAnimationFrame(() => listHeading.current?.focus());
@@ -225,6 +165,7 @@ export default function MissionMap({initialWorld, missionId, initialView, initia
             <p>{selected.kind}</p>
             <h2 id="selected-site-name" ref={siteHeading} tabIndex="-1">{selected.name}</h2>
             <span className="visually-hidden" role="status">{`Selected site: ${selected.name}. ${selectedStories.length} ${selectedStories.length === 1 ? 'story' : 'stories'}.`}</span>
+            <div className="site-coordinates"><span>{selected.coordinateLabel || 'Landing coordinates'}</span><strong>{coordinateLabel(selected.lat, selected.lon, selected.precision)}</strong><small>{selected.referenceFrame}</small></div>
             <p className="site-note">{selected.note} <SiteSources site={selected}/></p>
             <button className="map-return text-link" type="button" onClick={jumpToSelectedLocation}>
               <Icon name="down" size={16}/> Jump to selected location
@@ -240,5 +181,10 @@ export default function MissionMap({initialWorld, missionId, initialView, initia
         </div>
       </section>}
     </section>
+    <details className="map-evidence"><summary>About these coordinates &amp; images</summary>
+      <p>Latitude is measured from each world’s equator, north or south. Longitude is shown east or west; 354.80° E is the same meridian as 5.20° W. Moon positions use the LRO Mean Earth/Polar Axis frame (DE421). Mars positions use planetocentric latitude. Different historical reference systems can give different numbers.</p>
+      <p>Solid markers identify landing sites. Outlined markers identify crater centres used only as regional references for Opportunity and Ingenuity, not their exact final positions. Apollo 15 hardware shares the lunar module marker at this scale. Coordinate precision follows the cited source; decimal places are not a claim of survey accuracy.</p>
+      <p>Sources checked on 15 November 2026. Each site links to its evidence. Lunar imagery: NASA SVS / LRO; lunar relief shading: LOLA. Mars imagery: the Caltech/JPL/USGS Viking mosaic. These published textures are visual guides, not survey-resolution maps; NASA’s lunar color map includes processed polar imagery and filled data gaps.</p>
+    </details>
   </main>;
 }
