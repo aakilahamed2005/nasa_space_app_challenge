@@ -15,9 +15,28 @@
   gap: 8px 16px;
 }
 
-.timeline-filter-row,
+.timeline-filter-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  justify-content: start;
+}
+
+.timeline-filter-row > .filters {
+  justify-self: start;
+}
+
+.timeline-category {
+  justify-self: start;
+}
+
+.timeline-filter-row > .filter-reset {
+  justify-self: end;
+}
+
 .timeline-jump-row {
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .timeline-category {
@@ -177,6 +196,35 @@
 }
 
 @media (max-width: 700px) {
+  .timeline-filter-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .timeline-filter-row > .filters {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .timeline-category {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .timeline-filter-row > .filter-reset {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: end;
+  }
+
+  .timeline-jump-row {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-jump-row > p {
+    justify-self: end;
+  }
+
   .timeline-decade,
   .archive-milestones > li {
     grid-template-columns: 1fr;
