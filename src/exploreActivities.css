@@ -350,5 +350,17 @@
 
   .classroom-lesson nav a {
     min-height: 0;
+    color: black;
+    text-decoration: underline;
+  }
+
+  .classroom-lesson .teacher-notes::details-content {
+    content-visibility: visible;
+  }
+
+  .teacher-notes summary {
+    display: block;
+    min-height: 0;
+    margin-bottom: 6px;
   }
 }

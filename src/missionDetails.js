@@ -47,7 +47,7 @@ export const missionDetails = {
     sources: [['ALSEP hardware and operations','https://www.nasa.gov/wp-content/uploads/static/history/alsj/HamishALSEP.html'],['Apollo 15 experiment records','https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo15info.html'],['ALSEP operating dates','https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-31_ALSEP_Arrays_and_Status.htm'],['NASA radioisotope-powered missions','https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/missions/']]
   },
   'lunar-rover': {
-    type: 'Crewed electric rover', launch: 'July 26, 1971', duration: '3 driving excursions',
+    type: 'Crewed electric rover', launch: 'July 26, 1971', duration: '3 driving excursions over 3 days',
     overview: [
       'Apollo 15 carried the first Lunar Roving Vehicle used on the Moon. Its job was simple to describe but difficult to engineer: take two suited astronauts, their tools, cameras, and collected samples across rough terrain, then bring them back to the lander.',
       'Mobility changed the science. Instead of studying only the ground close to Falcon, Scott and Irwin could compare sites along planned routes. Each stop added another piece of evidence about the relationship between the mountains, impact debris, and volcanic plains around Hadley–Apennine.'
@@ -75,7 +75,7 @@ export const missionDetails = {
     sources: [['Opportunity mission record',nasa('mer-opportunity')],['Evidence at Meridiani Planum','https://science.nasa.gov/resource/meridiani-planum-2/'],['Opportunity’s final traverse map','https://science.nasa.gov/photojournal/opportunitys-final-traverse-map/']]
   },
   ingenuity: {
-    type: 'Experimental helicopter', launch: 'July 30, 2020', duration: '72 flights, 2021–2024',
+    type: 'Experimental helicopter', launch: 'July 30, 2020', duration: 'Nearly 3 years of flight operations · 72 flights',
     overview: [
       'Ingenuity was a flying engineering experiment delivered beneath the Perseverance rover. The initial question was whether a small aircraft could take off, control its motion, and land in Mars’s thin atmosphere. It was not designed as a full scientific laboratory or a replacement for the rover.',
       'After completing its initial demonstrations, Ingenuity became an aerial scout. Views from above helped the rover team inspect terrain from a different angle. Later flights also tested the aircraft’s capabilities, creating practical experience that could inform the design and operation of future planetary aircraft.'
@@ -85,8 +85,8 @@ export const missionDetails = {
       section('Small craft, demanding conditions', 'A lightweight body and fast counter-rotating blades made flight possible in very low-density air. Its solar panel recharged batteries, which also supported survival between flights. Every flight was therefore part of a wider operating cycle involving power, communications, temperature, and a suitable place to land.'),
       section('What remains after flight 72', 'The last flight took place on January 18, 2024; rotor damage ended further flying. The helicopter remains on Mars. The lasting result is more than a flight count: engineers gained experience with navigation, flight planning, and aircraft behavior in an environment where no powered aircraft had flown before.')
     ],
-    timeline: [['July 30, 2020','Ingenuity launches with Mars 2020.','Launch'],['April 19, 2021','It makes the first powered, controlled flight on another planet.','Operations'],['January 18, 2024','The helicopter makes its final flight.','Operations'],['January 25, 2024','NASA announces the end of the flight mission.','Mission end']],
-    sources: [['Ingenuity mission',nasa('mars-2020-perseverance/ingenuity-mars-helicopter')],['Flight navigation and the sixth-flight anomaly','https://science.nasa.gov/blog/surviving-an-in-flight-anomaly-what-happened-on-ingenuitys-sixth-flight/'],['NASA mission end announcement','https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/']]
+    timeline: [['July 30, 2020','Ingenuity launches with Mars 2020.','Launch'],['February 18, 2021','Ingenuity lands at Jezero Crater aboard Perseverance.','Landing'],['April 19, 2021','It makes the first powered, controlled flight on another planet.','Operations'],['January 18, 2024','The helicopter makes its final flight.','Operations'],['January 25, 2024','NASA announces the end of the flight mission.','Mission end'],['April 16, 2024','The mission team monitors a transmission during its final scheduled downlink shift.','Operations']],
+    sources: [['Ingenuity mission',nasa('mars-2020-perseverance/ingenuity-mars-helicopter')],['Flight navigation and the sixth-flight anomaly','https://science.nasa.gov/blog/surviving-an-in-flight-anomaly-what-happened-on-ingenuitys-sixth-flight/'],['NASA mission end announcement','https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/'],['Ingenuity’s final scheduled downlink shift','https://www.jpl.nasa.gov/news/nasas-ingenuity-mars-helicopter-team-says-goodbye-for-now/']]
   },
   viking1: {
     type: 'Robotic lander', launch: 'August 20, 1975', duration: '1976–1982 surface operations',
@@ -183,8 +183,8 @@ export const missionDetails = {
       section('A second mission called K2', 'After two reaction wheels failed, the spacecraft could no longer maintain its original observing pattern. Engineers developed K2 by balancing sunlight pressure with the remaining control system. It observed a sequence of fields along the ecliptic, extending the scientific usefulness of hardware that had lost a critical capability.'),
       section('An archive that keeps producing questions', 'Kepler was retired in 2018 after its fuel supply became insufficient for further operations. It remains in solar orbit. Its light curves preserve changes in stellar brightness, allowing researchers to revisit planetary candidates and study stellar behavior long after the telescope stopped observing.')
     ],
-    timeline: [['March 6, 2009','Kepler launches (March 7 UTC).','Launch'],['May 2014','NASA approves the K2 mission.','Operations'],['October 30, 2018','NASA announces Kepler’s retirement.','Mission end']],
-    sources: [['Kepler and K2 overview',nasa('kepler')],['Kepler mission history',nasa('kepler/in-depth')],['How K2 balanced the spacecraft','https://science.jpl.nasa.gov/projects/k2/']]
+    timeline: [['March 6, 2009','Kepler launches (March 7 UTC).','Launch'],['May 2014','NASA approves the K2 mission.','Operations'],['October 30, 2018','NASA announces Kepler’s retirement.','Mission end'],['November 15, 2018','Kepler receives the commands to shut down its radio transmitters.','Operations']],
+    sources: [['Kepler and K2 overview',nasa('kepler')],['Kepler mission history',nasa('kepler/in-depth')],['How K2 balanced the spacecraft','https://science.jpl.nasa.gov/projects/k2/'],['Kepler’s final shutdown commands','https://science.nasa.gov/universe/exoplanets/goodnight-kepler-final-commands-for-space-telescope/']]
   },
   mgs: {
     type: 'Mars mapping orbiter', launch: 'November 7, 1996', duration: '10 years from launch to mission end',
@@ -225,8 +225,8 @@ export const missionDetails = {
       section('A protected ending', 'With the spacecraft aging and its propellant running low, NASA directed it into Jupiter in September 2003. This avoided the risk of a future uncontrolled collision with Europa. The decision connected an engineering action—choosing the final trajectory—with the scientific value of keeping a potentially habitable world free of contamination from the spacecraft.'),
       section('What the archive preserves', 'Galileo itself was destroyed, but its images, spectra, and magnetic measurements remain available for analysis. They provide a historical baseline for later investigations of Jupiter and its moons. New missions can test interpretations and examine how familiar features look when measured with newer instruments.')
     ],
-    timeline: [['October 18, 1989','Galileo launches aboard Atlantis.','Launch'],['December 7, 1995','Galileo enters Jupiter orbit and relays measurements from its atmospheric probe.','Orbit & flyby'],['September 21, 2003','The orbiter enters Jupiter’s atmosphere.','Mission end']],
-    sources: [['Galileo mission and science results',nasa('galileo')],['NASA end-of-mission science overview','https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf']]
+    timeline: [['October 18, 1989','Galileo launches aboard Atlantis.','Launch'],['December 7, 1995','Galileo enters Jupiter orbit and relays measurements from its atmospheric probe.','Orbit & flyby'],['September 21, 2003','The orbiter enters Jupiter’s atmosphere.','Mission end'],['September 21, 2003','The Deep Space Network receives the orbiter’s last signal.','Final signal']],
+    sources: [['Galileo mission and science results',nasa('galileo')],['NASA end-of-mission science overview','https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/g/galileo-end_presskit.pdf'],['Galileo’s final signal and atmospheric entry','https://www.jpl.nasa.gov/news/galileo-end-of-mission-status/']]
   },
   spitzer: {
     type: 'Infrared space telescope', launch: 'August 25, 2003', duration: 'More than 16 years',
@@ -239,7 +239,7 @@ export const missionDetails = {
       section('A second life after the coolant', 'Spitzer exhausted its liquid helium in May 2009. Some instruments could no longer operate usefully, but two shorter-wavelength camera channels continued working. Passive cooling kept the telescope cold enough for this warm mission, extending its usefulness for years beyond the original cooled phase.'),
       section('A wider view of planetary systems', 'Spitzer investigated exoplanets as well as stars and galaxies, helping characterize the TRAPPIST-1 system and measuring planetary infrared emission. Operations ended on January 30, 2020. The telescope remains in an Earth-trailing solar orbit, while its observations can still be combined with newer data to study how cosmic objects behave across different wavelengths.')
     ],
-    timeline: [['August 25, 2003','Spitzer launches.','Launch'],['May 15, 2009','Its liquid-helium supply runs out.','Operations'],['July 27, 2009','Spitzer begins its warm mission.','Operations'],['January 30, 2020','NASA retires the observatory.','Mission end']],
-    sources: [['Spitzer mission',nasa('spitzer')],['Spitzer instruments and mission phases','https://www.jpl.nasa.gov/news/press_kits/spitzer/quick-facts/']]
+    timeline: [['August 25, 2003','Spitzer launches.','Launch'],['May 15, 2009','Its liquid-helium supply runs out.','Operations'],['July 27, 2009','Spitzer begins its warm mission.','Operations'],['January 30, 2020','The observatory enters safe mode and NASA retires it.','Mission end']],
+    sources: [['Spitzer mission',nasa('spitzer')],['Spitzer instruments and mission phases','https://www.jpl.nasa.gov/news/press_kits/spitzer/quick-facts/'],['Spitzer’s decommissioning','https://www.jpl.nasa.gov/news/nasas-spitzer-space-telescope-ends-mission-of-astronomical-discovery/']]
   }
 };

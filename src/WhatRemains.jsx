@@ -35,10 +35,10 @@ function OutcomeCard({story}) {
         {lastCommunication && <div><dt>Last communication</dt><dd>{lastCommunication}</dd></div>}
       </dl>
       <div className="archive-links">
-        <a className="text-link" href={`#/mission/${story.id}?section=legacy`} aria-label={`Read what happened to ${story.name}`}>Read the story <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={`#/mission/${story.id}?section=legacy`} aria-label={`Read the story: ${story.name}`}>Read the story <Icon name="arrow" size={16}/></a>
         {mapped.has(story.id) && <a className="text-link outcome-map-link" href={`#/map?mission=${story.id}`}
           aria-label={`View on map: ${story.name}`}><Icon name="globe" size={17}/> View on map</a>}
-        <a className="text-link" href={`#/timeline?mission=${story.id}`} aria-label={`View ${story.name} in the timeline`}>View in timeline</a>
+        <a className="text-link" href={`#/timeline?mission=${story.id}`} aria-label={`View in timeline: ${story.name}`}>View in timeline</a>
       </div>
     </div>
   </article>;

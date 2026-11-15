@@ -1,6 +1,6 @@
 # Left on Another World
 
-An interactive archive created for the NASA Space Apps Challenge **Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars**. Developed by Aakil Ahamed and Hafeel Faleel.
+ECHOES is an independent interactive archive created for the 2026 NASA Space Apps Challenge **Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars**. Developed by Aakil Ahamed and Hafeel Faleel. See the [submission notes](SUBMISSION.md) for NASA source traceability, AI disclosures, and third-party credits.
 
 ## Run locally
 
@@ -23,7 +23,25 @@ Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. 
 
 Hash routes work with static hosting, direct links, browser Back/Forward, and refreshes without a server-side routing configuration. The legacy `#archive` and `#about` links are retained. Quiz progress is stored only in the visitor's browser.
 
-Back restores map destination, view, and selected site, and timeline destination and event filters. Clearing mission focus keeps those choices. Archive search and destination selections stay in memory while navigating within the site.
+Back and Forward restore archive search and destination, map destination, view and selected site, timeline and outcome filters, and mission section links. Each filter change updates the current history entry. Clearing mission focus keeps the current map or timeline filters.
+
+## Regenerate narration
+
+All 17 stories use **AI-generated narration**. OpenAI Codex assisted with the scripts, source research, player, generation code, and validation. The voice is Kokoro-82M v1.0 `af_heart`, synthesized offline. The site serves static MP3s on demand and keeps playback position in local browser storage. A full transcript is available on every mission.
+
+The repository includes all deployment MP3s. To regenerate them, use Node.js 24 and FFmpeg with `ffprobe` and `libmp3lame` available on your `PATH`. These commands install the optional generation tools and download the pinned model into the ignored `.audio-work` folder. The model is about 92 MB and runs on CPU. Use `npm` in place of `npm.cmd` on macOS/Linux.
+
+```sh
+npm.cmd install --prefix .audio-work --cache .audio-work/npm-cache --no-audit --no-fund --ignore-scripts --save-exact kokoro-js@1.2.1 @huggingface/transformers@3.8.1 phonemizer@1.2.1
+node scripts/generate-audio.mjs --fetch-model
+node scripts/generate-audio.mjs dawn
+node scripts/generate-audio.mjs
+node scripts/generate-audio.mjs --publish
+npm.cmd run build
+npm.cmd run check
+```
+
+The single-mission command makes a preview. A full run writes validated files and a manifest under `.audio-work/render-*`. Use `node scripts/generate-audio.mjs --resume render-XXXXX` to resume a full render from its staging directory. Review the recordings before running `--publish`, which backs up the previous MP3s under `.audio-work/originals-*` before copying the validated set into `public/audio/`. After setup, generation uses the cached model offline. Edit `src/audioStories.js` to change the displayed and spoken text together. See [generation metadata](scripts/audio-manifest.json) for the model revision, track lengths, audio measurements, and hashes.
 
 ## Models and sources
 

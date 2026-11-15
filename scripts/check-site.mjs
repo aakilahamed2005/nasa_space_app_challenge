@@ -45,6 +45,12 @@ try {
     assert.ok(html.includes(`href="#/mission/${story.id}?section=evidence"`), `${story.id}: missing evidence link`);
     const track = tracks[story.id];
     assert.ok(html.includes(`src="/audio/${story.id}.mp3?v=${track.audioSha256.slice(0, 12)}"`) && html.includes('Read transcript'));
+    assert.equal((html.match(new RegExp(`href="#/mission/${story.id}\\?section=audio"`, 'g')) || []).length, 2,
+      `${story.id}: missing audio navigation link`);
+    for (const [link] of html.matchAll(/<a\b[^>]*\bhref="https:\/\/[^>]+>/g)) {
+      assert.match(link, /\btarget="_blank"/);
+      assert.match(link, /\brel="(?:noreferrer|noopener)"/);
+    }
     assert.ok(html.includes('preload="none"') && !html.includes('autoPlay='));
     assert.ok(html.includes('AI-generated narration') && html.includes('aria-label="Narration position"'));
     for (const speed of ['0.85', '1', '1.15', '1.3']) assert.ok(html.includes(`value="${speed}"`));
@@ -88,6 +94,13 @@ try {
     }
     assert.ok(!html.includes('<dialog'));
   }
+  globalThis.window={location:{hash:'#/archive?world=Mars&q=Opportunity'}};
+  const filteredArchive = renderToString(React.createElement(App));
+  assert.equal((filteredArchive.match(/<article class="card /g) || []).length, 1);
+  assert.match(filteredArchive, /<h2 class="card-title"><a[^>]*>Opportunity<\/a><\/h2>/);
+  assert.ok(filteredArchive.includes('value="Opportunity"'));
+  globalThis.window={location:{hash:'#/archive?world=Moon&q=Opportunity'}};
+  assert.ok(renderToString(React.createElement(App)).includes('No missions found'));
   globalThis.window={location:{hash:'#/activities'}};
   const activitiesHtml = renderToString(React.createElement(App));
   assert.ok(activitiesHtml.includes('Activities.</h1>'));

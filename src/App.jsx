@@ -5,6 +5,7 @@ import Breadcrumbs from './Breadcrumbs';
 import MissionImage from './MissionImage';
 import {setupSmoothScrolling, scrollPageTo} from './smoothScroll';
 import {DestinationFilters, matchesDestination} from './DestinationFilters';
+import {explorerHref, rememberExplorerLocation} from './explorerLocation';
 
 const MissionPage = lazy(() => import('./MissionPage'));
 const MissionMap = lazy(() => import('./MissionMap'));
@@ -28,8 +29,8 @@ const initialProgress = () => {
 };
 const readRoute = () => {
   const hash = window.location.hash.slice(1);
-  if (hash === 'archive') return {path:'/archive',section:null};
-  if (hash === 'about') return {path:'/',section:'about'};
+  if (hash === 'archive') return {path:'/archive',section:null,params:new URLSearchParams()};
+  if (hash === 'about') return {path:'/',section:'about',params:new URLSearchParams()};
   const [path, query = ''] = (hash || '/').split('?');
   const params = new URLSearchParams(query);
   return {path, section:params.get('section'), params};
@@ -90,13 +91,17 @@ function Header({path, section}) {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
   useEffect(() => { setOpen(false); }, [path, section]);
-  function dismiss(event) {
-    if (event.key === 'Escape' && open) {
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event) {
+      if (event.key !== 'Escape' || !toggle.current?.getClientRects().length) return;
       setOpen(false);
-      toggle.current?.focus();
+      toggle.current.focus();
     }
-  }
-  return <header className="site-header" onKeyDown={dismiss}>
+    document.addEventListener('keydown', dismiss);
+    return () => document.removeEventListener('keydown', dismiss);
+  }, [open]);
+  return <header className="site-header">
     <a className="logo" href="#/" aria-label="Left on Another World home">LEFT ON<br/>ANOTHER WORLD</a>
     <button ref={toggle} className="site-menu-toggle" type="button" aria-expanded={open}
       aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
@@ -115,12 +120,15 @@ function Header({path, section}) {
   </header>;
 }
 
-export function StoryCards({items, completed}) {
+export function StoryCards({items, completed, heading: CardHeading = 'h3'}) {
   return <div className="story-cards">{items.map(story => <article className={'card ' + story.world.toLowerCase()} key={story.id}>
-    <a href={'#/mission/' + story.id} className="card-open" aria-label={'Read full story: ' + story.name}>
-      <div className="card-image"><MissionImage key={story.image} src={story.image} alt={story.alt} loading="lazy" decoding="async" width="480" height="300"/><span className="world-tag">{story.world}</span>{completed.includes(story.id) && <span className="complete-tag" aria-label="Mission check complete"><Icon name="check" size={16}/></span>}</div>
-      <div className="card-copy"><p className="card-mission">{story.mission} <span>·</span> {story.year}</p><h3>{story.name}</h3><p>{story.blurb}</p><span className="card-cta">Read full story <Icon name="arrow" size={19}/></span></div>
-    </a>
+    <div className="card-image"><MissionImage key={story.image} src={story.image} alt={story.alt} loading="lazy" decoding="async" width="480" height="300"/><span className="world-tag">{story.world}</span>{completed.includes(story.id) && <span className="complete-tag"><Icon name="check" size={16}/><span className="visually-hidden">Mission check complete</span></span>}</div>
+    <div className="card-copy">
+      <p className="card-mission">{story.mission} <span>·</span> {story.year}</p>
+      <CardHeading className="card-title"><a className="card-open" href={'#/mission/' + story.id}>{story.name}</a></CardHeading>
+      <p>{story.blurb}</p>
+      <span className="card-cta" aria-hidden="true">Read full story <Icon name="arrow" size={19}/></span>
+    </div>
   </article>)}</div>;
 }
 
@@ -194,10 +202,13 @@ function ActivitiesHome() {
   </main>;
 }
 
-function Archive({completed, filter, setFilter, search, setSearch}) {
-  function resetFilters() {
-    setSearch('');
-    setFilter('All');
+function Archive({completed, initialFilter, initialSearch}) {
+  const [filter, setFilter] = useState(() => ['Moon', 'Mars', 'Beyond'].includes(initialFilter) ? initialFilter : 'All');
+  const [search, setSearch] = useState(initialSearch ?? '');
+  function updateFilters(destination, query) {
+    setFilter(destination);
+    setSearch(query);
+    rememberExplorerLocation(explorerHref('archive', {world: destination === 'All' ? '' : destination, q: query}));
   }
   const searchTerm = search.trim().toLowerCase();
   const visible = stories.filter(s => matchesDestination(s.world, filter) && [s.name,s.mission,s.site,s.world].join(' ').toLowerCase().includes(searchTerm));
@@ -214,16 +225,16 @@ function Archive({completed, filter, setFilter, search, setSearch}) {
       </nav>
     </div>
     <section aria-label="Mission archive">
-      <div className="archive-tools"><DestinationFilters value={filter} onChange={setFilter}/>
-        <div className="catalog-search"><label htmlFor="search">Find a mission</label><input id="search" type="search" value={search} placeholder="Apollo, Mars, Kepler…" onChange={e=>setSearch(e.target.value)}/></div>
-        <button className="filter-reset" type="button" onClick={resetFilters}>Reset filters</button>
+      <div className="archive-tools"><DestinationFilters value={filter} onChange={destination => updateFilters(destination, search)}/>
+        <div className="catalog-search"><label htmlFor="search">Find a mission</label><input id="search" type="search" value={search} placeholder="Apollo, Mars, Kepler…" onChange={event => updateFilters(filter, event.target.value)}/></div>
+        <button className="filter-reset" type="button" onClick={() => updateFilters('All', '')}>Reset filters</button>
       </div>
       <p className="result-count" role="status">{visible.length} {visible.length===1?'story':'stories'} to explore</p>
-      {visible.length ? <StoryCards items={visible} completed={completed}/> : <div className="no-results">
+      {visible.length ? <StoryCards items={visible} completed={completed} heading="h2"/> : <div className="no-results">
         <h2>No missions found</h2>
         <p>Try a spacecraft name like Eagle or choose another destination.</p>
         <button type="button" className="outline" onClick={() => {
-          resetFilters();
+          updateFilters('All', '');
           document.getElementById('search')?.focus();
         }}>Show all {stories.length} stories</button>
       </div>}
@@ -234,7 +245,7 @@ function Archive({completed, filter, setFilter, search, setSearch}) {
 function Footer() {
   return <footer>
     <a className="challenge-logo" href="https://www.spaceappschallenge.org/" target="_blank" rel="noreferrer"><img src="/space-apps-logo.png" loading="lazy" width="440" height="170" alt="NASA Space Apps Challenge"/></a>
-    <p className="challenge-credit">Created for the <strong>NASA Space Apps Challenge</strong>.<br/><span>Abandoned but not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars</span></p>
+    <p className="challenge-credit">Independent participant project for the <strong>NASA Space Apps Challenge</strong>.<br/><span>Abandoned but not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars</span></p>
     <p>Developed by <strong>Aakil Ahamed</strong> and <strong>Hafeel Faleel</strong></p>
     <a className="footer-back" href="#/archive">Explore the archive ↑</a>
   </footer>;
@@ -242,26 +253,35 @@ function Footer() {
 
 export default function App() {
   useEffect(setupSmoothScrolling, []);
-  const [route,setRoute] = useState(readRoute);
+  const [route,setRoute] = useState(() => ({...readRoute(), entry: 0}));
   const [completed,setCompleted] = useState(initialProgress);
-  const [filter,setFilter] = useState('All');
-  const [search,setSearch] = useState('');
   const missionId = route.params?.get('mission');
   const world = route.params?.get('world');
   const eventType = route.params?.get('event');
   const activityTitle = activityChoices.find(({path}) => path === route.path)?.title;
   const story = route.path.startsWith('/mission/') ? stories.find(s => s.id===route.path.slice(9)) : null;
-  useEffect(() => { const change=()=>setRoute(readRoute()); window.addEventListener('hashchange',change); return ()=>window.removeEventListener('hashchange',change); }, []);
   useEffect(() => {
-    const page = story?.name ?? activityTitle ?? {'/activities': 'Activities', '/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline', '/remains': 'What remains?'}[route.path];
+    const change = () => {
+      const next = readRoute();
+      setRoute(previous => ({...next, entry: previous.entry + 1}));
+    };
+    window.addEventListener('hashchange', change);
+    return () => window.removeEventListener('hashchange', change);
+  }, []);
+  useEffect(() => {
+    const page = story?.name ?? activityTitle ?? {'/activities': 'Activities', '/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline', '/remains': 'What remains?'}[route.path]
+      ?? (route.path === '/' ? null : route.path.startsWith('/mission/') ? 'Mission not found' : 'Page not found');
     document.title = page ? page + ' · Left on Another World' : 'Left on Another World';
-    if (!route.section) { scrollPageTo(0, {immediate:true}); document.querySelector('main h1')?.focus({preventScroll:true}); }
-    else {
-      const target = document.getElementById(route.section);
+    const main = document.getElementById('main-content');
+    const target = route.section && document.getElementById(route.section);
+    if (target && main?.contains(target) && target.hasAttribute('tabindex')) {
       scrollPageTo(target);
-      if (route.path === '/timeline' || ['about', 'explore', 'activities'].includes(route.section)) target?.focus({preventScroll:true});
+      target.focus({preventScroll:true});
+    } else {
+      scrollPageTo(0, {immediate:true});
+      if (route.entry || route.path !== '/') main?.querySelector('h1')?.focus({preventScroll:true});
     }
-  }, [route.path,route.section,route.params,story,activityTitle]);
+  }, [route.path,route.section,route.entry,story,activityTitle]);
   const markComplete = id => setCompleted(previous => {
     if(previous.includes(id)) return previous;
     const next=[...previous,id]; try{localStorage.setItem('offworld-completed',JSON.stringify(next));}catch{}
@@ -270,7 +290,7 @@ export default function App() {
   const skip = e => { e.preventDefault(); const target=document.querySelector('main h1'); target?.focus(); };
   return <><a className="skip" href="#main-content" onClick={skip}>Skip to content</a><Header path={route.path} section={route.section}/>
     <PageBoundary key={route.path}>
-    {route.path==='/' ? <Home completed={completed}/> : route.path==='/archive' ? <Archive {...{completed,filter,setFilter,search,setSearch}}/>
+    {route.path==='/' ? <Home completed={completed}/> : route.path==='/archive' ? <Archive key={route.entry} completed={completed} initialFilter={world} initialSearch={route.params.get('q')}/>
       : route.path==='/activities' ? <ActivitiesHome/>
       : route.path==='/map' ? <Suspense fallback={<OpeningPage title="Mission map."/>}><MissionMap key={route.params.toString()} initialWorld={world} missionId={missionId} initialView={route.params.get('view')} initialSite={route.params.get('site')}/></Suspense>
       : route.path==='/timeline' ? <Suspense fallback={<OpeningPage title="Mission timeline."/>}><ArchiveTimeline key={JSON.stringify([missionId, world, eventType])} missionId={missionId} initialDestination={world} initialCategory={eventType}/></Suspense>

@@ -11,14 +11,14 @@ export const missionEvidence = {
     measurement: 'The crew pressed the tool into the soil and measured the shape of a trench dug near the landing site.',
     discovery: 'With those data, researchers estimated how dense the soil was and how strongly its grains stuck together.',
     impact: 'Knowing how lunar soil behaves under load helps engineers assess how equipment will dig, roll, or stand on it.',
-    source: ['NASA’s Apollo 15 science report, section 7', 'https://www.nasa.gov/wp-content/uploads/static/history/alsj/a15/as15psr.pdf'],
+    source: ['NASA’s Apollo 15 science report, section 7', 'https://ntrs.nasa.gov/citations/19720015164'],
   },
   alsep: {
     hardware: 'Apollo crews installed sensitive seismometers on the Moon as part of their surface experiments.',
     measurement: 'The stations recorded vibrations from moonquakes and impacts. Researchers compared how the waves arrived at different sites.',
     discovery: 'The recordings showed that seismic activity comes from within the Moon as well as from objects striking its surface.',
     impact: 'The network let scientists probe the Moon’s interior using waves that traveled through it.',
-    source: ['NASA’s Apollo 15 passive seismic experiment report', 'https://www.nasa.gov/wp-content/uploads/static/history/alsj/a15/as15psr.pdf'],
+    source: ['NASA’s Apollo 15 passive seismic experiment report', 'https://ntrs.nasa.gov/citations/19720015172'],
   },
   'lunar-rover': {
     hardware: 'Apollo 15’s Lunar Roving Vehicle carried the crew and their sampling equipment to Spur Crater.',
@@ -109,7 +109,7 @@ export const missionEvidence = {
     measurement: 'The instrument detected changes in the field near Europa as the moon moved through Jupiter’s magnetic field.',
     discovery: 'The pattern is consistent with a buried layer that conducts electricity, such as a global ocean of salty water.',
     impact: 'The evidence helped make Europa a target for missions studying where oceans might support life.',
-    source: ['NASA’s Europa ocean evidence', 'https://europa.nasa.gov/why-europa/evidence-for-an-ocean/'],
+    source: ['NASA’s Europa ocean evidence', 'https://science.nasa.gov/mission/europa-clipper/why-europa-evidence-for-an-ocean/'],
   },
   spitzer: {
     hardware: 'Spitzer’s infrared camera watched the cool star TRAPPIST-1.',

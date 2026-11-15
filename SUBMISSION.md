@@ -1,0 +1,63 @@
+# ECHOES · 2026 NASA Space Apps submission notes
+
+ECHOES is an independent participant project for **Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars**. NASA and the NASA Space Apps Challenge do not endorse this project.
+
+The archive introduces hardware left on the Moon and Mars, then extends that theme to retired and lost spacecraft elsewhere. The narrated stories are written for school-age listeners. Each starts with a question or scene grounded in the record, explains how a measurement was made, and follows the equipment and its data after the mission. Analogies explain concepts and are presented as comparisons. Mission speech, measurements, and outcomes are based on the sources below.
+
+## Official challenge references
+
+- [2026 participant terms](https://www.spaceappschallenge.org/legal/)
+- [Selected challenge and Resources tab](https://www.spaceappschallenge.org/2026/challenges/nasas-discarded-equipment-storytelling/?tab=resources)
+- [2026 Global Organizing Team answer for this challenge](https://github.com/nasa/spaceapps/discussions/1849)
+- [Space Apps branding](https://www.spaceappschallenge.org/brand/) and [NASA images and media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+The organizing team says Global Awards eligibility requires use of at least one NASA data source in the selected challenge's own Resources list. Its answer also explains how to disclose AI-generated audio, code, and data and how to treat official design elements. Keep the exact qualifying resource name and URL in the submission form along with its use in ECHOES. The Resources tab and full participant terms still require final review if the public page is inaccessible during preparation. This document records implementation evidence and does not attest to eligibility or full compliance.
+
+## NASA data used in the project
+
+- The [NSSDCA Apollo landing-site coordinates](https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html) and [Viking mission and landing records](https://nssdc.gsfc.nasa.gov/planetary/viking.html) drive the Apollo and Viking locations displayed on the map. See [missionLocations.js](src/missionLocations.js).
+- NASA's [Scientific Visualization Studio lunar maps](https://svs.gsfc.nasa.gov/4720/) and [JPL Viking-based Mars texture](https://space.jpl.nasa.gov/tmaps/mars.html) supply the underlying maps. The Opportunity and Ingenuity pins are approximate region markers. The map links to their NASA/JPL site imagery and the coordinate catalogs.
+- [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources) supplies 13 bundled hardware models used across 15 entries. [The model catalog](src/modelCatalog.js) identifies the exact model folders. The Apollo rover and ALSEP viewer entries are educational reconstructions described as such in their captions.
+- The [NASA Apollo 15 mission summary](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm) supplies the landing, surface-stay and traverse facts used across the Falcon, ALSEP, and rover stories. The [ALSEP operations record](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-31_ALSEP_Arrays_and_Status.htm) gives instrument deployment and shutdown dates.
+- NASA/JPL imagery and measurement records support the archive cards, interactive hardware, timelines, scale comparison, and classroom activities. Image credits appear on mission pages. Sources for each narration can be found below and in the mission's evidence trail and source list.
+
+## Narration source notes
+
+| Story | Evidence and what it supports |
+| --- | --- |
+| Eagle | [Apollo 11 mission](https://www.nasa.gov/mission/apollo-11/) for the landing, ascent and crew. [Apollo 11 sample catalog](https://ares.jsc.nasa.gov/astromaterials3d/sample-catalog.htm?origin=A11) for basalt. [landing site imagery](https://science.nasa.gov/resource/apollo-11-landing-site-from-dawn-to-dusk/) for tracks and remaining hardware. |
+| Falcon | [Apollo 15 summary](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm) for landing, stay and ascent. [preliminary science report](https://ntrs.nasa.gov/citations/19720015164) for the soil test. |
+| ALSEP | [Passive seismic experiment](https://ntrs.nasa.gov/citations/19720015172) for measurements of moonquakes and impacts. [ALSEP status table](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-31_ALSEP_Arrays_and_Status.htm) for shutdown. |
+| Apollo 15 rover | [Apollo 15 summary](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_15a_Summary.htm) for the excursions and 27.9 km total. [Genesis Rock](https://science.nasa.gov/solar-system/moon/genesis-rock/) for the discovery and crust interpretation. |
+| Opportunity | [Mission archive](https://science.nasa.gov/mission/mer-opportunity/) and [JPL mission closeout](https://www.jpl.nasa.gov/news/nasas-opportunity-rover-mission-on-mars-comes-to-end/) for planned life, dust storm and recovery. [hematite measurements](https://science.nasa.gov/photojournal/keepers-of-the-hematite/) for evidence of ancient liquid water. [final traverse map](https://science.nasa.gov/photojournal/opportunitys-final-traverse-map/) for Perseverance Valley. |
+| Ingenuity | [Mission chronology](https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/) for the first flight and scout role. [accident investigation](https://www.jpl.nasa.gov/news/nasa-performs-first-aircraft-accident-investigation-on-another-world/) for the likely navigation issue. [Valinor Hills image](https://www.jpl.nasa.gov/images/pia26237-ingenuity-at-valinor-hills/) for the final site. |
+| Viking 1 | [Mission history](https://science.nasa.gov/mission/viking-1/) for landing, experiments, and loss of contact. [panorama analysis](https://science.nasa.gov/resource/sand-dunes-and-large-rocks-revealed-by-viking-1/) for the dunes and loose sediment. |
+| Viking 2 | [Mission history](https://science.nasa.gov/mission/viking-2/) for landing, measurements and operations. [water-frost image record](https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/vl2_p21873.html) for the year-to-year recurrence. |
+| InSight | [Mission archive](https://science.nasa.gov/mission/insight/) for the lander and instruments. [interior results](https://www.nasa.gov/centers-and-facilities/jpl/nasas-insight-reveals-the-deep-interior-of-mars/) for evidence from seismic waves. [retirement announcement](https://www.nasa.gov/missions/insight/nasa-retires-insight-mars-lander-mission-after-years-of-science/) for dust, power and final transmission. |
+| Dawn | [Mission archive](https://science.nasa.gov/mission/dawn/) for orbiting Vesta and Ceres and end of mission. [Occator observations](https://www.jpl.nasa.gov/news/dawns-latest-orbit-reveals-dramatic-new-views-of-occator-crater/) for carbonates and clues to brine. |
+| NEAR Shoemaker | [Mission history](https://science.nasa.gov/mission/near-shoemaker/) for the landing and final operations. [science results](https://nssdc.gsfc.nasa.gov/planetary/mission/near/near_science.html) for the shape, density and instruments. |
+| Pioneer 10 | [Mission history](https://science.nasa.gov/mission/pioneer-10/) for the Jupiter flyby, radiation and power. [final signal](https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/) for last contact. |
+| Kepler | [Mission data and science](https://science.nasa.gov/mission/kepler/in-depth/) for the transit method, discoveries, K2, and retirement. |
+| Mars Global Surveyor | [Mission history](https://science.nasa.gov/mission/mars-global-surveyor/) for the orbiter and loss of contact. [laser altimeter maps](https://science.gsfc.nasa.gov/attic/mola/landingsites.html) for applications to landing-site studies. |
+| Magellan | [Mission history](https://science.nasa.gov/mission/magellan/) for radar observations and atmospheric entry. [JPL's volcanic activity analysis](https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/) for the vent change. |
+| Galileo | [Europa ocean evidence](https://science.nasa.gov/mission/europa-clipper/why-europa-evidence-for-an-ocean/) for the magnetic measurements and ocean interpretation. [JPL mission closeout](https://www.jpl.nasa.gov/news/galileo-end-of-mission-status/) for the final signal and entry at Jupiter. |
+| Spitzer | [Mission archive](https://science.nasa.gov/mission/spitzer/) for infrared science and retirement. [TRAPPIST-1 observations](https://svs.gsfc.nasa.gov/30868) for the compact system and planet measurements. |
+
+## AI provenance
+
+- **OpenAI Codex** assisted with the narration drafts, source research, React audio controls and styles, generation and validation scripts, and documentation. Its edits to the archive also included navigation and accessibility fixes. The AI assistance applies to the project's presentation and code. The scientific evidence comes from the cited mission sources.
+- The voice in every MP3 is **AI-generated narration** by [hexgrad Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), with the `af_heart` profile. The project uses the [ONNX community export](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) pinned to revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`, [kokoro-js 1.2.1](https://www.npmjs.com/package/kokoro-js/v/1.2.1), and CPU inference. The model and wrapper are Apache-2.0 licensed. [Kokoro license text](https://github.com/hexgrad/kokoro/blob/main/LICENSE).
+- Kokoro produced a usable pilot on CPU. Piper was considered as a local alternative. Its engine uses GPL-3.0-or-later and each voice has its own license. [Piper licensing guide](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md).
+- The model reads the same text displayed on the site, with speech-only pronunciation overrides and paragraph pacing. FFmpeg applies two-pass loudness normalization at about −18 LUFS and encodes mono MP3s. [The generator](scripts/generate-audio.mjs) records the method in ID3 metadata, and [the manifest](scripts/audio-manifest.json) ties each track to the transcript and asset hashes.
+- An offline Whisper `base.en` pass compared the recorded speech with the scripts and helped identify pronunciations to review. No audio was sent to a recognition API. [Whisper](https://github.com/openai/whisper) and [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
+- The update did not generate or modify NASA logos, flags, or mission insignia. The project uses actual mission names in educational references. The challenge footer asset is credited to the [official Space Apps brand kit](https://www.spaceappschallenge.org/brand/). The recordings have no music or ambience.
+
+## Third-party rights and accessibility
+
+- Each photo, illustration, and diagram should retain its named credit. Some NASA-hosted media credit third parties and may have separate usage terms. Use the asset's linked record to check its credits and any restrictions. The NASA and Space Apps marks remain governed by their own brand rules.
+- The [bundled notices](public/third-party-notices.txt) reproduce the MIT licenses for React, React DOM, Scheduler, Three.js, Lenis, Anime.js, and the Vite runtime helper. The [Inter](public/inter-license.txt) and [Roboto](public/roboto-license.txt) font notices ship with their assets. The local Draco decoder carries the [Three.js distribution notice](public/draco/LICENSE) and [upstream Draco license](public/draco/upstream-license.txt).
+- Narration build dependencies include [Transformers.js (Apache-2.0)](https://github.com/huggingface/transformers.js/blob/main/LICENSE), [ONNX Runtime (MIT)](https://github.com/microsoft/onnxruntime/blob/main/LICENSE), [phonemizer](https://www.npmjs.com/package/phonemizer) and its [eSpeak NG phonemization engine (GPL-3.0-or-later)](https://github.com/espeak-ng/espeak-ng/blob/master/COPYING), and [FFmpeg](https://ffmpeg.org/legal.html). These run during authoring only. The website serves encoded output, with no synthesis software or model distribution.
+- The player provides visible AA-targeted focus styling, native keyboard controls, four speeds, status and error announcements, and a full transcript available without playing the audio. It starts only when requested. Playback checkpoints stay in the visitor's browser.
+- The maintainers should confirm their project-wide source license, rights for pre-existing third-party visuals, and the exact official qualifying resource in the submission form.
+
+See the [README](README.md#regenerate-narration) for the build and offline regeneration commands.
