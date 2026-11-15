@@ -12,6 +12,7 @@ const MissionMap = lazy(() => import('./MissionMap'));
 const ArchiveTimeline = lazy(() => import('./ArchiveTimeline'));
 const WhatRemains = lazy(() => import('./WhatRemains'));
 const ExploreActivities = lazy(() => import('./ExploreActivities'));
+const LunarSimulator = lazy(() => import('./LunarSimulator'));
 const activityChoices = [
   {path: '/scale', title: 'Spacecraft scale comparison', icon: 'ruler', description: 'See how six spacecraft measure up.'},
   {path: '/builder', title: 'Mission builder', icon: 'missionBuilder', description: 'Design a mission to answer a science question.'},
@@ -109,7 +110,7 @@ function Header({path, section}) {
       <span className="menu-lines" aria-hidden="true"><span/><span/><span/></span>
     </button>
     <nav id="main-navigation" aria-label="Main navigation" data-open={open}>
-      {[['Activities', '/activities'], ['About', '/?section=about'], ['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['What remains?', '/remains']].map(([label, url]) =>
+      {[['Activities', '/activities'], ['Rover simulator', '/simulator'], ['About', '/?section=about'], ['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['What remains?', '/remains']].map(([label, url]) =>
         <a key={url} href={'#' + url} aria-current={url === path ? 'page' :
           url === path + '?section=' + section ? 'location' : undefined}
           onClick={event => {
@@ -198,7 +199,8 @@ function ActivitiesHome() {
           <Icon name={icon} size={28}/><h2>{title} <Icon name="arrow" size={18}/></h2><p>{description}</p>
         </a>)}
     </div>
-    <a className="text-link activities-back" href="#/archive">Explore the spacecraft stories <Icon name="arrow" size={17}/></a>
+    <div className="archive-links"><a className="text-link activities-back" href="#/simulator">Drive a rover on the Moon <Icon name="arrow" size={17}/></a>
+    <a className="text-link activities-back" href="#/archive">Explore the spacecraft stories <Icon name="arrow" size={17}/></a></div>
   </main>;
 }
 
@@ -269,7 +271,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', change);
   }, []);
   useEffect(() => {
-    const page = story?.name ?? activityTitle ?? {'/activities': 'Activities', '/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline', '/remains': 'What remains?'}[route.path]
+    const page = story?.name ?? activityTitle ?? {'/simulator': 'Moon rover simulator', '/activities': 'Activities', '/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline', '/remains': 'What remains?'}[route.path]
       ?? (route.path === '/' ? null : route.path.startsWith('/mission/') ? 'Mission not found' : 'Page not found');
     document.title = page ? page + ' · Left on Another World' : 'Left on Another World';
     const main = document.getElementById('main-content');
@@ -292,6 +294,7 @@ export default function App() {
     <PageBoundary key={route.path}>
     {route.path==='/' ? <Home completed={completed}/> : route.path==='/archive' ? <Archive key={route.entry} completed={completed} initialFilter={world} initialSearch={route.params.get('q')}/>
       : route.path==='/activities' ? <ActivitiesHome/>
+      : route.path==='/simulator' ? <Suspense fallback={<OpeningPage title="Moon rover simulator."/>}><LunarSimulator/></Suspense>
       : route.path==='/map' ? <Suspense fallback={<OpeningPage title="Mission map."/>}><MissionMap key={route.params.toString()} initialWorld={world} missionId={missionId} initialView={route.params.get('view')} initialSite={route.params.get('site')}/></Suspense>
       : route.path==='/timeline' ? <Suspense fallback={<OpeningPage title="Mission timeline."/>}><ArchiveTimeline key={JSON.stringify([missionId, world, eventType])} missionId={missionId} initialDestination={world} initialCategory={eventType}/></Suspense>
       : route.path==='/remains' ? <Suspense fallback={<OpeningPage title="What remains?"/>}><WhatRemains key={route.params.toString()} initialOutcome={route.params.get('outcome')} initialDestination={world}/></Suspense>

@@ -18,6 +18,7 @@ try {
   const {default:ArchiveTimeline} = await server.ssrLoadModule('/src/ArchiveTimeline.jsx');
   const {default:WhatRemains} = await server.ssrLoadModule('/src/WhatRemains.jsx');
   const {default:ExploreActivities} = await server.ssrLoadModule('/src/ExploreActivities.jsx');
+  const {default:LunarSimulator} = await server.ssrLoadModule('/src/LunarSimulator.jsx');
   const {challenges, lessons, scaleExamples} = await server.ssrLoadModule('/src/explorationActivities.js');
   const {audioStories} = await server.ssrLoadModule('/src/audioStories.js');
   const {tracks} = JSON.parse(await readFile(new URL('./audio-manifest.json', import.meta.url), 'utf8'));
@@ -188,12 +189,20 @@ try {
     for (const story of lessonStories) assert.ok(storyIds.has(story) && classroomHtml.includes(`#/mission/${story}?section=evidence`));
   }
   const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'));
+  globalThis.window={location:{hash:'#/simulator'}};
+  const simulatorRoute=renderToString(React.createElement(App));
+  assert.ok(simulatorRoute.includes('href="#/simulator" aria-current="page"'), 'Simulator must be reachable in main navigation');
+  assert.ok(simulatorRoute.includes('Moon rover simulator.'), 'Simulator route must load lazily');
+  const simulatorHtml=renderToString(React.createElement(LunarSimulator));
+  for (const text of ['Take the wheel.', 'Preparing lunar terrain', 'Your field notebook', 'Controls &amp; simulation notes']) {
+    assert.ok(simulatorHtml.includes(text), `Simulator is missing ${text}`);
+  }
   const entry=Object.values(manifest).find(item=>item.isEntry);
   assert.ok(entry,'Missing built entry');
   const initial=new Set();
   function collect(chunk){initial.add(chunk.file);for(const css of chunk.css||[])initial.add(css);for(const key of chunk.imports||[])collect(manifest[key]);}
   collect(entry);
-  assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline|WhatRemains|ExploreActivities)/.test(name)),'Route or viewer code entered the initial bundle');
+  assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline|WhatRemains|ExploreActivities|LunarSimulator|lunarScene|three.module)/.test(name)),'Route or viewer code entered the initial bundle');
   let compressed=0;
   for(const file of initial) compressed+=gzipSync(await readFile('dist/'+file)).length;
   assert.ok(compressed<110_000,`Initial JS/CSS exceeds 110 KB gzip: ${compressed}`);

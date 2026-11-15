@@ -32,6 +32,7 @@ h1:focus,section[tabindex]:focus{outline:none}
 .site-header nav a::after{content:'';position:absolute;bottom:3px;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .site-header nav a:hover::after,.site-header nav a[aria-current]::after{transform:scaleX(1)}
 .site-menu-toggle{display:none}
+@media(min-width:651px) and (max-width:1100px){.site-header nav{flex-wrap:wrap;justify-content:flex-end;gap:4px 16px;font-size:.75rem}.site-header nav a{padding-block:5px}}
 .hero{min-height:clamp(590px,82svh,760px);background:#301f21;position:relative;display:flex;align-items:center;isolation:isolate;color:#fff4e4;overflow:hidden}
 .hero-image{position:absolute;inset:-22% 0 0;z-index:-2;background:#382625 url('/hero.webp') 73% 55% / cover no-repeat;transform:translate3d(0,var(--parallax-offset,0px),0);will-change:transform}
 .hero::before{content:'';z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#1a1720 0%,#201921ed 24%,#301e2180 50%,transparent 80%),linear-gradient(0deg,#23171b92,transparent 34%)}

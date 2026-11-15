@@ -12,6 +12,7 @@ Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. 
 
 - `#/`: exploration choices, four featured stories, a compact activities invitation, and an introduction.
 - `#/activities`: a dedicated hub for spacecraft scale comparison, mission building, and classroom activities.
+- `#/simulator`: a keyboard and touch-controlled Moon rover, with three camera views, a traverse map, and three collectible science observations.
 - `#/archive`: all 17 entries with destination filters and search.
 - `#/map`: seven selectable Moon and Mars sites and a list covering all 17 stories. The list opens by default on narrow screens.
 - `#/timeline`: milestones from all 17 stories, grouped by decade and filterable by destination and event type.
@@ -24,6 +25,14 @@ Build with `npm.cmd run build` and serve the result with `npm.cmd run preview`. 
 Hash routes work with static hosting, direct links, browser Back/Forward, and refreshes without a server-side routing configuration. The legacy `#archive` and `#about` links are retained. Quiz progress is stored only in the visitor's browser.
 
 Back and Forward restore archive search and destination, map destination, view and selected site, timeline and outcome filters, and mission section links. Each filter change updates the current history entry. Clearing mission focus keeps the current map or timeline filters.
+
+## Moon rover simulator
+
+Open **Rover simulator** in the navigation. PC controls: WASD or arrows to drive, Space to brake, C to cycle cameras, E to collect a nearby observation, P/Escape to pause, and R to recover at base. Touch users have a joystick, hold-to-brake control, and camera/recovery buttons. Driving pauses on focus loss or when the tab is hidden.
+
+The fictional terrain and Apollo-inspired vehicle use a fixed 120 Hz educational physics model: 1.62 m/s² gravity, four suspension contacts, slope forces, grip-limited steering, coasting, braking, rock collisions, and ballistic dust. This is not a validated engineering simulator. High-detail and battery-friendly graphics are available before starting. WebGL is required; the 3D code loads only when this page is opened. Field observations last for the current traverse.
+
+`npm run check` includes physics regressions in `scripts/check-lunar.mjs` as well as the existing site checks. After changes, run `npm run build` first. Reference values: [NASA lunar gravity](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/moon/) and [Apollo rover performance](https://www.nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-LRVPerformance.html).
 
 ## Regenerate narration
 

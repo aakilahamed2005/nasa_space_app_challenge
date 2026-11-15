@@ -1,0 +1,66 @@
+.lunar-page{max-width:1600px;margin:auto;padding:132px max(3.5vw,18px) 72px}
+.lunar-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.lunar-heading h1{font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:-.06em;line-height:1.03;margin:0 0 12px}
+.lunar-heading .kicker{font-size:.62rem;margin-bottom:12px}
+.lunar-heading p:last-child{margin:0;color:#71594b;font-size:.96rem}
+.lunar-heading .text-link{font-size:.8rem;white-space:nowrap}
+.lunar-viewport{height:clamp(580px,78svh,850px);position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#030508;color:#f4ecdf;box-shadow:0 15px 50px #32241824;outline-offset:4px;scroll-margin:12px}
+.lunar-viewport:fullscreen{height:100dvh;width:100vw;border-radius:0}
+.lunar-canvas{position:absolute;inset:0}.lunar-canvas canvas{display:block;width:100%;height:100%}
+.lunar-topbar{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:19px 24px;background:linear-gradient(#080d14e6,#080d1480,transparent);font-size:.62rem;letter-spacing:.15em;pointer-events:none}
+.lunar-topbar>div{display:flex;align-items:center;gap:9px}.lunar-topbar strong{font-weight:600}.lunar-sector{color:#c0c3c5;letter-spacing:.08em}
+.lunar-live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#feaa54;box-shadow:0 0 10px #feaa5450}
+.lunar-gravity{color:#c8bfae;letter-spacing:.03em}.lunar-gravity small{font-size:inherit}
+.lunar-location{position:absolute;left:26px;top:76px;pointer-events:none;text-shadow:0 1px 6px #000}
+.lunar-location>span{display:block;font-size:.54rem;letter-spacing:.14em;color:#ddd3c1;margin-bottom:9px}
+.lunar-location>strong{font-size:1.15rem;letter-spacing:-.03em}.lunar-location p{font-size:.72rem;color:#e0c5a5;margin:8px 0}.lunar-location p span{margin-left:8px}
+.lunar-navigation{position:absolute;right:22px;top:72px;width:180px}.lunar-panel-label{display:flex;justify-content:space-between;font-size:.53rem;letter-spacing:.13em;margin-bottom:10px;color:#d7ccbc}
+.lunar-panel-label span{color:var(--orange)}.lunar-map{display:block;width:100%;border:1px solid #b0ad9c33;border-radius:7px}.lunar-map-content{padding:12px;background:#0e141bde;border:1px solid #a8afb326;border-radius:10px;backdrop-filter:blur(12px)}
+.lunar-waypoints{display:grid;gap:11px;margin-top:13px;font-size:.58rem;color:#aaaead}.lunar-waypoints>div{display:flex;align-items:center;gap:8px}.lunar-waypoints span{font-size:.51rem}.lunar-waypoints .is-target{color:#ffca91}.lunar-waypoints .is-collected{color:#b5e1ce}
+.lunar-tools{position:absolute;right:22px;bottom:106px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lunar-viewport button{color:inherit;min-height:44px}.lunar-tools button,.lunar-map-toggle{background:#111820df;border:1px solid #d3d1c036;border-radius:7px;padding:9px 12px;font-size:.66rem;backdrop-filter:blur(10px)}
+.lunar-tools button:hover,.lunar-map-toggle:hover{border-color:#eeb376;background:#25272b}.lunar-viewport button:disabled{opacity:.5;cursor:default}
+.lunar-viewport :focus-visible{outline:2px solid #ffcd8c;outline-offset:4px}
+.lunar-viewport kbd{display:inline-flex;align-items:center;justify-content:center;min-width:17px;min-height:18px;padding:2px 4px;border:1px solid #d7d1bd3d;border-radius:3px;font:500 .56rem Inter,Arial,sans-serif;color:#d9c6a9;margin-left:5px}
+.lunar-tools button>span{margin-right:4px;color:#ffc58b}
+.lunar-dashboard{position:absolute;inset:auto 0 0;min-height:88px;padding:18px 26px;display:flex;align-items:center;gap:clamp(18px,3.5vw,65px);background:#10161eee;border-top:1px solid #c6c4b829;backdrop-filter:blur(15px);pointer-events:none}
+.lunar-dashboard>div{min-width:0}.lunar-dashboard strong{font-size:1.4rem;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.lunar-dashboard small{font-size:.65rem;color:#aeb1ad;letter-spacing:0}
+.telemetry-label{display:block;font-size:.51rem;letter-spacing:.13em;color:#aeb1ad;margin-bottom:5px}
+.lunar-dashboard .lunar-speed{display:flex;gap:10px;align-items:center}.lunar-speed>strong{font-size:2.7rem;font-weight:450;min-width:85px}.lunar-speed>span{font-size:.58rem;color:#d2b28a;letter-spacing:.07em}.lunar-speed small{display:block;font-size:.49rem;margin-top:5px}
+.lunar-dashboard .lunar-desktop-keys{display:flex;flex-direction:column;gap:6px;margin-left:auto;font-size:.58rem;color:#bcb7ad}.lunar-desktop-keys kbd:first-child{margin-left:0}.lunar-desktop-keys kbd:last-child{margin-right:6px}
+.lunar-warning{color:#ffbb7a}.lunar-drive-status{position:absolute;left:26px;bottom:110px;padding:9px 12px;border-left:2px solid #c28b59;background:#111820b8;font-size:.67rem;pointer-events:none;max-width:calc(100% - 400px)}
+.lunar-sample,.lunar-recover{position:absolute;left:50%;bottom:170px;transform:translateX(-50%);border:1px solid #f4be7d;background:#f1b571;color:#1b2025!important;padding:12px 18px;border-radius:8px;font-size:.78rem;font-weight:650;white-space:nowrap;box-shadow:0 3px 30px #080a1040}
+.lunar-sample kbd,.lunar-recover kbd{color:#3c342d;border-color:#3c342d66}.lunar-recover{bottom:225px}
+.lunar-success{position:absolute;top:180px;left:26px;max-width:330px;background:#172e27e8;border:1px solid #b5e1ce70;border-radius:8px;padding:14px;font-size:.8rem;line-height:1.5}
+.lunar-overlay{position:absolute;inset:48px 0 88px;display:flex;align-items:center;padding:36px 5%;background:linear-gradient(90deg,#07101bc9,transparent 85%)}
+.lunar-start-card{width:min(410px,100%);padding:28px;background:#0d141be8;border:1px solid #9dabb12e;border-radius:12px;box-shadow:0 15px 50px #0003;backdrop-filter:blur(15px)}
+.lunar-eyebrow{font-size:.56rem;letter-spacing:.17em;color:#f2b779;margin:0 0 16px}
+.lunar-start-card h2{font-size:clamp(1.7rem,3vw,2.65rem);letter-spacing:-.05em;font-weight:550;line-height:1.08;margin:0 0 16px}
+.lunar-start-card>p:not(.lunar-eyebrow){font-size:.8rem;line-height:1.7;color:#c0c2c2;margin:0 0 20px}
+.lunar-start-facts{display:flex;gap:22px;padding:16px 0;margin-bottom:17px;border-block:1px solid #a8afb326}.lunar-start-facts>span{font-size:1.25rem;color:#f5e6d1}.lunar-start-facts small{display:block;margin-top:5px;font-size:.43rem;letter-spacing:.08em;color:#a8aaa8}
+.lunar-quality{display:flex;align-items:center;justify-content:space-between;font-size:.7rem;margin-bottom:16px;color:#babdbb}.lunar-quality select{border:1px solid #b4b4a94d;border-radius:5px;background:#1d252b;color:#eee2d1;font-size:.72rem;padding:8px}
+.lunar-start-card .lunar-start{width:100%;background:#f4b777;color:#181b20;border:0;border-radius:6px;padding:14px;font-size:.82rem;font-weight:700;min-height:48px}.lunar-start:hover{background:#ffd099!important}
+.lunar-start-card p.lunar-start-help{font-size:.61rem;text-align:center;line-height:1.75;color:#a2a9ac;margin:14px 0 0}
+.lunar-touch-controls,.lunar-map-toggle{display:none}
+.lunar-below{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:52px 1% 0}.lunar-briefing h2{font-size:2.4rem;line-height:1.04;letter-spacing:-.045em;margin:0 0 20px}.lunar-briefing p:not(.kicker){font-size:.87rem;line-height:1.75;color:#6e574b;max-width:56ch}.lunar-briefing kbd{font-size:.75rem}
+.lunar-briefing details{margin-top:24px;border-top:1px solid var(--line);padding-top:17px}.lunar-briefing summary{font-size:.84rem;font-weight:650;cursor:pointer;padding:6px 0}.lunar-control-list{display:grid;grid-template-columns:110px 1fr;font-size:.8rem;gap:12px}.lunar-control-list dd{margin:0;color:#6e574b}.lunar-control-list dt{font-weight:600}.lunar-sources a{text-decoration:underline;text-underline-offset:3px}
+.lunar-journal-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}.lunar-journal h2{font-size:1.2rem;letter-spacing:-.03em;margin:0}.lunar-journal-heading>span{font-size:.7rem;color:#846249}
+.lunar-journal article{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}.lunar-journal article>span{display:grid;place-items:center;border:1px solid #d7c4ac;border-radius:50%;width:30px;height:30px;flex-shrink:0;font-size:.6rem;color:#87674e}.lunar-journal article.is-collected>span{background:#d7e9d4;color:#3b6040;border-color:#b2c9a9}.lunar-journal h3{font-size:.91rem;margin:3px 0 7px}.lunar-journal article p{font-size:.8rem;line-height:1.65;color:#6e574b;margin:0}.lunar-session-note{font-size:.7rem;color:#8a7160;line-height:1.5}
+@media(max-width:1050px){.lunar-navigation{width:156px}.lunar-contact{display:none}.lunar-start-card{width:360px}.lunar-desktop-keys{display:none!important}}
+@media(pointer:coarse),(max-width:800px){
+  .lunar-touch-controls{display:flex;position:absolute;inset:auto 22px 116px;justify-content:space-between;align-items:flex-end;pointer-events:none}
+  .lunar-joystick{position:relative;width:116px;height:116px;border-radius:50%;background:#101820a6;border:1px solid #eed1a849;touch-action:none;pointer-events:auto;user-select:none;backdrop-filter:blur(6px)}
+  .lunar-stick{position:absolute;left:37px;top:37px;width:40px;height:40px;border-radius:50%;background:#e4b27a;box-shadow:0 2px 8px #0005;border:1px solid #ffddac;pointer-events:none}.lunar-joystick>span:not(.lunar-stick){position:absolute;font-size:1rem;color:#e6d3ba;pointer-events:none}.joystick-n{top:7px;left:51px}.joystick-s{bottom:7px;left:51px}.joystick-w{left:9px;top:45px}.joystick-e{right:9px;top:45px}.lunar-joystick .joystick-caption{left:37px;bottom:-20px;font-size:.5rem!important;letter-spacing:.16em}
+  .lunar-touch-brake{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:#171e28c9;border:1px solid #e9c69d6b;width:72px;height:72px;border-radius:50%;pointer-events:auto;touch-action:none;font-size:1.2rem}.lunar-touch-brake span{font-size:.5rem;letter-spacing:.1em}.lunar-touch-brake:active{background:#b18452}
+  .lunar-tools{right:18px;bottom:255px}.lunar-tools kbd{display:none}.lunar-drive-status{left:22px;bottom:255px;max-width:48%;font-size:.6rem}.lunar-tools button{font-size:.6rem;padding:8px}.lunar-sample{bottom:305px;font-size:.68rem}.lunar-recover{bottom:355px}.lunar-dashboard{gap:28px}.lunar-desktop-keys{display:none!important}
+}
+@media(max-width:650px){
+  .lunar-page{padding:108px 12px 45px}.lunar-heading{align-items:flex-start;flex-direction:column;gap:9px;padding:0 6px;margin-bottom:17px}.lunar-heading h1{font-size:2.9rem}.lunar-heading p:last-child{font-size:.83rem}.lunar-heading .text-link{font-size:.73rem}.lunar-heading .kicker{font-size:.54rem}
+  .lunar-viewport{height:690px;height:clamp(600px,85svh,740px);border-radius:12px}.lunar-topbar{padding:18px 16px;font-size:.53rem}.lunar-sector{display:none}.lunar-location{left:18px;top:65px}.lunar-location>span{font-size:.45rem}.lunar-location>strong{font-size:1rem}.lunar-location p{font-size:.65rem}
+  .lunar-navigation{top:177px;right:16px;width:145px;z-index:2}.lunar-map-toggle{display:block;margin-left:auto;font-size:.6rem;padding:7px 10px}.lunar-map-content{display:none;margin-top:6px}.lunar-navigation.is-open .lunar-map-content{display:block}.lunar-waypoints{font-size:.52rem;gap:8px}
+  .lunar-drive-status{top:131px;bottom:auto;left:18px;max-width:calc(100% - 36px)}
+  .lunar-overlay{inset:50px 0 80px;padding:16px;align-items:center;z-index:3;background:#070f1755}.lunar-start-card{width:100%;padding:22px;max-width:390px;margin:auto}.lunar-start-card h2{font-size:2.1rem}.lunar-start-card>p:not(.lunar-eyebrow){font-size:.76rem}.lunar-start-facts{gap:24px}.lunar-start-facts small{font-size:.43rem}.lunar-start-help{font-size:.59rem!important}
+  .lunar-dashboard{padding:14px 18px;min-height:80px;gap:24px;justify-content:space-between}.lunar-dashboard strong{font-size:1.25rem}.lunar-dashboard .lunar-speed>strong{font-size:2.15rem;min-width:65px}.lunar-speed>span{font-size:.5rem}.telemetry-label{font-size:.46rem}.lunar-speed small{font-size:.4rem}.lunar-contact{display:none}
+  .lunar-success{top:130px;left:18px;max-width:calc(100% - 36px);font-size:.72rem;z-index:2}.lunar-below{grid-template-columns:1fr;gap:36px;padding:34px 8px 0}.lunar-briefing h2{font-size:2.1rem}.lunar-briefing p:not(.kicker){font-size:.83rem}.lunar-control-list{grid-template-columns:85px 1fr;font-size:.74rem}
+}
+@media(max-height:540px) and (orientation:landscape){.lunar-viewport:fullscreen .lunar-topbar{padding:10px 18px}.lunar-viewport:fullscreen .lunar-location{top:42px}.lunar-viewport:fullscreen .lunar-navigation{display:none}.lunar-viewport:fullscreen .lunar-dashboard{min-height:64px;padding-block:8px}.lunar-viewport:fullscreen .lunar-touch-controls{bottom:84px}.lunar-viewport:fullscreen .lunar-tools{bottom:170px}.lunar-viewport:fullscreen .lunar-drive-status{bottom:218px}.lunar-viewport:fullscreen .lunar-overlay{inset:28px 0 64px;padding:8px}.lunar-viewport:fullscreen .lunar-start-card{padding:15px;max-width:550px}.lunar-viewport:fullscreen .lunar-start-facts,.lunar-viewport:fullscreen .lunar-start-help,.lunar-viewport:fullscreen .lunar-quality{display:none}.lunar-viewport:fullscreen .lunar-start-card h2{font-size:1.5rem}.lunar-viewport:fullscreen .lunar-start-card>p{margin-bottom:10px}.lunar-viewport:fullscreen .lunar-sample{bottom:90px}}
