@@ -3,13 +3,17 @@
 }
 
 .map-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
   gap: 12px;
   padding: 16px 0;
   border-block: 1px solid var(--line);
 }
+
+.map-worlds { justify-self: start; }
+.map-views { justify-self: start; }
+.map-toolbar .filter-reset { justify-self: end; }
 
 .map-toolbar button {
   display: inline-flex;
@@ -346,6 +350,13 @@
 }
 
 @media (max-width: 700px) {
+  .map-toolbar {
+    grid-template-columns: 1fr auto;
+  }
+  .map-worlds { grid-column: 1 / -1; grid-row: 1; }
+  .map-views { grid-column: 1; grid-row: 2; justify-self: start; }
+  .map-toolbar .filter-reset { grid-column: 2; grid-row: 2; }
+
   .location-list {
     grid-template-columns: 1fr;
   }
