@@ -1,6 +1,91 @@
-.mission-audio audio {
-  display: block;
-  width: min(100%, 480px);
+.narration-player {
+  max-width: 640px;
+  padding: 12px clamp(12px, 3vw, 20px);
+  border: 1px solid #51424a;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #30262d, var(--night) 72%);
+  color: var(--sand);
+}
+
+.narration-transport,
+.narration-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.narration-transport {
+  flex-wrap: wrap;
+}
+
+.narration-transport button,
+.narration-speed select {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.narration-transport button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.narration-play {
+  min-width: 86px;
+  justify-content: center;
+  background: var(--orange);
+  color: var(--night);
+}
+
+.narration-replay,
+.narration-speed select {
+  background: #302b35;
+  color: var(--sand);
+}
+
+.narration-replay:disabled {
+  color: #b9aaa4;
+}
+
+.narration-speed {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .77rem;
+}
+
+.narration-player :focus-visible {
+  outline-color: #ffe193;
+  outline-offset: 2px;
+}
+
+.narration-progress {
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.narration-progress input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  margin: 0;
+  accent-color: var(--orange);
+}
+
+.narration-time {
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.narration-status {
+  font-size: .78rem;
+  line-height: 1.5;
 }
 
 .audio-transcript {

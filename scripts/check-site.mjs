@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile, stat, readdir} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {createServer} from 'vite';
@@ -7,6 +8,7 @@ import {renderToString} from 'react-dom/server';
 
 // Render the actual pages without a browser, then check content coverage and asset budgets.
 const server = await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
+const sha256 = data => createHash('sha256').update(data).digest('hex');
 try {
   const {stories} = await server.ssrLoadModule('/src/stories.js');
   const {missionDetails} = await server.ssrLoadModule('/src/missionDetails.js');
@@ -18,11 +20,13 @@ try {
   const {default:ExploreActivities} = await server.ssrLoadModule('/src/ExploreActivities.jsx');
   const {challenges, lessons, scaleExamples} = await server.ssrLoadModule('/src/explorationActivities.js');
   const {audioStories} = await server.ssrLoadModule('/src/audioStories.js');
+  const {tracks} = JSON.parse(await readFile(new URL('./audio-manifest.json', import.meta.url), 'utf8'));
   const {locationTypes, surfaceSites, worldMaps} = await server.ssrLoadModule('/src/missionLocations.js');
   const {default:App} = await server.ssrLoadModule('/src/App.jsx');
   assert.equal(stories.length,17);
   const storyIds = new Set(stories.map(({id}) => id));
   assert.deepEqual(Object.keys(audioStories).sort(), [...storyIds].sort());
+  assert.deepEqual(Object.keys(tracks).sort(), [...storyIds].sort());
   for(const story of stories) {
     const details=missionDetails[story.id], model=modelCatalog[story.id];
     assert.ok(details && model, `${story.id}: missing content or model`);
@@ -39,11 +43,18 @@ try {
     assert.ok(source, `${story.id}: missing evidence source`);
     assert.match(new URL(source).hostname, /(^|\.)nasa\.gov$/);
     assert.ok(html.includes(`href="#/mission/${story.id}?section=evidence"`), `${story.id}: missing evidence link`);
-    assert.ok(html.includes(`src="/audio/${story.id}.mp3"`) && html.includes('Read transcript'));
+    const track = tracks[story.id];
+    assert.ok(html.includes(`src="/audio/${story.id}.mp3?v=${track.audioSha256.slice(0, 12)}"`) && html.includes('Read transcript'));
     assert.ok(html.includes('preload="none"') && !html.includes('autoPlay='));
+    assert.ok(html.includes('AI-generated narration') && html.includes('aria-label="Narration position"'));
+    for (const speed of ['0.85', '1', '1.15', '1.3']) assert.ok(html.includes(`value="${speed}"`));
     const audioFile = await readFile(`public/audio/${story.id}.mp3`);
     assert.equal(audioFile.toString('ascii', 0, 3), 'ID3');
-    assert.ok(audioFile.length < 300_000, `${story.id}: audio exceeds 300 KB`);
+    assert.equal(audioFile.length, track.bytes);
+    assert.ok(track.bytes < 640_000, `${story.id}: audio exceeds 640 KB`);
+    assert.ok(track.seconds >= 55 && track.seconds <= 102, `${story.id}: unexpected audio duration`);
+    assert.equal(sha256(audioFile), track.audioSha256, `${story.id}: unexpected MP3`);
+    assert.equal(sha256(audioStories[story.id]), track.transcriptSha256, `${story.id}: regenerate audio after changing its transcript`);
     assert.equal((html.match(/class="comparison-topic"/g) || []).length, 4, `${story.id}: incomplete comparison`);
     assert.ok(!html.includes('<dialog') && !html.includes('<canvas'), 'Mission must render as a page with opt-in 3D');
     assert.ok(html.includes('Explore the spacecraft in 3D'));

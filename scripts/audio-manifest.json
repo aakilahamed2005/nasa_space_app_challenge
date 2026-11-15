@@ -1,0 +1,149 @@
+{
+  "production": {
+    "model": "Kokoro-82M v1.0",
+    "repository": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "voice": "af_heart",
+    "runtime": "kokoro-js 1.2.1",
+    "method": "Local ONNX Runtime CPU, q8, paragraph pacing, FFmpeg two-pass loudness normalization"
+  },
+  "tracks": {
+    "eagle": {
+      "seconds": 64.01,
+      "bytes": 385142,
+      "lufs": -18.45,
+      "truePeak": -2.16,
+      "transcriptSha256": "3ea70e24a323f0d5afe81f1a7ab102a20fc2a09d4a4caae9b42e8ac2fd94eca0",
+      "audioSha256": "421f8518112631ff58c2133907ad696cb776a32e3d294264e15bc54656a8fea6"
+    },
+    "falcon": {
+      "seconds": 58.27,
+      "bytes": 350728,
+      "lufs": -18.49,
+      "truePeak": -2.07,
+      "transcriptSha256": "483f6e0d97813edb173259a0ff70156b108065e8b972a9b653d67e346d72f22c",
+      "audioSha256": "bdc88fab7dfd195d002511228780b5cd6ac4f3aca962ed95d72a91a4b3579ef6"
+    },
+    "alsep": {
+      "seconds": 63.79,
+      "bytes": 383702,
+      "lufs": -18.47,
+      "truePeak": -2.29,
+      "transcriptSha256": "d18b017bb20fa32baf25f6438c3bd649941ec981f56b1e0579aff88cc10982ef",
+      "audioSha256": "50e6b746aa52cefbbcc7c795732eca43f859a04154308189640d28990dc5f3ba"
+    },
+    "lunar-rover": {
+      "seconds": 60.79,
+      "bytes": 365714,
+      "lufs": -18.5,
+      "truePeak": -1.7,
+      "transcriptSha256": "69e48c5861465751c76b57f4351f33678da2b949eb219444f4faed0b881f8ac2",
+      "audioSha256": "f56f63d060d2db6517920737cf38a17edc2c90a1087883de235056bec53e6c4b"
+    },
+    "opportunity": {
+      "seconds": 67.34,
+      "bytes": 405026,
+      "lufs": -18.46,
+      "truePeak": -2.1,
+      "transcriptSha256": "2c907ac8b5a1499dcdb87a8e2da5342c5bd0a3bea2922e50dc2a00f2687d2401",
+      "audioSha256": "10cf590ee8119fb1e6733427c6f393cbd3ebd83d5bb3576486a8c130054f6df2"
+    },
+    "ingenuity": {
+      "seconds": 61.4,
+      "bytes": 369454,
+      "lufs": -18.46,
+      "truePeak": -2.14,
+      "transcriptSha256": "652331e0deaa396dbc1e225c7d022ef19f16ee437f631782c060cc8a69c801ed",
+      "audioSha256": "6927b3856cb3a20e2bd557a53070c0b9b16e2d4f9fc95ecd8d1cfb826d7379c6"
+    },
+    "viking1": {
+      "seconds": 66,
+      "bytes": 397098,
+      "lufs": -18.52,
+      "truePeak": -2.09,
+      "transcriptSha256": "08280ecc6b6f9a6bfdaf531a8ddc3ee684814cbb4ddf772aad9a9b085e6c152e",
+      "audioSha256": "591242e58a3756b709a00c8ea7e61f2f3babcabb5396132561de64e3ff014661"
+    },
+    "viking2": {
+      "seconds": 62.91,
+      "bytes": 378522,
+      "lufs": -18.46,
+      "truePeak": -2.11,
+      "transcriptSha256": "7e7de2a4c4f1218dba1ea0c4c62cc9aa9056ce012ce8444a734ebd12765b9937",
+      "audioSha256": "c4d5075b437f5543880936b4ef265e6d2447f1cba4891aea97a6a9f18eb26f7a"
+    },
+    "insight": {
+      "seconds": 63.03,
+      "bytes": 379242,
+      "lufs": -18.51,
+      "truePeak": -1.91,
+      "transcriptSha256": "01a98eff3b01af4d92062fbe4475a2a5796df1d9cd5c14f42ce39a62b4cba1d4",
+      "audioSha256": "f9ae779a08d262dc4b0bbed483902bf074dd0006845a9a16ef5ecb54624c5eb8"
+    },
+    "dawn": {
+      "seconds": 65.15,
+      "bytes": 391908,
+      "lufs": -18.44,
+      "truePeak": -2.23,
+      "transcriptSha256": "d4e1966d7265dfa992d9ecd1bd76cae0a0358217654ecf608f49d60675cccc98",
+      "audioSha256": "4f8a946906f2dbf54e15f20f57ec7f455527230363439be7af4abb59a05f460c"
+    },
+    "near": {
+      "seconds": 63.32,
+      "bytes": 380964,
+      "lufs": -18.51,
+      "truePeak": -2.25,
+      "transcriptSha256": "109f310cd010fdaf41ff5866d7321a70df3e040a7bf18080836d744abeb4aa5c",
+      "audioSha256": "42f8820d716c65576eb700b07ffc6a9f5d1c8a532d58a1b6490a98314ea8dd7c"
+    },
+    "pioneer": {
+      "seconds": 68.11,
+      "bytes": 409626,
+      "lufs": -18.42,
+      "truePeak": -1.98,
+      "transcriptSha256": "2512f09f6f29215188819d5530b2ff40fe48825b6f60b2547ace8bcda256c0e0",
+      "audioSha256": "e612c32400a0d0989b3167c0e1e6395586a3b45d347da0a49c33e03d4fbfd8be"
+    },
+    "kepler": {
+      "seconds": 60.28,
+      "bytes": 362680,
+      "lufs": -18.42,
+      "truePeak": -2.23,
+      "transcriptSha256": "48de078adf27377be7a7a2378a6b87db54675a4ae202016f326bd2bf5eda0a45",
+      "audioSha256": "9834d71323b7a86c9ff8e47fb4a74661b082a277c1e698a47322b778ace5045e"
+    },
+    "mgs": {
+      "seconds": 63.8,
+      "bytes": 383842,
+      "lufs": -18.49,
+      "truePeak": -1.88,
+      "transcriptSha256": "0bd4da177cd7e6ab78a313f362ad4b505d2950b4f36e2b261483d2eebdfa3d4d",
+      "audioSha256": "6d8200d95a20155d65a8763361b8f59a6d6f4b26dd2c89217da98f70c5b5d950"
+    },
+    "magellan": {
+      "seconds": 63.07,
+      "bytes": 379388,
+      "lufs": -18.47,
+      "truePeak": -1.95,
+      "transcriptSha256": "f77f4798067c104629152b807dc953b347be18664980fe71c1a96b73ac23c46a",
+      "audioSha256": "0c3c0eeb45eeb9809645a7b9262f8b76257be00045bb5628fe5a59aa1b7f520b"
+    },
+    "galileo": {
+      "seconds": 68.86,
+      "bytes": 414234,
+      "lufs": -18.45,
+      "truePeak": -2.02,
+      "transcriptSha256": "ce5b228964e899e3a5d38ee471b0ea224e883983152364514d84461d4f497f93",
+      "audioSha256": "0104555726f3de16e42e82d3815b7a4b77ccce74321b695660561fef061c626e"
+    },
+    "spitzer": {
+      "seconds": 60.3,
+      "bytes": 362826,
+      "lufs": -18.47,
+      "truePeak": -2.09,
+      "transcriptSha256": "990598bd5e7c2760c084c1f0ea99ba544e02feda5e3194fc66cb99ba16a1cbb1",
+      "audioSha256": "0c47cdb5337d40e75fd144033d5db1b21989ef96006b36cc7011ca9dae3b8e5a"
+    }
+  },
+  "scriptAndCodeAssistance": "OpenAI Codex"
+}
