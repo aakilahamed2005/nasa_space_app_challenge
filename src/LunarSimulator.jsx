@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
+import Icon from './Icon';
 import {sites, craters, GRAVITY} from './lunarPhysics';
 import './lunarSimulator.css';
 
@@ -99,19 +100,20 @@ export default function LunarSimulator() {
       aria-describedby="lunar-controls-guide" data-lenis-prevent onKeyDown={keyDown}
       onBlur={event=>{if(active.current&&!event.currentTarget.contains(event.relatedTarget))pause();}}>
       <div className="lunar-canvas" ref={canvasHost}/>
+      <div className="lunar-control-background" aria-hidden="true"/>
       <div className="lunar-topbar"><div><span className="lunar-live-dot"/><strong>LUNAR TRAVERSE</strong><span className="lunar-sector"> / TRAINING SECTOR 01</span></div><span className="lunar-gravity">{GRAVITY} <small>m/s²</small> · ⅙ g</span></div>
       <div className="lunar-location"><span>SIMULATED LUNAR NEARSIDE</span><strong>{selected.name}</strong><p>{Math.round(distance)} m to {selected.id==='base'?'base':'next field station'} <span>↗</span></p></div>
       <div className={'lunar-navigation '+(mapOpen?'is-open':'')}>
-        <button type="button" className="lunar-map-toggle" aria-expanded={mapOpen} onClick={()=>setMapOpen(!mapOpen)}>Traverse map {mapOpen?'−':'+'}</button>
+        <button type="button" className="lunar-map-toggle" aria-label="Traverse map" aria-expanded={mapOpen} onClick={()=>setMapOpen(!mapOpen)}>Map {mapOpen?'−':'+'}</button>
         <div className="lunar-map-content"><div className="lunar-panel-label">TRAVERSE MAP <span>{data.collected.length}/3</span></div><TraverseMap data={data} target={selected}/>
           <div className="lunar-waypoints">{sites.slice(1).map(s=><div key={s.id} className={data.collected.includes(s.id)?'is-collected':selected.id===s.id?'is-target':''}><span>{data.collected.includes(s.id)?'✓':s.number}</span>{s.name}</div>)}</div>
         </div>
       </div>
       <div className="lunar-tools">
-        <button type="button" disabled={!ready||!!error} onClick={()=>{engine.current?.camera();viewport.current?.focus({preventScroll:true});}} title="Change camera (C)"><span aria-hidden="true">◉</span> {cameraNames[data.view]} <kbd>C</kbd></button>
-        <button type="button" disabled={!ready||!!error||!started} onClick={()=>running?pause():drive()}>{running?'Ⅱ Pause':'▷ Resume'} <kbd>P</kbd></button>
-        <button type="button" disabled={!ready||!!error||!started} title="Recover at base (R)" onClick={()=>{clearInput();engine.current?.recover();viewport.current?.focus({preventScroll:true});}}>Recover <kbd>R</kbd></button>
-        <button type="button" onClick={toggleFullscreen} aria-label={fullscreen?'Exit fullscreen':'Enter fullscreen'} title="Fullscreen">⛶</button>
+        <button type="button" disabled={!ready||!!error} onClick={()=>{engine.current?.camera();viewport.current?.focus({preventScroll:true});}} title="Change camera (C)" aria-label={`Change camera. Current view: ${cameraNames[data.view]}`}><Icon name="camera" size={17}/><span className="lunar-camera-label">{cameraNames[data.view]}</span><span className="lunar-camera-short" aria-hidden="true">{data.view==='chase'?'Chase':data.view==='driver'?'Driver':'Survey'}</span><kbd>C</kbd></button>
+        <button type="button" disabled={!ready||!!error||!started} onClick={()=>running?pause():drive()}><Icon name={running?'pause':'play'} size={16}/>{running?'Pause':'Resume'} <kbd>P</kbd></button>
+        <button type="button" disabled={!ready||!!error||!started} title="Recover at base (R)" onClick={()=>{clearInput();engine.current?.recover();viewport.current?.focus({preventScroll:true});}}><Icon name="replay" size={16}/>Recover <kbd>R</kbd></button>
+        <button type="button" onClick={toggleFullscreen} aria-label={fullscreen?'Exit fullscreen':'Enter fullscreen'} title="Fullscreen"><Icon name="fullscreen" size={19}/></button>
       </div>
       {running&&<>
         <div className="lunar-drive-status" role="status">{status}</div>
@@ -125,10 +127,10 @@ export default function LunarSimulator() {
             <span className="joystick-n">↑</span><span className="joystick-s">↓</span><span className="joystick-w">←</span><span className="joystick-e">→</span>
             <span className="lunar-stick" style={{transform:`translate(${stick.x}px,${stick.y}px)`}}/><span className="joystick-caption">DRIVE</span>
           </div>
-          <button className="lunar-touch-brake" type="button" aria-label="Hold brake"
+          <button className="lunar-touch-brake" type="button" aria-label="Hold brake" title="Hold to brake" aria-pressed={!!data.braking}
             onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);touch.current.brake=true;syncInput();}}
             onPointerUp={()=>{touch.current.brake=false;syncInput();}} onPointerCancel={()=>{touch.current.brake=false;syncInput();}} onLostPointerCapture={()=>{touch.current.brake=false;syncInput();}}
-            onKeyDown={event=>{if(event.code==='Space'||event.code==='Enter'){event.preventDefault();touch.current.brake=true;syncInput();}}} onKeyUp={()=>{touch.current.brake=false;syncInput();}}>⏸<span>BRAKE</span></button>
+            onKeyDown={event=>{if(event.code==='Space'||event.code==='Enter'){event.preventDefault();touch.current.brake=true;syncInput();}}} onKeyUp={()=>{touch.current.brake=false;syncInput();}}><Icon name="brake" size={29}/><span>BRAKE</span></button>
         </div>
       </>}
       {(!running||error)&&<div className="lunar-overlay"><div className="lunar-start-card">
