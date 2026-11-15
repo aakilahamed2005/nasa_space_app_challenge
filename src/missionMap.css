@@ -284,6 +284,12 @@
   box-shadow: inset 3px 0 var(--rust);
 }
 
+.location-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .location-card h3 {
   margin: 0;
   font-size: 1rem;

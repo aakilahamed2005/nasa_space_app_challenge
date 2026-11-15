@@ -87,15 +87,21 @@ export default function MissionPage({story,completed,onComplete}) {
   const page = useRef(null);
   useEffect(()=>{
     const section = new URLSearchParams(window.location.hash.split('?')[1]).get('section');
-    if (section) {
-      const target = document.getElementById(section);
+    const target = section && document.getElementById(section);
+    if (target && page.current.contains(target) && target.hasAttribute('tabindex')) {
       scrollPageTo(target, {immediate:true});
-      target?.focus({preventScroll:true});
+      target.focus({preventScroll:true});
     }
     else title.current?.focus({preventScroll:true});
   },[]);
   useEffect(() => setupScrollReveal(page.current), [story.id]);
-  const jump = (event,id) => { event.preventDefault(); const section=document.getElementById(id); scrollPageTo(section); section?.focus({preventScroll:true}); };
+  function jump(event, id) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.currentTarget.hash !== window.location.hash) return;
+    event.preventDefault();
+    const section = document.getElementById(id);
+    scrollPageTo(section);
+    section?.focus({preventScroll:true});
+  }
   const sources = [...(details.sources||[]),...story.links,...(story.record?[['NASA mission record',story.record]]:[])].filter((item,index,array)=>array.findIndex(other=>other[1]===item[1])===index);
   const next = stories[(stories.findIndex(s=>s.id===story.id)+1)%stories.length];
   const group = relatedGroups.find(({ids}) => ids.includes(story.id));
