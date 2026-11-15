@@ -70,10 +70,18 @@ try {
         assert.ok(html.includes(`class="explore-choice" href="#/${route}"`) && html.includes(`Explore by ${title}`),
           `Homepage exploration link missing for ${route}`);
       }
-      for (const route of ['scale', 'builder', 'classroom']) assert.ok(html.includes(`href="#/${route}"`));
+      assert.equal((html.match(/class="explore-choice"/g) || []).length, 3);
+      assert.ok(html.includes('href="#/activities"') && html.includes('Learn by doing.'));
+      assert.ok(html.indexOf('id="explore"') < html.indexOf('class="catalog featured"'));
+      assert.ok(html.indexOf('class="catalog featured"') < html.indexOf('id="activities"'));
     }
     assert.ok(!html.includes('<dialog'));
   }
+  globalThis.window={location:{hash:'#/activities'}};
+  const activitiesHtml = renderToString(React.createElement(App));
+  assert.ok(activitiesHtml.includes('Activities.</h1>'));
+  for (const route of ['scale', 'builder', 'classroom']) assert.ok(activitiesHtml.includes(`href="#/${route}"`));
+  assert.equal((activitiesHtml.match(/class="explore-choice"/g) || []).length, 3);
   globalThis.window={location:{hash:'#/not-a-real-page'}};
   assert.ok(renderToString(React.createElement(App)).includes('Page not found.'));
   globalThis.window={location:{hash:'#/mission/not-a-real-mission'}};
@@ -133,7 +141,11 @@ try {
     globalThis.window = {location: {hash: '#' + path}};
     assert.ok(renderToString(React.createElement(App)).includes('Opening this page'));
   }
-  const activity = (path, title) => renderToString(React.createElement(ExploreActivities, {path, title}));
+  const activity = (path, title) => {
+    const html = renderToString(React.createElement(ExploreActivities, {path, title}));
+    assert.ok(html.includes('href="#/activities">Activities</a>'));
+    return html;
+  };
   const scaleHtml = activity('/scale', 'Spacecraft scale comparison');
   for (const {id, source, meters} of scaleExamples) {
     assert.ok(storyIds.has(id) && meters > 0 && meters <= 20);

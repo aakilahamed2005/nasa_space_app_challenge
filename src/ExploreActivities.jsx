@@ -156,7 +156,7 @@ export default function ExploreActivities({path, title}) {
   useEffect(() => { heading.current?.focus({preventScroll:true}); }, [path]);
   const {Content, description} = activities[path];
   return <main className="page-shell exploration-activity" id="main-content">
-    <Breadcrumbs current={title}/>
+    <Breadcrumbs current={title} parent={{label:'Activities', href:'#/activities'}}/>
     <header className="page-intro">
       <h1 ref={heading} tabIndex="-1">{title}</h1>
       <p>{description}</p>

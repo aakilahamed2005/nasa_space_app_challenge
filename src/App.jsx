@@ -12,15 +12,15 @@ const ArchiveTimeline = lazy(() => import('./ArchiveTimeline'));
 const WhatRemains = lazy(() => import('./WhatRemains'));
 const ExploreActivities = lazy(() => import('./ExploreActivities'));
 const activityChoices = [
-  {path: '/scale', title: 'Spacecraft scale comparison', icon: 'cube', description: 'See how six spacecraft measure up.'},
-  {path: '/builder', title: 'Mission builder', icon: 'globe', description: 'Design a mission to answer a science question.'},
-  {path: '/classroom', title: 'Classroom mode', icon: 'clock', description: 'Find printable activities with teacher notes.'},
+  {path: '/scale', title: 'Spacecraft scale comparison', icon: 'ruler', description: 'See how six spacecraft measure up.'},
+  {path: '/builder', title: 'Mission builder', icon: 'missionBuilder', description: 'Design a mission to answer a science question.'},
+  {path: '/classroom', title: 'Classroom mode', icon: 'classroom', description: 'Find printable activities with teacher notes.'},
 ];
 const featuredIds = ['eagle', 'opportunity', 'dawn', 'spitzer'];
 const exploreChoices = [
-  {title: 'Explore by story', description: `Browse all ${stories.length} spacecraft stories.`, href: '#/archive', icon: 'cube'},
-  {title: 'Explore by place', description: 'Find landing sites on the Moon and Mars.', href: '#/map', icon: 'globe'},
-  {title: 'Explore by time', description: 'Follow launches, landings, and discoveries on the mission timeline.', href: '#/timeline', icon: 'clock'},
+  {title: 'Explore by story', description: `Browse all ${stories.length} spacecraft stories.`, href: '#/archive', icon: 'book'},
+  {title: 'Explore by place', description: 'Find landing sites on the Moon and Mars.', href: '#/map', icon: 'pin'},
+  {title: 'Explore by time', description: 'Follow launches, landings, and discoveries on the mission timeline.', href: '#/timeline', icon: 'timeline'},
 ];
 const initialProgress = () => {
   try { const value = JSON.parse(localStorage.getItem('offworld-completed') || '[]'); return Array.isArray(value) ? value.filter(id => stories.some(s => s.id === id)) : []; }
@@ -99,11 +99,12 @@ function Header({path, section}) {
   return <header className="site-header" onKeyDown={dismiss}>
     <a className="logo" href="#/" aria-label="Left on Another World home">LEFT ON<br/>ANOTHER WORLD</a>
     <button ref={toggle} className="site-menu-toggle" type="button" aria-expanded={open}
+      aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
       aria-controls="main-navigation" onClick={() => setOpen(!open)}>
-      <Icon name={open ? 'close' : 'menu'} size={18}/> Menu
+      <span className="menu-lines" aria-hidden="true"><span/><span/><span/></span>
     </button>
     <nav id="main-navigation" aria-label="Main navigation" data-open={open}>
-      {[['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['What remains?', '/remains'], ['Activities', '/?section=activities'], ['About', '/?section=about']].map(([label, url]) =>
+      {[['Activities', '/activities'], ['About', '/?section=about'], ['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['What remains?', '/remains']].map(([label, url]) =>
         <a key={url} href={'#' + url} aria-current={url === path ? 'page' :
           url === path + '?section=' + section ? 'location' : undefined}
           onClick={event => {
@@ -162,24 +163,34 @@ function Home({completed}) {
         </div>
         <a className="text-link" href="#/remains">See what remains <Icon name="arrow" size={17}/></a>
       </section>
-      <section id="activities" className="explore-choices home-activities" aria-labelledby="activities-title" tabIndex="-1">
-        <h2 id="activities-title">Try an activity</h2>
-        <div className="explore-choice-grid">
-          {activityChoices.map(({path, title, description, icon}) =>
-            <a key={path} className="explore-choice" href={'#' + path}>
-              <Icon name={icon} size={24}/>
-              <h3>{title} <Icon name="arrow" size={18}/></h3>
-              <p>{description}</p>
-            </a>
-          )}
-        </div>
-      </section>
       <section className="catalog featured" aria-labelledby="featured-title">
         <div className="catalog-head"><div><p className="kicker ink">A FEW PLACES TO BEGIN</p><h2 id="featured-title">Small machines.<br/>Giant stories.</h2><p>Four journeys into the science we left behind.</p></div><a className="text-link" href="#/archive">Show all {stories.length} stories <Icon name="arrow"/></a></div>
         <StoryCards items={featuredIds.map(id => stories.find(s => s.id === id))} completed={completed}/>
       </section>
+      <section id="activities" className="activity-invitation" aria-labelledby="activities-title" tabIndex="-1">
+        <div className="activity-invitation-inner">
+          <div><p className="kicker ink">PUT YOUR CURIOSITY TO WORK</p><h2 id="activities-title">Learn by doing.</h2>
+            <p>Compare spacecraft sizes, plan a science mission, or bring space exploration into the classroom.</p></div>
+          <a className="primary" href="#/activities">Explore activities <Icon name="arrow"/></a>
+        </div>
+      </section>
       <section className="about" id="about" tabIndex="-1"><div><p className="kicker ink">THE STORIES LIVE ON</p><h2>More than abandoned hardware.</h2><p>Every machine has a story: the question it asked, the engineering that made it possible, and the discoveries that outlasted its mission.</p><p>Explore the spacecraft in 3D, follow their journeys, and connect the evidence to what we know about our solar system.</p><a className="text-link" href="#/archive">Find your next mission <Icon name="arrow"/></a></div></section>
     </div>
+  </main>;
+}
+
+function ActivitiesHome() {
+  return <main id="main-content" className="activities-page page-shell">
+    <Breadcrumbs current="Activities" parent={null}/>
+    <header className="page-intro"><p className="kicker ink">LEARN BY DOING</p><h1 tabIndex="-1">Activities.</h1>
+      <p>Take a closer look at spacecraft, build a mission plan, or explore together in the classroom. Choose an activity to begin.</p></header>
+    <div className="explore-choice-grid">
+      {activityChoices.map(({path, title, description, icon}) =>
+        <a key={path} className="explore-choice" href={'#' + path}>
+          <Icon name={icon} size={28}/><h2>{title} <Icon name="arrow" size={18}/></h2><p>{description}</p>
+        </a>)}
+    </div>
+    <a className="text-link activities-back" href="#/archive">Explore the spacecraft stories <Icon name="arrow" size={17}/></a>
   </main>;
 }
 
@@ -242,7 +253,7 @@ export default function App() {
   const story = route.path.startsWith('/mission/') ? stories.find(s => s.id===route.path.slice(9)) : null;
   useEffect(() => { const change=()=>setRoute(readRoute()); window.addEventListener('hashchange',change); return ()=>window.removeEventListener('hashchange',change); }, []);
   useEffect(() => {
-    const page = story?.name ?? activityTitle ?? {'/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline', '/remains': 'What remains?'}[route.path];
+    const page = story?.name ?? activityTitle ?? {'/activities': 'Activities', '/archive': 'The archive', '/map': 'Mission map', '/timeline': 'Mission timeline', '/remains': 'What remains?'}[route.path];
     document.title = page ? page + ' · Left on Another World' : 'Left on Another World';
     if (!route.section) { scrollPageTo(0, {immediate:true}); document.querySelector('main h1')?.focus({preventScroll:true}); }
     else {
@@ -260,6 +271,7 @@ export default function App() {
   return <><a className="skip" href="#main-content" onClick={skip}>Skip to content</a><Header path={route.path} section={route.section}/>
     <PageBoundary key={route.path}>
     {route.path==='/' ? <Home completed={completed}/> : route.path==='/archive' ? <Archive {...{completed,filter,setFilter,search,setSearch}}/>
+      : route.path==='/activities' ? <ActivitiesHome/>
       : route.path==='/map' ? <Suspense fallback={<OpeningPage title="Mission map."/>}><MissionMap key={route.params.toString()} initialWorld={world} missionId={missionId} initialView={route.params.get('view')} initialSite={route.params.get('site')}/></Suspense>
       : route.path==='/timeline' ? <Suspense fallback={<OpeningPage title="Mission timeline."/>}><ArchiveTimeline key={JSON.stringify([missionId, world, eventType])} missionId={missionId} initialDestination={world} initialCategory={eventType}/></Suspense>
       : route.path==='/remains' ? <Suspense fallback={<OpeningPage title="What remains?"/>}><WhatRemains key={route.params.toString()} initialOutcome={route.params.get('outcome')} initialDestination={world}/></Suspense>
