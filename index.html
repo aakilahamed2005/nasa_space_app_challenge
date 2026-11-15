@@ -1,6 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b0d17"><meta name="description" content="Explore spacecraft stories, science, and 3D hardware from the Moon, Mars, and beyond."><link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin><title>Left on Another World</title></head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<body>
+  <!-- Inline so a slow JS, CSS, font, or image download never blocks this first view. -->
+  <style>
+    @font-face { font-family: Inter; src: url('/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    body { margin: 0; background: #0b0d17; }
+    .boot-loader { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(24px, 5vw, 60px); color: #eceef5; background: radial-gradient(ellipse at 50% 44%, #20203b 0, #101321 36%, #0b0d17 70%); font-family: Inter, Arial, sans-serif; font-synthesis: none; text-align: center; }
+    .boot-brand { text-align: left; font-size: 12px; line-height: 1.15; font-weight: 800; letter-spacing: .035em; }
+    .boot-center { align-self: center; padding: 24px 0 40px; }
+    .boot-scene { width: 240px; height: 240px; margin: 0 auto 22px; position: relative; }
+    .boot-orbit { position: absolute; inset: 17px; border: 1px solid #b6a0ff21; border-radius: 50%; transform: rotate(-35deg) scaleY(.63); }
+    .boot-orbit::after { content: ''; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #b6a0ff; left: 24px; top: 27px; box-shadow: 0 0 16px #b6a0ff66; }
+    .boot-orbit-second { inset: 0; transform: rotate(40deg) scaleY(.68); opacity: .45; }
+    .boot-orbit-second::after { background: #7dd3e8; left: auto; right: 24px; }
+    .boot-rocket { position: absolute; width: 112px; height: 180px; top: 23px; left: 64px; overflow: visible; animation: boot-hover 3s ease-in-out infinite; }
+    .boot-flame { transform-box: fill-box; transform-origin: center top; animation: boot-thrust .7s ease-in-out infinite alternate; }
+    .boot-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #a8b0c4; left: 38px; top: 59px; box-shadow: 154px 15px #7dd3e899, 124px 132px #b6a0ff77, -8px 118px #a8b0c466; }
+    .boot-eyebrow { color: #b6a0ff; font-size: 10px; font-weight: 650; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 13px; }
+    .boot-title { font-size: clamp(25px, 5vw, 36px); font-weight: 650; letter-spacing: -.045em; margin: 0 0 12px; }
+    .boot-copy { color: #a8b0c4; font-size: 14px; line-height: 1.65; max-width: 310px; margin: 0 auto; }
+    .boot-track { width: 128px; height: 2px; background: #323b5370; border-radius: 2px; margin: 28px auto 0; overflow: hidden; }
+    .boot-track::after { content: ''; display: block; width: 48px; height: 100%; background: linear-gradient(90deg, #b6a0ff, #7dd3e8); animation: boot-travel 1.8s ease-in-out infinite; }
+    .boot-retry { display: inline-flex; min-height: 44px; align-items: center; padding: 0 20px; margin-top: 20px; color: #eceef5; border: 1px solid #65718d; border-radius: 24px; font-size: 13px; text-decoration: none; }
+    .boot-retry[hidden] { display: none; }
+    .boot-retry:focus-visible { outline: 2px solid #b6a0ff; outline-offset: 4px; }
+    .boot-footer { color: #858fa6; font-size: 9px; line-height: 1.8; letter-spacing: .18em; text-transform: uppercase; }
+    @keyframes boot-hover { 0%, 100% { transform: translateY(5px) rotate(22deg); } 50% { transform: translateY(-5px) rotate(22deg); } }
+    @keyframes boot-thrust { from { transform: scaleY(.8); opacity: .7; } to { transform: scaleY(1.15); opacity: 1; } }
+    @keyframes boot-travel { from { transform: translateX(-48px); } to { transform: translateX(128px); } }
+    @media (prefers-reduced-motion: reduce) { .boot-rocket, .boot-flame, .boot-track::after { animation: none; } .boot-rocket { transform: rotate(22deg); } .boot-track::after { margin: auto; } }
+  </style>
+  <div id="root">
+    <div class="boot-loader" id="boot-loader">
+      <div class="boot-brand">LEFT ON<br>ANOTHER WORLD</div>
+      <div class="boot-center">
+        <div class="boot-scene" aria-hidden="true">
+          <div class="boot-orbit"></div><div class="boot-orbit boot-orbit-second"></div><span class="boot-star"></span>
+          <svg class="boot-rocket" viewBox="0 0 112 180" fill="none">
+            <defs>
+              <linearGradient id="boot-hull" x1="31" y1="60" x2="81" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#a8b0c4"/><stop offset=".45" stop-color="#f3f2ff"/><stop offset="1" stop-color="#bbc0da"/></linearGradient>
+              <linearGradient id="boot-plume" x1="56" y1="121" x2="56" y2="175" gradientUnits="userSpaceOnUse"><stop stop-color="#e6faff"/><stop offset=".35" stop-color="#7dd3e8"/><stop offset="1" stop-color="#b6a0ff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g class="boot-flame"><path d="M44 121Q32 146 56 177Q80 146 68 121Z" fill="url(#boot-plume)"/><path d="M50 122Q46 140 56 154Q66 140 62 122Z" fill="#e6faff" opacity=".85"/></g>
+            <path d="M35 78 19 100 19 126 39 112M77 78 93 100 93 126 73 112" fill="#8b79ce" stroke="#b6a0ff" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M56 8C32 31 29 69 35 104L40 117H72L77 104C83 69 80 31 56 8Z" fill="url(#boot-hull)"/>
+            <path d="M56 8C46 18 40 29 37 42H75C72 29 66 18 56 8Z" fill="#b6a0ff"/>
+            <path d="M40 117H72L69 125H43Z" fill="#323b53" stroke="#a8b0c4"/>
+            <circle cx="56" cy="64" r="14" fill="#323b53" stroke="#f0edff" stroke-width="3"/>
+            <circle cx="56" cy="64" r="9" fill="#17313c" stroke="#7dd3e8" stroke-width="1.5"/>
+            <path d="M52 59 59 66" stroke="#7dd3e8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M56 94V116M40 101H72" stroke="#7c829f" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <p class="boot-eyebrow">The off-world archive</p>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <h1 class="boot-title" id="boot-title">A little closer to space.</h1>
+          <p class="boot-copy" id="boot-copy">Loading the archive. Your next discovery is on its way.</p>
+        </div>
+        <div class="boot-track" aria-hidden="true"></div>
+        <a class="boot-retry" id="boot-retry" href="" hidden>Try again</a>
+        <noscript><style>.boot-title,.boot-copy,.boot-track{display:none}.boot-rocket,.boot-flame{animation:none}</style><p class="boot-copy">Enable JavaScript to explore the archive, then reload this page.</p></noscript>
+      </div>
+      <div class="boot-footer">Spacecraft &nbsp;·&nbsp; Stories &nbsp;·&nbsp; Discovery</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const showHelp = failed => {
+        if (!document.getElementById('boot-loader')) return;
+        document.getElementById('boot-title').textContent = failed ? 'Launch interrupted.' : 'Still getting ready.';
+        document.getElementById('boot-copy').textContent = failed
+          ? 'The archive could not load. Check your connection and try again.'
+          : 'Your connection may be slow. We’re still loading the archive.';
+        document.getElementById('boot-retry').hidden = false;
+      };
+      const slowTimer = setTimeout(() => showHelp(false), 30000);
+      const onError = event => {
+        if (event.target?.tagName === 'SCRIPT' || event instanceof ErrorEvent) {
+          clearTimeout(slowTimer);
+          showHelp(true);
+        }
+      };
+      const onLoadError = () => { clearTimeout(slowTimer); showHelp(true); };
+      window.addEventListener('error', onError, true);
+      document.addEventListener('offworld:load-error', onLoadError);
+      document.addEventListener('offworld:ready', () => {
+        clearTimeout(slowTimer);
+        window.removeEventListener('error', onError, true);
+        document.removeEventListener('offworld:load-error', onLoadError);
+      }, {once: true});
+    })();
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 </html>
 

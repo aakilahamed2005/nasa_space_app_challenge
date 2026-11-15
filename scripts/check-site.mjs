@@ -246,9 +246,16 @@ try {
   }
   const entry=Object.values(manifest).find(item=>item.isEntry);
   assert.ok(entry,'Missing built entry');
+  const startupHtml = await readFile('dist/index.html', 'utf8');
+  assert.ok(startupHtml.includes('id="boot-loader"') && startupHtml.includes('<svg class="boot-rocket"'), 'Startup needs an inline rocket loader before JavaScript');
+  assert.ok(!/<link\b[^>]*rel="stylesheet"/.test(startupHtml), 'App styles must not block painting the startup loader');
+  assert.ok(gzipSync(startupHtml).length < 6_000, 'Inline startup view exceeds 6 KB gzip');
+  const bootstrap = (entry.dynamicImports || []).map(key => manifest[key]).find(chunk => chunk.name === 'bootstrap');
+  assert.ok(bootstrap, 'App must load behind the inline startup view');
   const initial=new Set();
-  function collect(chunk){initial.add(chunk.file);for(const css of chunk.css||[])initial.add(css);for(const key of chunk.imports||[])collect(manifest[key]);}
+  function collect(chunk){if(initial.has(chunk.file))return;initial.add(chunk.file);for(const css of chunk.css||[])initial.add(css);for(const key of chunk.imports||[])collect(manifest[key]);}
   collect(entry);
+  collect(bootstrap); // Count the actual app, not just the small startup entry.
   assert.ok([...initial].every(name=>!/(HardwareViewer|MissionPage|MissionMap|ArchiveTimeline|WhatRemains|ExploreActivities|Simulator|MarsSimulator|marsScene|LunarSimulator|lunarScene|three.module)/.test(name)),'Route or viewer code entered the initial bundle');
   let compressed=0;
   for(const file of initial) compressed+=gzipSync(await readFile('dist/'+file)).length;
