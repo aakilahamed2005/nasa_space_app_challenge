@@ -65,18 +65,35 @@ function CursorTracker() {
   const dot = useRef(null);
   useEffect(() => {
     const preference = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
-    let frame = 0;
-    let point = {x:0,y:0};
-    const hide = () => { if(dot.current) dot.current.style.opacity = '0'; };
-    const draw = () => {
+    let frame = 0, previousTime = 0, visible = false;
+    let point = {x:0,y:0}, target = {x:0,y:0};
+    const hide = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+      visible = false;
+      if (dot.current) dot.current.style.opacity = '0';
+    };
+    const draw = time => {
       frame = 0;
       if (!dot.current || !preference.matches) return hide();
+      // Time-based easing keeps the same soft trail at different refresh rates.
+      const elapsed = previousTime ? Math.min(time - previousTime, 64) : 1000 / 60;
+      const follow = 1 - Math.exp(-elapsed / 60);
+      previousTime = time;
+      point.x += (target.x - point.x) * follow;
+      point.y += (target.y - point.y) * follow;
+      const settled = Math.hypot(target.x - point.x, target.y - point.y) < 0.1;
+      if (settled) point = {...target};
       dot.current.style.transform = `translate3d(${point.x}px,${point.y}px,0)`;
       dot.current.style.opacity = '1';
+      if (!settled) frame = requestAnimationFrame(draw);
+      else previousTime = 0;
     };
     const move = event => {
       if (event.pointerType !== 'mouse' || !preference.matches) return hide();
-      point = {x:event.clientX,y:event.clientY};
+      target = {x:event.clientX,y:event.clientY};
+      if (!visible) { point = {...target}; visible = true; }
       if (!frame) frame = requestAnimationFrame(draw);
     };
     window.addEventListener('pointermove', move, {passive:true});
@@ -110,7 +127,7 @@ function Header({path, section}) {
       <span className="menu-lines" aria-hidden="true"><span/><span/><span/></span>
     </button>
     <nav id="main-navigation" aria-label="Main navigation" data-open={open}>
-      {[['Activities', '/activities'], ['Simulator', '/simulator'], ['About', '/?section=about'], ['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['What remains?', '/remains']].map(([label, url]) =>
+      {[['About', '/?section=about'], ['Activities', '/activities'], ['Simulator', '/simulator'], ['Stories', '/archive'], ['Map', '/map'], ['Timeline', '/timeline'], ['What remains?', '/remains']].map(([label, url]) =>
         <a key={url} href={'#' + url} aria-current={url === path ? 'page' :
           url === path + '?section=' + section ? 'location' : undefined}
           onClick={event => {
