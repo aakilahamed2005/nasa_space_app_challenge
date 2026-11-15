@@ -1,10 +1,10 @@
 .narration-player {
   max-width: 640px;
   padding: 12px clamp(12px, 3vw, 20px);
-  border: 1px solid #51424a;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: linear-gradient(135deg, #30262d, var(--night) 72%);
-  color: var(--sand);
+  background: linear-gradient(135deg,var(--accent-wash),var(--surface-deep) 72%);
+  color: var(--text);
 }
 
 .narration-transport,
@@ -26,6 +26,7 @@
   padding: 6px 10px;
   font-size: .83rem;
   font-weight: 650;
+  border-color: var(--control-border);
 }
 
 .narration-transport button {
@@ -37,18 +38,18 @@
 .narration-play {
   min-width: 86px;
   justify-content: center;
-  background: var(--orange);
-  color: var(--night);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .narration-replay,
 .narration-speed select {
-  background: #302b35;
-  color: var(--sand);
+  background: var(--surface-raised);
+  color: var(--text);
 }
 
 .narration-replay:disabled {
-  color: #b9aaa4;
+  color: var(--muted);
 }
 
 .narration-speed {
@@ -60,7 +61,7 @@
 }
 
 .narration-player :focus-visible {
-  outline-color: #ffe193;
+  outline-color: var(--accent);
   outline-offset: 2px;
 }
 
@@ -74,7 +75,7 @@
   min-width: 0;
   min-height: 32px;
   margin: 0;
-  accent-color: var(--orange);
+  accent-color: var(--accent);
 }
 
 .narration-time {
@@ -97,7 +98,7 @@
 .audio-transcript summary {
   min-height: 44px;
   padding-top: 12px;
-  color: var(--rust);
+  color: var(--accent);
   font-weight: 700;
   cursor: pointer;
 }

@@ -6,6 +6,8 @@ import MissionImage from './MissionImage';
 import {setupSmoothScrolling, scrollPageTo} from './smoothScroll';
 import {DestinationFilters, matchesDestination} from './DestinationFilters';
 import {explorerHref, rememberExplorerLocation} from './explorerLocation';
+import {activeHero} from './heroConfig';
+import './hero.css';
 
 const MissionPage = lazy(() => import('./MissionPage'));
 const MissionMap = lazy(() => import('./MissionMap'));
@@ -166,14 +168,14 @@ function Home({completed}) {
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll',schedule); window.removeEventListener('resize',schedule); preference.removeEventListener('change',schedule); };
   }, []);
   return <main id="main-content" className="home-page">
-    <section className="hero" ref={hero} aria-labelledby="hero-title">
-      <div className="hero-image" role="img" aria-label="NASA artist's concept of a Mars Exploration Rover on rocky Mars terrain"/>
+    <section className="hero" data-scene={activeHero.scene} ref={hero} aria-labelledby="hero-title">
+      <div className="hero-image" role="img" aria-label={activeHero.description}/>
       <div className="hero-content"><p className="kicker"><span/> THE OFF-WORLD ARCHIVE</p>
         <h1 id="hero-title" tabIndex="-1">Left on<br/>another <em>world.</em></h1>
         <p className="lead">Their wheels stopped. Their science kept going. Meet the real machines we sent to the Moon, Mars, and beyond.</p>
         <a className="primary" href="#/?section=explore">Choose how to explore <Icon name="down"/></a>
       </div>
-      <a className="hero-caption" href="https://www.jpl.nasa.gov/images/pia04413-artists-concept-of-rover-on-mars/" target="_blank" rel="noreferrer">Mars Exploration Rover · NASA/JPL/Cornell University</a>
+      <a className="hero-caption" href={activeHero.source} target="_blank" rel="noreferrer">{activeHero.credit}</a>
     </section>
     <div className="landing-grid">
       <section id="explore" className="explore-choices" aria-labelledby="explore-choices-title" tabIndex="-1">

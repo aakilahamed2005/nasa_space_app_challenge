@@ -10,15 +10,15 @@ function TraverseMap({data,target}) {
   const scale=.48,point=(x,z)=>[100+x*scale,100+z*scale];
   const [x,z]=point(data.x,data.z);
   return <svg className="lunar-map" viewBox="0 0 200 200" role="img" aria-label={`Traverse map. Rover ${Math.round(Math.hypot(data.x,data.z))} metres from base. North is up.`}>
-    <defs><pattern id="lunar-map-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#b9c5c8" strokeOpacity=".1" strokeWidth=".6"/></pattern></defs>
-    <rect width="200" height="200" fill="#13191d"/><rect width="200" height="200" fill="url(#lunar-map-grid)"/>
-    {craters.map((c,i)=><circle key={i} cx={point(c.x,c.z)[0]} cy={point(c.x,c.z)[1]} r={c.r*scale} fill="#8d969711" stroke="#8d969744" strokeWidth="1.5"/>)}
-    <line x1={x} y1={z} x2={point(target.x,target.z)[0]} y2={point(target.x,target.z)[1]} stroke="#f0b575" strokeDasharray="3 4" strokeOpacity=".6"/>
+    <defs><pattern id="lunar-map-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--muted)" strokeOpacity=".1" strokeWidth=".6"/></pattern></defs>
+    <rect width="200" height="200" fill="var(--surface-deep)"/><rect width="200" height="200" fill="url(#lunar-map-grid)"/>
+    {craters.map((c,i)=><circle key={i} cx={point(c.x,c.z)[0]} cy={point(c.x,c.z)[1]} r={c.r*scale} fill="var(--surface-raised)" stroke="var(--line)" strokeWidth="1.5"/>)}
+    <line x1={x} y1={z} x2={point(target.x,target.z)[0]} y2={point(target.x,target.z)[1]} stroke="var(--accent)" strokeDasharray="3 4" strokeOpacity=".6"/>
     {sites.map(s=><g key={s.id} transform={`translate(${point(s.x,s.z).join(' ')})`}>
-      <circle r="4" fill={data.collected.includes(s.id)?'#b5e1ce':s.id===target.id?'#feaa54':'#899092'}/><text y="-8" textAnchor="middle" fill="#e8e1d5" fontSize="10">{s.number}</text>
+      <circle r="4" fill={data.collected.includes(s.id)?'var(--success)':s.id===target.id?'var(--accent)':'var(--muted)'}/><text y="-8" textAnchor="middle" fill="var(--text)" fontSize="10">{s.number}</text>
     </g>)}
-    <g transform={`translate(${Math.max(6,Math.min(194,x))} ${Math.max(6,Math.min(194,z))}) rotate(${data.yaw*180/Math.PI})`}><path d="M0 -7 L5 6 L0 3 L-5 6Z" fill="#fff7e8" stroke="#13191d" strokeWidth="1.5"/></g>
-    <text x="184" y="17" fill="#e7ded0" fontSize="11">N ↑</text><path d="M12 182 v4 h24 v-4" fill="none" stroke="#d0c6b8"/><text x="12" y="176" fill="#b7b1a6" fontSize="9">50 m</text>
+    <g transform={`translate(${Math.max(6,Math.min(194,x))} ${Math.max(6,Math.min(194,z))}) rotate(${data.yaw*180/Math.PI})`}><path d="M0 -7 L5 6 L0 3 L-5 6Z" fill="var(--text)" stroke="var(--surface-deep)" strokeWidth="1.5"/></g>
+    <text x="184" y="17" fill="var(--text)" fontSize="11">N ↑</text><path d="M12 182 v4 h24 v-4" fill="none" stroke="var(--muted)"/><text x="12" y="176" fill="var(--muted)" fontSize="9">50 m</text>
   </svg>;
 }
 

@@ -1,0 +1,56 @@
+/* Shared interface palette. Planet textures and spacecraft materials retain
+   their natural colours; destination colours identify content, not controls. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d17;
+  --surface: #161b2b;
+  --surface-raised: #20273b;
+  --surface-deep: #101421;
+  --text: #eceef5;
+  --muted: #a8b0c4;
+  --dim: #9ba6bf;
+  --accent: #b6a0ff;
+  --accent-hover: #cbbbff;
+  --accent-wash: #29233f;
+  --on-accent: #151122;
+  --cyan: #7dd3e8;
+  --cyan-wash: #17313c;
+  --line: #323b53;
+  --control-border: #65718d;
+  --scrollbar-thumb: #74658f;
+  --success: #9cddbd;
+  --success-wash: #18352c;
+  --warning: #efd092;
+  --warning-wash: #393020;
+  --danger: #ffb1a8;
+  --danger-wash: #40252d;
+  --moon: #c9d3e7;
+  --moon-wash: #293246;
+  --mars: #e9a082;
+  --mars-wash: #3c2929;
+  --beyond: #baa6f2;
+  --beyond-wash: #2c2542;
+  --shadow: #000000;
+}
+
+::selection { background: var(--accent); color: var(--on-accent); }
+input::placeholder, textarea::placeholder { color: var(--dim); opacity: 1; }
+input, select, textarea { accent-color: var(--accent); }
+
+/* Printed teaching material should use paper and ink rather than screen colours. */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --surface-raised: #f2f2f2;
+    --surface-deep: #eee;
+    --text: #111;
+    --muted: #333;
+    --dim: #444;
+    --accent: #49327a;
+    --accent-wash: #f0edf6;
+    --line: #bbb;
+    --control-border: #666;
+  }
+}

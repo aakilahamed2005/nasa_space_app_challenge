@@ -54,11 +54,13 @@ The single-mission command makes a preview. A full run writes validated files an
 
 ## Models and sources
 
-The mission layout takes inspiration from https://science.nasa.gov/mission/dawn/ while preserving this project's sand, orange, and charcoal theme. Each mission page links its NASA sources. Original educational explanations are in `src/missionDetails.js`.
+The mission layout takes inspiration from https://science.nasa.gov/mission/dawn/. The application uses a midnight/navy interface with lavender actions, cyan supporting accents, and silver, rust, and violet destination labels. Shared colours live in `src/theme.css`; route styles use those tokens for surfaces, text, controls, and feedback. NASA imagery and planetary materials retain their natural colours, and classroom printouts use a light paper palette. Each mission page links its NASA sources. Original educational explanations are in `src/missionDetails.js`.
 
 The 17 stories include 15 entries that use 13 official NASA GLB files and two entries with educational reconstructions. Eagle and Falcon share a full Apollo lunar-module model. Viking 1 and 2 share the same lander design. The InSight asset depicts the deployed lander. Each page explains relevant configuration limitations. The Apollo rover and ALSEP use educational reconstructions. ALSEP's spacing is compressed, and the reconstruction represents a simplified instrument layout. Model provenance and byte sizes are recorded in `src/modelCatalog.js`.
 
 The official NASA Space Apps Challenge footer logo comes from https://www.spaceappschallenge.org/brand/. Inter is locally served with its Open Font License.
+
+The hero uses [NASA/STScI's Hubble photograph](https://science.nasa.gov/asset/hubble/nasas-hubble-space-telescope/), taken after the March 2002 servicing mission. `public/hero-hubble.webp` is a resized, WebP-encoded copy of the source photograph, with no colour retouching. Its image description and linked credit are in `src/heroConfig.js`; the responsive crop and reading overlays are in `src/hero.css`. To restore the previous Mars rover hero, change `activeHero` to `heroes.rover`. The original `public/hero.webp` and its layout remain available.
 
 The map uses local basemaps from NASA’s Scientific Visualization Studio and JPL’s Solar System Simulator. Pin sources are recorded separately in `src/missionLocations.js` and linked in the map. The Opportunity and Ingenuity pins use regional coordinates, and the Apollo 15 pin groups nearby hardware around the landing site.
 
@@ -67,7 +69,7 @@ The November 14, 2026 content review checked mission dates, status, location, an
 ## Performance and accessibility
 
 - The landing page does not load Three.js, the 3D viewer, or GLBs. The viewer downloads only after selecting **Explore in 3D**.
-- Mission content is a separate route chunk. Initial JS/CSS is checked against a 110 KB gzip budget (currently about 79 KB). The variable Inter Latin font is 48 KB; hero image is 269 KB.
+- Mission content is a separate route chunk. Initial JS/CSS is checked against a 110 KB gzip budget (currently about 86 KB). The variable Inter Latin font is 48 KB; the Hubble hero image is 145 KB.
 - GLBs are individually below 4 MB. The renderer draws on interaction/resize or during a short requested demonstration, rather than maintaining a continuous animation loop.
 - The background grid and spacecraft line art are lightweight SVG/CSS. Cards use lazy-loaded local images. Audio plays from local MP3s on demand, with no automatic playback or third-party embed.
 - Reduced motion disables parallax, navigation animation, and the cursor tracker. The native pointer remains available. The tracker is hidden on touch devices.

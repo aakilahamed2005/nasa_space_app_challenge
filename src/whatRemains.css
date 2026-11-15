@@ -9,7 +9,7 @@
 .outcome-definitions summary {
   width: fit-content;
   padding: 10px 0;
-  color: var(--rust);
+  color: var(--accent);
   font-size: .85rem;
   font-weight: 600;
   cursor: pointer;
@@ -20,7 +20,7 @@
 .outcome-guide p,
 .outcome-description {
   max-width: 68ch;
-  color: #624e46;
+  color: var(--muted);
   line-height: 1.6;
 }
 
@@ -33,13 +33,13 @@
 
 .outcome-diagram > div {
   padding: 14px;
-  border-top: 2px solid #b87551;
+  border-top: 2px solid var(--accent);
   border-radius: 6px;
-  background: #f7ecdf;
+  background: var(--surface-raised);
 }
 
 .outcome-diagram svg {
-  color: var(--rust);
+  color: var(--accent);
 }
 
 .outcome-diagram dt {
@@ -49,7 +49,7 @@
 
 .outcome-diagram dd {
   margin: 0;
-  color: #624e46;
+  color: var(--muted);
   font-size: .84rem;
   line-height: 1.55;
 }
@@ -61,7 +61,7 @@
   gap: 12px 24px;
   padding: 14px 0;
   border-block: 1px solid var(--line);
-  color: #624e46;
+  color: var(--muted);
   font-size: .87rem;
   font-weight: 650;
 }
@@ -85,10 +85,10 @@
   min-height: 44px;
   max-width: 100%;
   padding: 0 10px;
-  border: 1px solid #ad8b72;
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  background: #fffaf2;
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .remains-tools p {
@@ -121,12 +121,12 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fffaf2;
+  background: var(--surface);
 }
 
 .outcome-image {
   margin: 0;
-  background: #f4e5d2;
+  background: var(--surface-raised);
 }
 
 .outcome-image > img,
@@ -136,12 +136,12 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: #eee0d1;
+  background: var(--surface-raised);
 }
 
 .outcome-image figcaption {
   padding: 7px 16px;
-  color: #624e46;
+  color: var(--muted);
   font-size: .72rem;
   line-height: 1.45;
 }
@@ -169,14 +169,14 @@
 }
 
 .outcome-copy dt {
-  color: #624e46;
+  color: var(--muted);
   font-size: .76rem;
   font-weight: 650;
 }
 
 .outcome-copy .text-link {
   min-height: 44px;
-  color: var(--rust);
+  color: var(--accent);
 }
 
 .outcome-copy .outcome-map-link {

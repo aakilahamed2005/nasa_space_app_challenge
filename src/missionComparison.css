@@ -3,20 +3,20 @@
   table-layout: fixed;
   border-collapse: collapse;
   border: 1px solid var(--line);
-  background: #fffaf2;
+  background: var(--surface);
 }
 
 .mission-comparison thead th {
   padding: 12px clamp(10px, 2vw, 18px);
-  background: var(--night);
-  color: var(--sand);
+  background: var(--surface-deep);
+  color: var(--text);
   text-align: left;
 }
 
 .comparison-topic th {
   padding: 8px clamp(10px, 2vw, 18px);
-  background: #f6e5d3;
-  color: #624e46;
+  background: var(--surface-raised);
+  color: var(--muted);
   font-size: .83rem;
   text-align: left;
 }
@@ -24,7 +24,7 @@
 .mission-comparison td {
   padding: 12px clamp(10px, 2vw, 18px);
   border: 1px solid var(--line);
-  color: var(--ink);
+  color: var(--text);
   font-size: .88rem;
   line-height: 1.55;
   vertical-align: top;
@@ -42,7 +42,7 @@
 }
 
 .comparison-sources a {
-  color: var(--rust);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

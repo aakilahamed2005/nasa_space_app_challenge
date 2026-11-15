@@ -197,7 +197,7 @@ export default function HardwareViewer({id, world, action, selectedPart, asset, 
     const scene = new T.Scene();
     const isMars = world === 'Mars';
     const surface = world === 'Moon' || ['opportunity','ingenuity','viking1','viking2','insight'].includes(id);
-    scene.background = new T.Color(isMars ? '#362522' : '#292c3e');
+    scene.background = new T.Color(getComputedStyle(mount.current).getPropertyValue('--surface-deep').trim() || '#101421');
     let renderer;
     try {
       renderer = new T.WebGLRenderer({antialias: true});

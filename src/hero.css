@@ -1,0 +1,27 @@
+/* Hubble photo treatment, isolated so the original rover hero can be restored.
+   The original photograph is unretouched; overlays provide reading contrast. */
+.hero[data-scene=hubble] { background: var(--bg); }
+.hero[data-scene=hubble] .hero-image {
+  inset: -16% 0 -8% 20%;
+  background: var(--bg) url('/hero-hubble.webp') center 48% / cover no-repeat;
+}
+.hero[data-scene=hubble]::before {
+  background:
+    linear-gradient(90deg, var(--bg) 8%, color-mix(in srgb, var(--bg) 95%, transparent) 28%, color-mix(in srgb, var(--bg) 66%, transparent) 48%, transparent 76%),
+    linear-gradient(0deg, var(--bg), transparent 38%);
+}
+@media (max-width: 900px) {
+  .hero[data-scene=hubble] .hero-image { inset: -16% -12% -8% 8%; }
+}
+@media (max-width: 650px) {
+  .hero[data-scene=hubble] .hero-image {
+    inset: -3% -12% 0;
+    background-position: center top;
+    background-size: auto 76%;
+  }
+  .hero[data-scene=hubble]::before {
+    background:
+      linear-gradient(0deg, var(--bg) 3%, color-mix(in srgb, var(--bg) 95%, transparent) 28%, color-mix(in srgb, var(--bg) 72%, transparent) 55%, transparent 86%),
+      linear-gradient(90deg, color-mix(in srgb, var(--bg) 55%, transparent), transparent 85%);
+  }
+}

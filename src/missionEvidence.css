@@ -6,7 +6,7 @@
 .evidence-stages li {
   padding: 14px 14px 14px 16px;
   border-left: 2px solid var(--line);
-  background: #fffaf2;
+  background: var(--surface);
 }
 
 .evidence-stages li + li {
@@ -14,7 +14,7 @@
 }
 
 .evidence-stages li::marker {
-  color: var(--rust);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -39,7 +39,7 @@
 .evidence-source {
   display: inline-block;
   margin-top: 14px;
-  color: var(--rust);
+  color: var(--accent);
   font-size: .8rem;
   text-decoration: underline;
   text-underline-offset: 3px;

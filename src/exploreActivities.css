@@ -26,7 +26,7 @@
   min-width: 0;
   margin: 0;
   padding: 10px 14px 14px;
-  border: 1px solid #bc9f89;
+  border: 1px solid var(--accent);
   border-radius: 12px;
 }
 
@@ -63,17 +63,17 @@
   margin: 0;
   width: 18px;
   height: 18px;
-  accent-color: var(--rust);
+  accent-color: var(--accent);
 }
 
 .exploration-activity select {
   min-height: 44px;
   max-width: 100%;
   padding: 7px 12px;
-  border: 1px solid #9d8271;
+  border: 1px solid var(--accent);
   border-radius: 8px;
-  color: var(--ink);
-  background: #fffaf2;
+  color: var(--text);
+  background: var(--surface);
   font: inherit;
 }
 
@@ -85,7 +85,7 @@
   padding: clamp(15px, 3vw, 25px);
   border: 1px solid var(--line);
   border-radius: 15px;
-  background: #fffaf2;
+  background: var(--surface);
 }
 
 .spacecraft-chart {
@@ -94,7 +94,7 @@
 
 .spacecraft-chart figcaption,
 .lesson-goal {
-  color: #624e46;
+  color: var(--muted);
   line-height: 1.65;
 }
 
@@ -113,7 +113,7 @@
 .measure-source,
 .scale-ruler {
   font-size: .83rem;
-  color: #624e46;
+  color: var(--muted);
 }
 
 .scale-row-label {
@@ -124,12 +124,12 @@
 }
 
 .scale-row-label a {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 750;
 }
 
 .scale-row-label span {
-  color: #624e46;
+  color: var(--muted);
   font-size: .9rem;
 }
 
@@ -148,29 +148,29 @@
 .scale-track {
   height: 15px;
   margin: 9px 0;
-  background: repeating-linear-gradient(to right, #bd9a80 0 1px, #f2e3d3 1px 25%);
-  border-right: 1px solid #bd9a80;
+  background: repeating-linear-gradient(to right,var(--control-border) 0 1px,var(--surface-raised) 1px 25%);
+  border-right: 1px solid var(--control-border);
 }
 
 .scale-track span {
   display: block;
   height: 100%;
-  background: #a3432e;
+  background: var(--mars);
 }
 
 [data-world="moon"] .scale-track span {
-  background: #59536d;
+  background: var(--moon);
 }
 
 [data-world="beyond"] .scale-track span {
-  background: #2a655a;
+  background: var(--beyond);
 }
 
 .scale-ruler {
   display: grid;
   grid-template-columns: .5fr repeat(3, 1fr) .5fr;
   justify-items: center;
-  border-top: 1px solid #bd9a80;
+  border-top: 1px solid var(--accent);
   padding-top: 7px;
 }
 
@@ -210,29 +210,30 @@
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fffaf2;
+  background: var(--surface);
+  border-color: var(--control-border);
 }
 
 .builder-choices label:has(input:checked) {
-  border-color: var(--rust);
-  background: #f5dfcc;
+  border-color: var(--accent);
+  background: var(--accent-wash);
 }
 
 .builder-choices small {
   display: block;
-  color: #624e46;
+  color: var(--muted);
   line-height: 1.5;
 }
 
 .builder-form button:disabled {
-  background: #e7d9cd;
-  color: #624e46;
+  background: var(--surface-raised);
+  color: var(--muted);
   cursor: default;
 }
 
 .builder-feedback-copy {
   margin-top: 18px;
-  border-left: 4px solid var(--rust);
+  border-left: 4px solid var(--accent);
 }
 
 .builder-feedback h2 {
@@ -262,7 +263,7 @@
 
 .lesson-time {
   margin: 0;
-  color: var(--rust);
+  color: var(--accent);
   font-weight: 750;
 }
 
@@ -279,7 +280,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 12px;
-  color: var(--rust);
+  color: var(--accent);
 }
 
 .classroom-lesson nav a,
