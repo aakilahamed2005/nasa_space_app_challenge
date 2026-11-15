@@ -3,7 +3,12 @@ export const GRAVITY = 1.62;
 export const STEP = 1 / 120;
 export const LIMIT = 230;
 export const RIDE_HEIGHT = .86;
+export const WHEEL_RADIUS = .405;
+export const SUSPENSION_DROOP = .68;
+export const SUSPENSION_BUMP = .18;
 export const WHEELS = [[-.92, -1.15], [.92, -1.15], [-.92, 1.15], [.92, 1.15]];
+export const LANDER = {x:-7,z:8,bodyRadius:1.7,legRoot:1,footOffset:2.5,footRadius:.5};
+const ROVER_HALF_WIDTH=1.16,ROVER_HALF_LENGTH=1.62;
 export const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 export const sites = [
   {id:'base', name:'Tranquility outpost', x:0, z:7, number:'00', label:'BASE', description:'Your starting point. Return here after collecting all three field observations.'},
@@ -53,11 +58,109 @@ export function wheelPoint(state, [x,z]) {
   const c=Math.cos(state.yaw), s=Math.sin(state.yaw);
   return {x:state.x+c*x-s*z,z:state.z+s*x+c*z};
 }
-export function stepRover(state, input, dt=STEP, height=terrainHeight, rocks=[]) {
+// Bake the same transformed triangles used to draw each rock. No simplified
+// sphere collider: a wheel should meet the visible face of a rotated stone.
+export function attachRockSurface(rock, vertices, matrix) {
+  const world=[];
+  for(let i=0;i<vertices.length;i+=3) {
+    const x=vertices[i],y=vertices[i+1],z=vertices[i+2];
+    world.push(matrix[0]*x+matrix[4]*y+matrix[8]*z+matrix[12],
+      matrix[1]*x+matrix[5]*y+matrix[9]*z+matrix[13],
+      matrix[2]*x+matrix[6]*y+matrix[10]*z+matrix[14]);
+  }
+  const triangles=[];
+  rock.boundRadius=0;
+  for(let i=0;i<world.length;i+=9) {
+    const [ax,ay,az,bx,by,bz,cx,cy,cz]=world.slice(i,i+9);
+    rock.boundRadius=Math.max(rock.boundRadius,Math.hypot(ax-rock.x,az-rock.z),Math.hypot(bx-rock.x,bz-rock.z),Math.hypot(cx-rock.x,cz-rock.z));
+    const denominator=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);
+    if(Math.abs(denominator)>1e-9)triangles.push(ax,az,bx,bz,cx,cz,ay,by,cy,1/denominator);
+  }
+  rock.surface=new Float64Array(triangles);
+  return rock;
+}
+export function rockSurfaceHeight(x,z,rock) {
+  let top=-Infinity;
+  const faces=rock.surface;
+  if(!faces)return top;
+  for(let i=0;i<faces.length;i+=10) {
+    const a=((faces[i+3]-faces[i+5])*(x-faces[i+4])+(faces[i+4]-faces[i+2])*(z-faces[i+5]))*faces[i+9];
+    const b=((faces[i+5]-faces[i+1])*(x-faces[i+4])+(faces[i]-faces[i+4])*(z-faces[i+5]))*faces[i+9];
+    if(a>=-1e-7&&b>=-1e-7&&a+b<=1+1e-7)top=Math.max(top,a*faces[i+6]+b*faces[i+7]+(1-a-b)*faces[i+8]);
+  }
+  return top;
+}
+const tireSamples=[-.38,-.28,-.14,0,.14,.28,.38].map(offset=>[offset,Math.sqrt(WHEEL_RADIUS**2-offset**2)-WHEEL_RADIUS]);
+export function wheelSupportHeight(x,z,heading,height,rocks) {
+  let support=height(x,z);
+  const s=Math.sin(heading),c=Math.cos(heading);
+  for(const rock of rocks) {
+    const reach=(rock.boundRadius??rock.radius)+WHEEL_RADIUS+.115;
+    if((x-rock.x)**2+(z-rock.z)**2>reach*reach)continue;
+    // A finite tire footprint lets the leading edge start climbing before
+    // its axle reaches the rock, and catches stones under either tire edge.
+    for(const [along,arc] of tireSamples)for(const across of [-.1,0,.1]) {
+      const top=rockSurfaceHeight(x+s*along+c*across,z-c*along+s*across,rock);
+      support=Math.max(support,top+arc);
+    }
+  }
+  return support;
+}
+export function wheelCenterHeight(state,index) {
+  const [x,z]=WHEELS[index];
+  const corner=state.y-z*Math.sin(state.pitch)+x*Math.sin(state.roll);
+  return clamp(state.wheelHeights[index]+WHEEL_RADIUS,corner-SUSPENSION_DROOP,corner-SUSPENSION_BUMP);
+}
+export function makeLanderColliders(height=terrainHeight) {
+  const ground=height(LANDER.x,LANDER.z);
+  const polygon=(points,top)=>({points:points.map(([x,z])=>[x+LANDER.x,z+LANDER.z]),bottom:ground,top:ground+top,label:'Lander'});
+  const body=Array.from({length:8},(_,i)=>[Math.sin(i*Math.PI/4)*LANDER.bodyRadius,Math.cos(i*Math.PI/4)*LANDER.bodyRadius]);
+  const colliders=[polygon(body,4)];
+  for(const x of [-1,1])for(const z of [-1,1]) {
+    // Each leg's projected envelope connects its mounting strut to its footpad.
+    // Keep the gaps between legs open rather than blocking a large square.
+    const cx=x*LANDER.footOffset,cz=z*LANDER.footOffset,r=LANDER.footRadius;
+    const points=[[x*LANDER.legRoot-z*.08,z*LANDER.legRoot+x*.08],
+      ...Array.from({length:12},(_,i)=>[cx+Math.sin(i*Math.PI/6)*r,cz+Math.cos(i*Math.PI/6)*r]),
+      [x*LANDER.legRoot+z*.08,z*LANDER.legRoot-x*.08]];
+    const sorted=points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    const half=items=>{const hull=[];for(const p of items){while(hull.length>1&&cross(hull.at(-2),hull.at(-1),p)<=0)hull.pop();hull.push(p);}return hull.slice(0,-1);};
+    colliders.push(polygon([...half(sorted),...half([...sorted].reverse())],2.1));
+  }
+  return colliders;
+}
+function obstacleContact(state,obstacle) {
+  if(state.y-.8>obstacle.top||state.y+1.4<obstacle.bottom)return null;
+  const c=Math.cos(state.yaw),s=Math.sin(state.yaw),axes=[[c,s],[-s,c]];
+  const points=obstacle.points;
+  for(let i=0;i<points.length;i++) {
+    const a=points[i],b=points[(i+1)%points.length],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+    if(length>0)axes.push([-dz/length,dx/length]);
+  }
+  let contact=null;
+  for(const [nx,nz] of axes) {
+    let min=Infinity,max=-Infinity;
+    for(const [x,z] of points){const p=x*nx+z*nz;min=Math.min(min,p);max=Math.max(max,p);}
+    const center=state.x*nx+state.z*nz;
+    const extent=ROVER_HALF_WIDTH*Math.abs(c*nx+s*nz)+ROVER_HALF_LENGTH*Math.abs(-s*nx+c*nz);
+    if(center+extent<=min||center-extent>=max)return null;
+    const positive=max-center+extent,negative=center+extent-min;
+    const depth=Math.min(positive,negative),direction=positive<negative?1:-1;
+    if(!contact||depth<contact.depth)contact={depth,nx:nx*direction,nz:nz*direction};
+  }
+  return contact;
+}
+export function stepRover(state, input, dt=STEP, height=terrainHeight, rocks=[],obstacles=[]) {
   const c=Math.cos(state.yaw), s=Math.sin(state.yaw);
   let forward=state.vx*s-state.vz*c, lateral=state.vx*c+state.vz*s;
   state.steer += (clamp(input.steer || 0,-1,1)*.48-state.steer)*Math.min(1,dt*4);
-  const heights=WHEELS.map(w => { const p=wheelPoint(state,w); return height(p.x,p.z); });
+  const nearbyRocks=rocks.filter(r=>(state.x-r.x)**2+(state.z-r.z)**2<((r.boundRadius??r.radius)+2.5)**2);
+  const sampleWheels=()=>WHEELS.map(w=>{
+    const p=wheelPoint(state,w),heading=state.yaw+state.steer*(w[1]<0?1:-.65);
+    return wheelSupportHeight(p.x,p.z,heading,height,nearbyRocks);
+  });
+  const heights=sampleWheels();
   state.wheelHeights=heights;
   let force=0, contacts=0;
   WHEELS.forEach(([wx,wz],i) => {
@@ -119,8 +222,24 @@ export function stepRover(state, input, dt=STEP, height=terrainHeight, rocks=[])
       const nx=d>.001?dx/d:1,nz=d>.001?dz/d:0;
       state.x=rock.x+nx*radius; state.z=rock.z+nz*radius;
       const normalVelocity=state.vx*nx+state.vz*nz;
-      if(normalVelocity<0) { state.vx-=normalVelocity*nx;state.vz-=normalVelocity*nz;state.impact=1; }
+      if(normalVelocity<0) { state.vx-=normalVelocity*nx;state.vz-=normalVelocity*nz;state.impact=1;state.impactKind='Rock'; }
     }
+  }
+  // Resolve the complete rover footprint, including its nose, rear and wheels.
+  // Remove only inward velocity so a glancing hit can slide along the lander
+  // and reversing always lets the driver get clear.
+  for(let pass=0;pass<4;pass++) {
+    let hit=false;
+    for(const obstacle of obstacles) {
+      const contact=obstacleContact(state,obstacle);
+      if(!contact)continue;
+      const {depth,nx,nz}=contact;hit=true;
+      state.x+=nx*(depth+1e-6);state.z+=nz*(depth+1e-6);
+      const inward=state.vx*nx+state.vz*nz;
+      if(inward<0){state.vx-=inward*nx;state.vz-=inward*nz;}
+      state.impact=1;state.impactKind=obstacle.label||'Obstacle';
+    }
+    if(!hit)break;
   }
   const radius=Math.hypot(state.x,state.z);
   state.boundary=radius>LIMIT-3;
@@ -130,7 +249,16 @@ export function stepRover(state, input, dt=STEP, height=terrainHeight, rocks=[])
     if(outward>0) { state.vx-=outward*state.x/LIMIT;state.vz-=outward*state.z/LIMIT; }
   }
   const floor=height(state.x,state.z)+.36;
-  if(state.y<floor) { state.y=floor;state.vy=Math.max(0,-state.vy*.08);state.impact=1; }
+  if(state.y<floor) { state.y=floor;state.vy=Math.max(0,-state.vy*.08);state.impact=1;state.impactKind='Ground'; }
+  // Refresh after movement, and transfer full suspension compression to the
+  // chassis instead of drawing a tire inside a stone at the bump stop.
+  state.wheelHeights=sampleWheels();
+  let bumpFloor=-Infinity;
+  WHEELS.forEach(([wx,wz],i)=>{
+    const cornerOffset=-wz*Math.sin(state.pitch)+wx*Math.sin(state.roll);
+    bumpFloor=Math.max(bumpFloor,state.wheelHeights[i]+WHEEL_RADIUS+SUSPENSION_BUMP-cornerOffset);
+  });
+  if(state.y<bumpFloor){state.y=bumpFloor;state.vy=Math.max(0,state.vy);}
   if(Math.abs(state.roll)>.82 || Math.abs(state.pitch)>.95) state.tipped=true;
   state.speed=state.vx*Math.sin(state.yaw)-state.vz*Math.cos(state.yaw);
   state.distance+=Math.hypot(state.x-oldX,state.z-oldZ);

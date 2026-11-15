@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {GRAVITY, STEP, RIDE_HEIGHT, WHEELS, clamp, createRover, makeRocks, seededRandom, sites, terrainHeight, wheelPoint, stepRover} from './lunarPhysics';
+import {GRAVITY, STEP, WHEEL_RADIUS, WHEELS, LANDER, clamp, createRover, makeRocks, seededRandom, sites, terrainHeight, wheelPoint, stepRover, attachRockSurface, wheelCenterHeight, makeLanderColliders} from './lunarPhysics';
 
 const material = (color, metalness=0, roughness=.85) => new T.MeshStandardMaterial({color,metalness,roughness});
 function mesh(parent, geometry, mat, x=0,y=0,z=0) {
@@ -137,18 +137,18 @@ function buildLandmarks(scene) {
     box(scene,white,site.x,h+.3,site.z,.7,.6,.55);
     label(scene,site.number+' / '+site.label,site.x,h+4,site.z);
   });
-  const base=new T.Group();base.position.set(-7,terrainHeight(-7,8),8);scene.add(base);
-  mesh(base,new T.CylinderGeometry(1.5,1.7,1.4,8),gold,0,1.55,0);
+  const base=new T.Group();base.position.set(LANDER.x,terrainHeight(LANDER.x,LANDER.z),LANDER.z);scene.add(base);
+  mesh(base,new T.CylinderGeometry(1.5,LANDER.bodyRadius,1.4,8),gold,0,1.55,0);
   mesh(base,new T.CylinderGeometry(.9,1.2,1.4,6),metal,0,2.95,0);
   box(base,white,0,3.8,0,1.5,.3,1.4);
   box(base,material('#121920'),0,3.1,-1,.7,.4,.08);
   for(const x of [-1,1]) for(const z of [-1,1]) {
-    rod(base,metal,[x,2,z],[x*2.5,.15,z*2.5],.075);
-    rod(base,metal,[x,1,z],[x*2.5,.15,z*2.5],.045);
-    mesh(base,new T.CylinderGeometry(.45,.5,.13,12),gold,x*2.5,.1,z*2.5);
+    rod(base,metal,[x*LANDER.legRoot,2,z*LANDER.legRoot],[x*LANDER.footOffset,.15,z*LANDER.footOffset],.075);
+    rod(base,metal,[x*LANDER.legRoot,1,z*LANDER.legRoot],[x*LANDER.footOffset,.15,z*LANDER.footOffset],.045);
+    mesh(base,new T.CylinderGeometry(.45,LANDER.footRadius,.13,12),gold,x*LANDER.footOffset,.1,z*LANDER.footOffset);
   }
   rod(base,metal,[.5,3.7,0],[.5,4.8,0]);
-  label(scene,'00 / BASE',-7,5.5,8);
+  label(scene,'00 / BASE',LANDER.x,5.5,LANDER.z);
   const earthMat=material('#2a6097',.1,.9);
   const earth=mesh(scene,new T.SphereGeometry(13,40,24),earthMat,270,200,-760);earth.castShadow=false;
   // Procedural ocean, land and cloud albedo. This is an illustration, not a satellite image.
@@ -182,10 +182,14 @@ export function createLunarScene(container,{onTelemetry,onError,onCollect,qualit
   sun.shadow.bias=-.0003;sun.shadow.normalBias=.035;scene.add(sun,sun.target);
   const camera=new T.PerspectiveCamera(55,1,.08,2600);
   buildTerrain(scene,renderer,quality);buildLandmarks(scene);
+  const obstacles=makeLanderColliders();
   const rocks=makeRocks();
   const rockMesh=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),material('#777671'),rocks.length);
   const dummy=new T.Object3D();
-  rocks.forEach((r,i)=>{dummy.position.set(r.x,terrainHeight(r.x,r.z)+r.radius*.28,r.z);dummy.rotation.set(r.angle*.4,r.angle,r.angle*.2);dummy.scale.set(r.radius,r.radius*.7,r.radius*.85);dummy.updateMatrix();rockMesh.setMatrixAt(i,dummy.matrix);});
+  rocks.forEach((r,i)=>{
+    dummy.position.set(r.x,terrainHeight(r.x,r.z)+r.radius*.28,r.z);dummy.rotation.set(r.angle*.4,r.angle,r.angle*.2);dummy.scale.set(r.radius,r.radius*.7,r.radius*.85);dummy.updateMatrix();rockMesh.setMatrixAt(i,dummy.matrix);
+    attachRockSurface(r,rockMesh.geometry.attributes.position.array,dummy.matrix.elements);
+  });
   rockMesh.castShadow=true;rockMesh.receiveShadow=true;scene.add(rockMesh);
   const rover=makeRover(scene);
   const trackCount=1600,trackMesh=new T.InstancedMesh(new T.PlaneGeometry(.24,.26),new T.MeshBasicMaterial({color:'#353431',transparent:true,opacity:.26,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),trackCount);
@@ -214,8 +218,8 @@ export function createLunarScene(container,{onTelemetry,onError,onCollect,qualit
     const dt=Math.min((now-last)/1000||0,.05);last=now;
     if(running) {
       accumulator+=dt;
-      while(accumulator>=STEP) {stepRover(state,input,STEP,terrainHeight,rocks);accumulator-=STEP;}
-      wheelAngle-=state.speed*dt/.405;
+      while(accumulator>=STEP) {stepRover(state,input,STEP,terrainHeight,rocks,obstacles);accumulator-=STEP;}
+      wheelAngle-=state.speed*dt/WHEEL_RADIUS;
       if(state.contacts>0&&state.distance-lastTrackDistance>.22) {
         for(const w of WHEELS.slice(2)) {
           const p=wheelPoint(state,w);dummy.position.set(p.x,terrainHeight(p.x,p.z)+.025,p.z);
@@ -237,10 +241,12 @@ export function createLunarScene(container,{onTelemetry,onError,onCollect,qualit
     rover.body.position.y=state.y;rover.body.rotation.set(state.pitch,0,state.roll,'YXZ');
     rover.wheels.forEach((wheel,i)=>{
       const corner=state.y-wheel.z*Math.sin(state.pitch)+wheel.x*Math.sin(state.roll);
-      const wheelY=clamp(state.wheelHeights[i]+.405,corner-.68,corner-.18);
+      const wheelY=wheelCenterHeight(state,i);
       wheel.pivot.position.set(wheel.x,wheelY,wheel.z);wheel.pivot.rotation.y=-state.steer*(wheel.z<0?1:-.65);wheel.spin.rotation.x=wheelAngle;
       const start=new T.Vector3(wheel.x*.55,corner-.06,wheel.z),end=new T.Vector3(wheel.x,wheelY,wheel.z),delta=end.clone().sub(start);
+      const armLength=delta.length();
       wheel.arm.position.copy(start.add(end).multiplyScalar(.5));wheel.arm.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize());
+      wheel.arm.scale.y=armLength/wheel.arm.geometry.parameters.height;
     });
     const s=Math.sin(state.yaw),c=Math.cos(state.yaw);
     if(view==='driver') {

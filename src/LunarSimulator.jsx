@@ -92,7 +92,7 @@ export default function LunarSimulator() {
     try {if(document.fullscreenElement)await document.exitFullscreen();else await viewport.current.requestFullscreen();viewport.current.focus({preventScroll:true});}
     catch {setNote({name:'Fullscreen unavailable',description:'You can keep driving in this window. On a phone, landscape orientation gives you a wider view.'});pause();}
   }
-  const status=data.tipped?'Rover unstable · recover at base':data.boundary?'Traverse boundary · turn back':data.impact?'Rock contact · reverse slowly':data.contacts===0?'Airborne · release throttle':data.braking?'Brakes applied':data.slope>18?'Steep ground · slow down':data.slip>.28?'Wheel slip · ease steering':running?'Traverse in progress':'Rover standing by';
+  const status=data.tipped?'Rover unstable · recover at base':data.boundary?'Traverse boundary · turn back':data.impact?`${data.impactKind||'Obstacle'} contact · move away slowly`:data.contacts===0?'Airborne · release throttle':data.braking?'Brakes applied':data.slope>18?'Steep ground · slow down':data.slip>.28?'Wheel slip · ease steering':running?'Traverse in progress':'Rover standing by';
   return <main id="main-content" className="lunar-page">
     <div className="lunar-heading"><div><p className="kicker ink">THE MOON IS YOUR CLASSROOM</p><h1 tabIndex="-1">Take the wheel.</h1><p>A small rover. A whole new way to explore.</p></div><a className="text-link" href="#/mission/lunar-rover">Meet the real lunar rover ↗</a></div>
     <section ref={viewport} className="lunar-viewport" tabIndex="0" aria-label="Moon rover simulator. W A S D or arrow keys to drive. Space to brake. C for camera, E to collect, P to pause, R to return to base."
